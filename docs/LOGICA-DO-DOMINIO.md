@@ -102,6 +102,9 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
 - Volume = Σ reps × carga das séries feitas, sem aquecimento. Recorde = maior 1RM estimado por exercício.
 - Calorias do treino **não** entram na meta (o fator de atividade já embute). Só informação.
+- Descanso entre séries: começa ao marcar a série; o tempo é o `target_rest_s` do exercício na rotina da sessão, 90 s
+  sem rotina ou sem alvo, e alvo 0 é sem descanso. +15 s soma ao que falta. O relógio é do app
+  (`web/src/lib/descanso.ts`), não do motor.
 
 ## 4. O que a IA (Hermes) pode e não pode
 
