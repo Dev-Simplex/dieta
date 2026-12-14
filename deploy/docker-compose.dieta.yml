@@ -1,0 +1,87 @@
+# Dieta em produção (servidor de produção). Vive na pasta dos stacks do servidor,
+# ao lado dos outros stacks, e sobe na rede `web` que o Caddy já enxerga.
+#
+#   docker compose -f docker-compose.dieta.yml up -d --build
+#
+# Segredos vêm do .env do servidor (DIETA_*); nada de credencial neste arquivo.
+# Nenhuma porta é publicada: o acesso é só pelo Caddy, em HTTPS.
+
+services:
+  dieta-db:
+    image: postgres:16-alpine
+    container_name: dieta-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dieta
+      POSTGRES_PASSWORD: ${DIETA_DB_PASSWORD}
+      POSTGRES_DB: dieta
+      # O motor usa datas civis; o banco fica em UTC e quem decide o dia é a API.
+      TZ: UTC
+    volumes:
+      - dieta_pgdata:/var/lib/postgresql/data
+    networks: [web]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dieta -d dieta"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  dieta-api:
+    build:
+      context: ./dieta/api
+      dockerfile: Dockerfile
+    container_name: dieta-api
+    restart: unless-stopped
+    environment:
+      # Conexão administrativa: roda migrations e cria os papéis no boot.
+      DATABASE_URL: postgresql://dieta:${DIETA_DB_PASSWORD}@dieta-db:5432/dieta
+      # Conexão da aplicação: papel restrito, sujeito a RLS.
+      APP_DATABASE_URL: postgresql://dieta_app:${DIETA_APP_DB_PASSWORD}@dieta-db:5432/dieta
+      APP_DB_PASSWORD: ${DIETA_APP_DB_PASSWORD}
+      HERMES_DB_PASSWORD: ${DIETA_HERMES_DB_PASSWORD}
+      JWT_SECRET: ${DIETA_JWT_SECRET}
+      ACCESS_TOKEN_MINUTES: "30"
+      REFRESH_TOKEN_DAYS: "30"
+      COOKIE_SECURE: "true"
+      CORS_ORIGINS: ${DIETA_ORIGINS:-https://dieta.spx.ia.br}
+      # Cadastro aberto: e-mail de "esqueci minha senha" e entrar com Google. Vazio = desligado.
+      PUBLIC_URL: ${DIETA_PUBLIC_URL:-https://dieta.spx.ia.br}
+      SMTP_HOST: ${DIETA_SMTP_HOST:-}
+      SMTP_PORT: ${DIETA_SMTP_PORT:-587}
+      SMTP_USER: ${DIETA_SMTP_USER:-}
+      SMTP_PASSWORD: ${DIETA_SMTP_PASSWORD:-}
+      SMTP_FROM: ${DIETA_SMTP_FROM:-}
+      GOOGLE_CLIENT_ID: ${DIETA_GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${DIETA_GOOGLE_CLIENT_SECRET:-}
+      MIGRATIONS_DIR: /migrations
+      SEEDS_DIR: /seeds
+    volumes:
+      # Migrations e sementes do host: aplicar uma nova não exige reconstruir a imagem.
+      - ./dieta/db/migrations:/migrations:ro
+      - ./dieta/db/seeds:/seeds:ro
+      # Fotos de progresso e rótulos: fora do git e fora da imagem.
+      - dieta_assets:/assets
+    depends_on:
+      dieta-db:
+        condition: service_healthy
+    networks: [web]
+
+  dieta-web:
+    build:
+      context: ./dieta/web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+    container_name: dieta-web
+    restart: unless-stopped
+    depends_on:
+      - dieta-api
+    networks: [web]
+
+networks:
+  web:
+    external: true
+
+volumes:
+  dieta_pgdata:
+  dieta_assets:

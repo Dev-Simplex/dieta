@@ -1,0 +1,638 @@
+/** Treino: a sessão ao vivo é a tela; rotinas e recordes são o que sobra em volta.
+ *
+ *  Na academia, entre séries, a pergunta é uma só — "quanto eu fiz da última vez?".
+ *  Por isso o anterior vem na mesma linha da série de hoje, e marcar a série feita
+ *  é um toque no círculo, como "comi" na tela Hoje.
+ */
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { del, get, patch, post } from "../lib/api";
+import type { Exercise, Routine, TrainingSummary, Workout, WorkoutExercise, WorkoutSet } from "../lib/types";
+import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
+import { ScreenHeader } from "../components/ScreenHeader";
+import { Sheet } from "../components/Sheet";
+import { CampoNumero } from "../components/CampoNumero";
+import { IconCheck, IconMinus, IconPlus, IconPlusCircle, IconUndo } from "../lib/icons";
+
+export default function Training() {
+  const qc = useQueryClient();
+  const [rotinas, setRotinas] = useState(false);
+  const [editando, setEditando] = useState<Routine | { nova: true } | null>(null);
+  const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setActionSlot(document.getElementById("action-slot")), []);
+
+  const resumo = useQuery({ queryKey: ["training-summary"], queryFn: () => get<TrainingSummary>("/training/summary") });
+  const lista = useQuery({ queryKey: ["routines"], queryFn: () => get<Routine[]>("/training/routines") });
+  const sessoes = useQuery({ queryKey: ["workouts"], queryFn: () => get<Workout[]>("/training/workouts?n=10") });
+
+  const abertaId = resumo.data?.open_workout?.id ?? null;
+  const aberta = useQuery({
+    queryKey: ["workout", abertaId],
+    queryFn: () => get<Workout>(`/training/workouts/${abertaId}`),
+    enabled: !!abertaId,
+  });
+
+  const recarrega = () => {
+    for (const k of ["training-summary", "workouts", "workout", "routines"]) {
+      qc.invalidateQueries({ queryKey: [k] });
+    }
+  };
+
+  const comecar = useMutation({
+    mutationFn: (routine_id: string | null) => post<Workout>("/training/workouts", { routine_id }),
+    onSuccess: () => {
+      recarrega();
+      setRotinas(false);
+    },
+  });
+
+  return (
+    <>
+      <ScreenHeader title="Treino" sub={aberta.data && !aberta.data.ended_at ? "sessão em andamento" : "rotinas, sessão e recordes"} />
+
+      <main className="mx-auto px-4 pb-36" style={{ maxWidth: 560, marginTop: -14 }}>
+        {aberta.data && !aberta.data.ended_at ? (
+          <SessaoAoVivo sessao={aberta.data} onMudou={recarrega} />
+        ) : (
+          <>
+            <section className="card card-pad enter" aria-label="esta semana">
+              <h2 style={{ fontSize: 17, fontWeight: 800 }}>Esta semana</h2>
+              {resumo.isPending ? (
+                <div className="skeleton mt-2" style={{ height: 56 }} />
+              ) : (
+                <>
+                  <div className="grid gap-2 pt-3" style={{ gridTemplateColumns: "1fr 1fr" }}>
+                    <Bloco titulo="Volume" valor={`${fmtKcal(resumo.data?.week_volume_kg ?? 0)} kg`} />
+                    <Bloco titulo="Sessões" valor={String(resumo.data?.week_workouts ?? 0)} />
+                  </div>
+                  {resumo.data && Object.keys(resumo.data.week_volume_by_muscle).length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-3">
+                      {Object.entries(resumo.data.week_volume_by_muscle)
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([musculo, kg]) => (
+                          <span key={musculo} className="pill">
+                            {musculo} <span className="num">{fmtKcal(kg)} kg</span>
+                          </span>
+                        ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </section>
+
+            <section className="card mt-4 enter" aria-label="rotinas">
+              <div className="card-pad flex items-baseline justify-between" style={{ paddingBottom: 8 }}>
+                <h2 style={{ fontSize: 17, fontWeight: 800 }}>Rotinas</h2>
+                <button className="btn btn-brand-ghost btn-sm" onClick={() => setEditando({ nova: true })}>
+                  + rotina
+                </button>
+              </div>
+              {lista.isPending ? (
+                <div className="px-4 pb-4">
+                  <div className="skeleton" style={{ height: 48 }} />
+                </div>
+              ) : lista.data && lista.data.length > 0 ? (
+                <div className="px-4">
+                  {lista.data.map((r) => (
+                    <div key={r.id} className="food-row" style={{ alignItems: "center" }}>
+                      <button className="min-w-0 text-left" onClick={() => setEditando(r)}>
+                        <span className="food-name block">{r.name}</span>
+                        <span className="food-sub">
+                          {r.exercises.length} {r.exercises.length === 1 ? "exercício" : "exercícios"}
+                          {r.exercises.length > 0 ? ` · ${r.exercises.map((e) => e.name).slice(0, 2).join(", ")}…` : ""}
+                        </span>
+                      </button>
+                      <button
+                        className="btn btn-sm"
+                        disabled={comecar.isPending}
+                        onClick={() => comecar.mutate(r.id)}
+                      >
+                        Começar
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="px-4 pb-4" style={{ color: "var(--ink-2)", fontWeight: 600, fontSize: 13.5 }}>
+                  Nenhuma rotina ainda. Uma rotina é a lista de exercícios do dia — treino A, B, C — com séries
+                  e repetições de alvo. A sessão nasce dela já montada.
+                </p>
+              )}
+            </section>
+
+            {resumo.data && resumo.data.records.length > 0 && (
+              <section className="card mt-4 enter" aria-label="recordes">
+                <div className="card-pad flex items-baseline justify-between" style={{ paddingBottom: 4 }}>
+                  <h2 style={{ fontSize: 17, fontWeight: 800 }}>Recordes</h2>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-3)" }}>1RM estimado</span>
+                </div>
+                <div className="px-4">
+                  {resumo.data.records.map((r) => (
+                    <div key={r.exercise_id} className="food-row" style={{ alignItems: "center" }}>
+                      <span className="min-w-0">
+                        <span className="food-name block truncate">{r.name}</span>
+                        <span className="food-sub num">
+                          {r.reps} × {fmtNum(r.load_kg, 1)} kg
+                        </span>
+                      </span>
+                      <span className="num food-kcal">{fmtNum(r.one_rm_kg, 1)} kg</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {sessoes.data && sessoes.data.length > 0 && (
+              <section className="card mt-4 enter" aria-label="últimas sessões">
+                <div className="card-pad" style={{ paddingBottom: 4 }}>
+                  <h2 style={{ fontSize: 17, fontWeight: 800 }}>Últimas sessões</h2>
+                </div>
+                <div className="px-4">
+                  {sessoes.data.map((w) => (
+                    <div key={w.id} className="food-row" style={{ alignItems: "center" }}>
+                      <span className="min-w-0">
+                        <span className="food-name block truncate">{w.routine_name ?? "Sessão livre"}</span>
+                        <span className="food-sub">
+                          <span className="num">{dayMonth(w.date)}</span> · {w.sets_done} séries
+                          {!w.ended_at ? " · em andamento" : ""}
+                        </span>
+                      </span>
+                      <span className="num food-kcal">{fmtKcal(w.volume_kg)} kg</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <p className="pt-4" style={{ color: "var(--ink-3)", fontWeight: 600, fontSize: 13 }}>
+              Caloria gasta no treino não entra na meta do dia: a meta é a que você definiu, e o treino é
+              medido pelo que ele é — carga, repetição e volume.
+            </p>
+          </>
+        )}
+      </main>
+
+      {actionSlot &&
+        createPortal(
+          aberta.data && !aberta.data.ended_at ? (
+            <TerminarBotao sessao={aberta.data} onPronto={recarrega} />
+          ) : (
+            <button
+              className="btn btn-primary"
+              style={{ minHeight: 48 }}
+              disabled={comecar.isPending}
+              onClick={() => (lista.data && lista.data.length > 0 ? setRotinas(true) : comecar.mutate(null))}
+            >
+              <IconPlusCircle size={20} /> Começar treino
+            </button>
+          ),
+          actionSlot,
+        )}
+
+      {rotinas && lista.data && (
+        <Sheet title="Começar treino" subtitle="de qual rotina?" onClose={() => setRotinas(false)}>
+          <div className="px-5 pb-6 grid gap-2">
+            {lista.data.map((r) => (
+              <button key={r.id} className="btn" style={{ minHeight: 48 }} onClick={() => comecar.mutate(r.id)}>
+                {r.name}
+              </button>
+            ))}
+            <button className="btn btn-ghost" style={{ minHeight: 48 }} onClick={() => comecar.mutate(null)}>
+              Sessão livre, sem rotina
+            </button>
+          </div>
+        </Sheet>
+      )}
+
+      {editando && (
+        <RotinaSheet
+          base={"nova" in editando ? null : editando}
+          onClose={() => setEditando(null)}
+          onPronto={() => {
+            recarrega();
+            setEditando(null);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function Bloco({ titulo, valor }: { titulo: string; valor: string }) {
+  return (
+    <div style={{ background: "var(--card-2)", borderRadius: 14, padding: "9px 10px" }}>
+      <div style={{ fontSize: 11.5, fontWeight: 800, color: "var(--ink-3)" }}>{titulo}</div>
+      <div className="num" style={{ fontSize: 17, fontWeight: 800, paddingTop: 2 }}>
+        {valor}
+      </div>
+    </div>
+  );
+}
+
+function TerminarBotao({ sessao, onPronto }: { sessao: Workout; onPronto: () => void }) {
+  const terminar = useMutation({
+    mutationFn: () => patch(`/training/workouts/${sessao.id}`, { ended: true }),
+    onSuccess: onPronto,
+  });
+  return (
+    <button
+      className="btn btn-primary"
+      style={{ minHeight: 48 }}
+      disabled={terminar.isPending}
+      onClick={() => terminar.mutate()}
+    >
+      <IconCheck size={20} /> Terminar treino
+    </button>
+  );
+}
+
+/** A sessão em andamento: um cartão por exercício, a série de hoje e a da última vez. */
+function SessaoAoVivo({ sessao, onMudou }: { sessao: Workout; onMudou: () => void }) {
+  const [incluir, setIncluir] = useState(false);
+
+  return (
+    <>
+      <section className="card card-pad enter" aria-label="resumo da sessão">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: "var(--ink-2)" }}>Volume até agora</div>
+            <div className="flex items-baseline gap-1.5" style={{ paddingTop: 2 }}>
+              <span className="num" style={{ fontSize: 38, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.02em" }}>
+                {fmtKcal(sessao.volume_kg)}
+              </span>
+              <span style={{ fontSize: 15, fontWeight: 700, color: "var(--ink-2)" }}>kg</span>
+            </div>
+          </div>
+          <span className="pill pill-brand">
+            {sessao.sets_done} {sessao.sets_done === 1 ? "série feita" : "séries feitas"}
+          </span>
+        </div>
+      </section>
+
+      {sessao.exercises.map((e) => (
+        <ExercicioCard key={e.exercise_id} workoutId={sessao.id} bloco={e} onMudou={onMudou} />
+      ))}
+
+      <button className="btn mt-4" style={{ width: "100%", minHeight: 48 }} onClick={() => setIncluir(true)}>
+        <IconPlus size={18} /> Outro exercício
+      </button>
+
+      {incluir && (
+        <EscolherExercicio
+          onClose={() => setIncluir(false)}
+          onEscolher={(ex) => {
+            post(`/training/workouts/${sessao.id}/sets`, { exercise_id: ex.id, done: false }).then(() => {
+              onMudou();
+              setIncluir(false);
+            });
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function ExercicioCard({
+  workoutId,
+  bloco,
+  onMudou,
+}: {
+  workoutId: string;
+  bloco: WorkoutExercise;
+  onMudou: () => void;
+}) {
+  // série nova nasce com o que a última tinha: na academia se repete a carga e se
+  // muda uma coisa de cada vez
+  const ultima = bloco.sets[bloco.sets.length - 1];
+  const incluir = useMutation({
+    mutationFn: () =>
+      post(`/training/workouts/${workoutId}/sets`, {
+        exercise_id: bloco.exercise_id,
+        reps: ultima?.reps ?? null,
+        load_kg: ultima?.load_kg ?? null,
+        done: false,
+      }),
+    onSuccess: onMudou,
+  });
+
+  return (
+    <section className="card mt-4 enter" aria-label={bloco.name}>
+      <div className="card-pad" style={{ paddingBottom: 6 }}>
+        <h2 style={{ fontSize: 17, fontWeight: 800 }}>{bloco.name}</h2>
+        <p className="food-sub" style={{ paddingTop: 2 }}>
+          {bloco.previous ? (
+            <>
+              última vez em <span className="num">{dayMonth(bloco.previous.date)}</span>:{" "}
+              <span className="num">
+                {bloco.previous.sets
+                  .filter((s) => s.done)
+                  .map((s) => `${s.reps ?? "—"}×${fmtNum(s.load_kg, 1)}`)
+                  .join(" · ") || "—"}
+              </span>
+            </>
+          ) : (
+            "primeira vez com este exercício"
+          )}
+        </p>
+      </div>
+
+      <div className="px-4">
+        {bloco.sets.map((s, i) => (
+          <SerieLinha
+            key={s.id}
+            serie={s}
+            anterior={bloco.previous?.sets[i] ?? null}
+            onMudou={onMudou}
+          />
+        ))}
+      </div>
+
+      <div className="px-4 pb-4 pt-2">
+        <button
+          className="btn btn-brand-ghost btn-sm"
+          disabled={incluir.isPending}
+          onClick={() => incluir.mutate()}
+        >
+          <IconPlus size={16} /> série
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function SerieLinha({
+  serie,
+  anterior,
+  onMudou,
+}: {
+  serie: WorkoutSet;
+  anterior: WorkoutSet | null;
+  onMudou: () => void;
+}) {
+  const [reps, setReps] = useState(serie.reps ?? 0);
+  const [carga, setCarga] = useState(serie.load_kg ?? 0);
+  useEffect(() => {
+    setReps(serie.reps ?? 0);
+    setCarga(serie.load_kg ?? 0);
+  }, [serie.reps, serie.load_kg]);
+
+  const salvar = useMutation({
+    mutationFn: (dados: Record<string, unknown>) => patch(`/training/sets/${serie.id}`, dados),
+    onSuccess: onMudou,
+  });
+  const remover = useMutation({
+    mutationFn: () => del(`/training/sets/${serie.id}`),
+    onSuccess: onMudou,
+  });
+
+  const marcar = () => salvar.mutate({ done: !serie.done, reps, load_kg: carga });
+
+  return (
+    <div
+      className="grid items-center gap-2 py-2"
+      style={{ gridTemplateColumns: "26px 1fr 1fr 44px", borderTop: "1px solid var(--line)" }}
+    >
+      <span className="num" style={{ fontWeight: 800, color: serie.done ? "var(--ink)" : "var(--ink-3)" }}>
+        {serie.set_no}
+      </span>
+      <label className="grid gap-0.5">
+        <span style={{ fontSize: 10.5, fontWeight: 700, color: "var(--ink-3)" }}>
+          reps {anterior?.reps != null && <span className="num">· {anterior.reps}</span>}
+        </span>
+        <CampoNumero
+          className="field num"
+          style={{ padding: "8px 10px" }}
+          value={reps}
+          onChange={setReps}
+          onBlur={() => reps !== (serie.reps ?? 0) && salvar.mutate({ reps })}
+          aria-label={`repetições da série ${serie.set_no}`}
+        />
+      </label>
+      <label className="grid gap-0.5">
+        <span style={{ fontSize: 10.5, fontWeight: 700, color: "var(--ink-3)" }}>
+          kg {anterior?.load_kg != null && <span className="num">· {fmtNum(anterior.load_kg, 1)}</span>}
+        </span>
+        <CampoNumero
+          className="field num"
+          style={{ padding: "8px 10px" }}
+          value={carga}
+          onChange={setCarga}
+          onBlur={() => carga !== (serie.load_kg ?? 0) && salvar.mutate({ load_kg: carga })}
+          aria-label={`carga da série ${serie.set_no}`}
+        />
+      </label>
+      <button
+        aria-label={serie.done ? `desfazer série ${serie.set_no}` : `marcar série ${serie.set_no} como feita`}
+        disabled={salvar.isPending}
+        onClick={marcar}
+        onDoubleClick={() => remover.mutate()}
+        style={{
+          width: 40,
+          height: 40,
+          borderRadius: 999,
+          display: "grid",
+          placeItems: "center",
+          justifySelf: "end",
+          background: serie.done ? "var(--brand)" : "transparent",
+          color: serie.done ? "var(--brand-ink)" : "var(--ink-3)",
+          border: serie.done ? "none" : "2px solid var(--line-strong)",
+        }}
+      >
+        {serie.done ? <IconCheck size={19} /> : null}
+      </button>
+    </div>
+  );
+}
+
+function EscolherExercicio({
+  onClose,
+  onEscolher,
+}: {
+  onClose: () => void;
+  onEscolher: (e: Exercise) => void;
+}) {
+  const [q, setQ] = useState("");
+  const lista = useQuery({
+    queryKey: ["exercises", q],
+    queryFn: () => get<Exercise[]>(`/training/exercises?q=${encodeURIComponent(q)}`),
+  });
+
+  return (
+    <Sheet title="Exercício" subtitle="da base ou seu" onClose={onClose}>
+      <div className="px-5">
+        <input
+          className="field"
+          placeholder="supino, agachamento, rosca…"
+          value={q}
+          autoFocus
+          onChange={(e) => setQ(e.target.value)}
+          aria-label="Buscar exercício"
+        />
+      </div>
+      <div className="overflow-y-auto px-5 pb-6" style={{ minHeight: 260 }}>
+        {lista.data?.map((e) => (
+          <button
+            key={e.id}
+            className="food-row w-full text-left"
+            style={{ alignItems: "center" }}
+            onClick={() => onEscolher(e)}
+          >
+            <span className="min-w-0">
+              <span className="food-name block truncate">{e.name}</span>
+              <span className="food-sub">
+                {[e.muscle_group, e.equipment].filter(Boolean).join(" · ")}
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </Sheet>
+  );
+}
+
+function RotinaSheet({
+  base,
+  onClose,
+  onPronto,
+}: {
+  base: Routine | null;
+  onClose: () => void;
+  onPronto: () => void;
+}) {
+  const [nome, setNome] = useState(base?.name ?? "");
+  const [itens, setItens] = useState(
+    base?.exercises.map((e) => ({
+      exercise_id: e.exercise_id,
+      name: e.name,
+      target_sets: e.target_sets ?? 3,
+      target_reps: e.target_reps ?? 10,
+    })) ?? [],
+  );
+  const [buscando, setBuscando] = useState(false);
+
+  const salvar = useMutation({
+    mutationFn: () => {
+      const corpo = {
+        name: nome.trim(),
+        exercises: itens.map((i) => ({
+          exercise_id: i.exercise_id,
+          target_sets: i.target_sets,
+          target_reps: i.target_reps,
+        })),
+      };
+      return base ? patch(`/training/routines/${base.id}`, corpo) : post("/training/routines", corpo);
+    },
+    onSuccess: onPronto,
+  });
+  const arquivar = useMutation({
+    mutationFn: () => del(`/training/routines/${base!.id}`),
+    onSuccess: onPronto,
+  });
+
+  if (buscando) {
+    return (
+      <EscolherExercicio
+        onClose={() => setBuscando(false)}
+        onEscolher={(e) => {
+          setItens((l) => [...l, { exercise_id: e.id, name: e.name, target_sets: 3, target_reps: 10 }]);
+          setBuscando(false);
+        }}
+      />
+    );
+  }
+
+  return (
+    <Sheet
+      title={base ? base.name : "Nova rotina"}
+      subtitle="os exercícios do dia, na ordem"
+      onClose={onClose}
+      footer={
+        <button
+          className="btn btn-primary"
+          style={{ minHeight: 50 }}
+          disabled={!nome.trim() || itens.length === 0 || salvar.isPending}
+          onClick={() => salvar.mutate()}
+        >
+          {salvar.isPending ? "Salvando…" : "Salvar"}
+        </button>
+      }
+    >
+      <div className="px-5 pb-4 grid gap-4 overflow-y-auto">
+        <label className="grid gap-1.5">
+          <span className="fld-label">Nome</span>
+          <input
+            className="field"
+            value={nome}
+            placeholder="Treino A — peito e tríceps"
+            onChange={(e) => setNome(e.target.value)}
+          />
+        </label>
+
+        <div className="grid gap-2">
+          <div className="flex items-baseline justify-between">
+            <span className="fld-label">Exercícios</span>
+            <button className="btn btn-brand-ghost btn-sm" onClick={() => setBuscando(true)}>
+              + exercício
+            </button>
+          </div>
+          {itens.length === 0 && (
+            <p style={{ color: "var(--ink-3)", fontWeight: 600, fontSize: 13.5 }}>
+              Nenhum ainda. A sessão nasce desta lista já montada.
+            </p>
+          )}
+          {itens.map((i, idx) => (
+            <div key={idx} className="grid items-center gap-2" style={{ gridTemplateColumns: "1fr 64px 64px 40px" }}>
+              <span className="food-name truncate">{i.name}</span>
+              <CampoNumero
+                className="field num"
+                style={{ padding: "8px 8px" }}
+                value={i.target_sets}
+                aria-label={`séries de ${i.name}`}
+                onChange={(v) => setItens((l) => l.map((x, j) => (j === idx ? { ...x, target_sets: v } : x)))}
+              />
+              <CampoNumero
+                className="field num"
+                style={{ padding: "8px 8px" }}
+                value={i.target_reps}
+                aria-label={`repetições de ${i.name}`}
+                onChange={(v) => setItens((l) => l.map((x, j) => (j === idx ? { ...x, target_reps: v } : x)))}
+              />
+              <button
+                className="btn btn-ghost btn-sm btn-pill"
+                aria-label={`tirar ${i.name}`}
+                onClick={() => setItens((l) => l.filter((_, j) => j !== idx))}
+              >
+                <IconMinus size={16} />
+              </button>
+            </div>
+          ))}
+          {itens.length > 0 && (
+            <div className="flex gap-2" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ink-3)" }}>
+              <span style={{ marginLeft: "auto", width: 64, textAlign: "center" }}>séries</span>
+              <span style={{ width: 64, textAlign: "center" }}>reps</span>
+              <span style={{ width: 40 }} />
+            </div>
+          )}
+        </div>
+
+        {salvar.isError && (
+          <p role="alert" style={{ color: "var(--over)", fontWeight: 600 }}>
+            {(salvar.error as Error).message}
+          </p>
+        )}
+
+        {base && (
+          <button
+            className="btn btn-danger btn-sm"
+            style={{ justifySelf: "start" }}
+            disabled={arquivar.isPending}
+            onClick={() => arquivar.mutate()}
+          >
+            <IconUndo size={15} /> Arquivar rotina
+          </button>
+        )}
+      </div>
+    </Sheet>
+  );
+}

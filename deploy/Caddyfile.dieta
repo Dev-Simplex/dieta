@@ -1,0 +1,29 @@
+# Bloco do Dieta para o Caddyfile do servidor (o Caddy é compartilhado com os outros apps).
+# `handle_path` tira o /api antes de repassar: o navegador chama /api/auth/login e a
+# API recebe /auth/login. É o mesmo desenho do proxy de desenvolvimento.
+#
+# Conector MCP (desde 14/12/2026): /mcp, os metadados OAuth e as rotas OAuth chegam à API SEM tirar
+# prefixo (o SDK responde no caminho exato, e o issuer é https://dieta.spx.ia.br).
+#
+# Depois de acrescentar: docker exec caddy caddy validate --config /etc/caddy/Caddyfile
+#                        docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+
+dieta.spx.ia.br {
+    encode zstd gzip
+    @conector path /mcp /mcp/* /.well-known/oauth-authorization-server /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /authorize /token /register /revoke /oauth/*
+    handle @conector {
+        reverse_proxy dieta-api:8042 {
+            flush_interval -1
+        }
+    }
+    handle_path /api/* {
+        reverse_proxy dieta-api:8042
+    }
+    handle {
+        reverse_proxy dieta-web:3000
+    }
+    log {
+        output stdout
+        format console
+    }
+}

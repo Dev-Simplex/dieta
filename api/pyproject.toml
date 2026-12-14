@@ -1,0 +1,53 @@
+[project]
+name = "dieta-api"
+version = "0.1.0"
+description = "Dieta — API e motor nutricional (plano, diário, corpo e treino)"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.115,<0.116",
+    "uvicorn[standard]>=0.32,<0.35",
+    "asyncpg>=0.30,<0.31",
+    "pydantic>=2.9,<3",
+    "pyjwt>=2.9,<3",
+    "bcrypt>=4.2,<5",
+    "python-dotenv>=1.0,<2",
+    # O Windows não traz a base de fusos do sistema: sem isto, ZoneInfo("America/Cuiaba")
+    # levanta ZoneInfoNotFoundError e toda rota que usa a data de hoje devolve 500.
+    "tzdata>=2024.1",
+    # busca de produto de marca no Open Food Facts (services/produtos.py)
+    "httpx>=0.27,<0.29",
+    "mcp>=2.3,<3",
+    # formulário da tela de entrar e permitir do conector (fastapi.Form)
+    "python-multipart>=0.0.20",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.24,<0.25",
+    "httpx>=0.27,<0.29",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # Depends() em default de parâmetro é o padrão do FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]  # fixtures de uma linha são mais legíveis do que quebradas
+"app/conector/*" = ["E501"]  # descrições de ferramenta e CSS são prosa/linha única, lidas por modelo e navegador
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

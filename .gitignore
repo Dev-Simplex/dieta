@@ -1,0 +1,45 @@
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dados sensíveis — nunca no git
+*.dump
+*.sql.gz
+assets/
+uploads/
+etl/export/
+etl/fixtures/private/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Claude Code local
+.claude/settings.local.json
+
+# Playwright MCP (capturas locais)
+.playwright-mcp/
+
+# Impeccable: capturas de revisão (dados do diário), não versionar
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/

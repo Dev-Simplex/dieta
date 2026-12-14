@@ -1,0 +1,5 @@
+{
+  "_comment": "Copie para etl/fixtures/private/profiles.json (ignorado pelo git) e preencha com os dados reais. Chave = nome da pessoa como aparece na planilha.",
+  "Pessoa A": {"email": "a@exemplo.com", "sex": "male", "birth_date": "AAAA-MM-DD", "height_cm": 175, "weight_kg": 80},
+  "Pessoa B": {"email": "b@exemplo.com", "sex": "female", "birth_date": "AAAA-MM-DD", "height_cm": 165, "weight_kg": 60}
+}

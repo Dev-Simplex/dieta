@@ -1,0 +1,33 @@
+# Postgres 16 local para desenvolvimento do Dieta.
+#
+# Uso:
+#   docker compose up -d        # sobe o banco
+#   docker compose down         # para (mantém os dados no volume)
+#   docker compose down -v      # para e APAGA os dados (cuidado)
+#
+# As credenciais abaixo são só de DEV LOCAL. Em produção tudo vem
+# por variável de ambiente; nunca commitar credenciais reais. Ver .env.example.
+#
+# Porta do host: 5442 (fora da 5432, para não brigar com outro Postgres local).
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: dieta-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dieta}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dieta_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-dieta}
+    ports:
+      - "${POSTGRES_PORT:-5442}:5432"
+    volumes:
+      - dieta_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dieta} -d ${POSTGRES_DB:-dieta}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dieta_pgdata:

@@ -1,0 +1,685 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ---------------------------------------------------------------------------
+   Mundo: o app de comida amigável — cartões claros, macros com cor própria e
+   números grandes. Cada macro tem duas cores: a viva, para barra e ponto, e a
+   escura, para texto, porque âmbar vivo sobre branco não passa de contraste.
+   Caloria não tem matiz: é o número principal, em tinta, para não disputar com
+   os três macros (o app de referência pinta caloria de azul e colide com proteína).
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-ui: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  --color-ground: var(--ground);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-carb: var(--carb-text);
+  --color-protein: var(--protein-text);
+  --color-fat: var(--fat-text);
+  --color-over: var(--over);
+  --color-ok: var(--ok);
+}
+
+:root {
+  --ground: #f4f5f7;
+  --card: #ffffff;
+  --card-2: #f8f9fb;
+  --ink: #1f2430;
+  --ink-2: #5b6472;
+  --ink-3: #6b7482; /* secundário legível: 4,6:1 no branco */
+  --line: #e8eaee;
+  --line-strong: #d8dce3;
+
+  --brand: #f0564b;
+  /* o tom mais fundo: fundo do primário sob o dedo e texto sobre o wash.
+     Enquanto era igual ao --brand-on-card, o botão principal não respondia ao toque. */
+  --brand-strong: #b82d23;
+  --brand-ink: #ffffff;
+  --brand-wash: #fff1ef;
+  /* áreas grandes pintadas de marca (topo, capa da sessão inicial). No claro é o
+     próprio coral; no escuro escurece, senão a barra vira uma lanterna às 04h30. */
+  --brand-surface: #d8392e;
+  --brand-surface-ink: #ffffff;
+  /* coral que carrega TEXTO: 4,6:1 no branco. O #f0564b vivo fica para medidor,
+     anel do "agora", ponto da aba e washes, onde não há letra em cima. */
+  --brand-on-card: #d8392e;
+
+  /* macro: cor viva (gráfico) e cor de texto (legível) */
+  --carb: #ec4899;
+  --carb-text: #c2185b;
+  --carb-wash: #fde7f1;
+  --protein: #3b82f6;
+  --protein-text: #1d4ed8;
+  --protein-wash: #e6eeff;
+  --fat: #f59e0b;
+  --fat-text: #a45a06;
+  --fat-wash: #fdf0d9;
+
+  --ok: #15803d;
+  --over: #dc2626;
+  --over-wash: #fdeaea;
+
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-field: 12px;
+
+  --shadow-card: 0 1px 2px rgba(31, 36, 48, 0.05), 0 10px 24px -14px rgba(31, 36, 48, 0.22);
+  --shadow-lift: 0 2px 6px rgba(31, 36, 48, 0.07), 0 18px 40px -18px rgba(31, 36, 48, 0.3);
+  --shadow-sheet: 0 -10px 40px -12px rgba(15, 18, 26, 0.3);
+
+  /* uma só lei de movimento na página inteira */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 140ms;
+  --base: 260ms;
+  --slow: 460ms;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #11141a;
+    --card: #1a1e26;
+    --card-2: #20242d;
+    --ink: #eef1f6;
+    --ink-2: #aab2c0;
+    --ink-3: #98a1b0;
+    --line: #2a2f3a;
+    --line-strong: #39404d;
+
+    --brand: #ff6f63;
+    --brand-strong: #ff8b81;
+    --brand-ink: #24110f;
+    --brand-wash: #33201e;
+    --brand-surface: #7e2e27;
+    --brand-surface-ink: #ffe7e4;
+    --brand-on-card: #ff6f63;
+
+    --carb: #f472b6;
+    --carb-text: #f9a8d4;
+    --carb-wash: #3a1f30;
+    --protein: #60a5fa;
+    --protein-text: #93c5fd;
+    --protein-wash: #1b2a44;
+    --fat: #fbbf24;
+    --fat-text: #fcd34d;
+    --fat-wash: #3a2d14;
+
+    --ok: #4ade80;
+    --over: #f87171;
+    --over-wash: #3b1d1d;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    --shadow-sheet: 0 -10px 40px -12px rgba(0, 0, 0, 0.75);
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #11141a;
+  --card: #1a1e26;
+  --card-2: #20242d;
+  --ink: #eef1f6;
+  --ink-2: #aab2c0;
+  --ink-3: #98a1b0;
+  --line: #2a2f3a;
+  --line-strong: #39404d;
+  --brand: #ff6f63;
+  --brand-strong: #ff8b81;
+  --brand-ink: #24110f;
+  --brand-wash: #33201e;
+  --brand-surface: #7e2e27;
+  --brand-surface-ink: #ffe7e4;
+  --brand-on-card: #ff6f63;
+  --carb: #f472b6;
+  --carb-text: #f9a8d4;
+  --carb-wash: #3a1f30;
+  --protein: #60a5fa;
+  --protein-text: #93c5fd;
+  --protein-wash: #1b2a44;
+  --fat: #fbbf24;
+  --fat-text: #fcd34d;
+  --fat-wash: #3a2d14;
+  --ok: #4ade80;
+  --over: #f87171;
+  --over-wash: #3b1d1d;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  --shadow-sheet: 0 -10px 40px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* ---------------------------------------------------------------------------
+   Base e superfícies do navegador
+   --------------------------------------------------------------------------- */
+html {
+  background: var(--ground);
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+input,
+textarea {
+  caret-color: var(--brand);
+  accent-color: var(--brand);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------------------------
+   Vocabulário
+   --------------------------------------------------------------------------- */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.muted {
+  color: var(--ink-3);
+}
+/* cabeçalho coral com a barriga arredondada */
+.topbar {
+  background: var(--brand-surface);
+  color: var(--brand-surface-ink);
+  border-radius: 0 0 26px 26px;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 18px;
+  box-shadow: var(--shadow-card);
+}
+.topbar-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.topbar-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  /* secundário sobre cor: tinge do próprio fundo, nunca cinza */
+  color: color-mix(in srgb, var(--brand-surface-ink) 90%, var(--brand-surface));
+}
+.topbar-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--brand-surface-ink);
+  background: color-mix(in srgb, var(--brand-surface-ink) 14%, transparent);
+}
+.topbar-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand-surface-ink) 24%, transparent);
+}
+
+/* cartão */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.card-pad {
+  padding: 14px 16px;
+}
+.card.is-now {
+  box-shadow:
+    0 0 0 2px var(--brand),
+    var(--shadow-lift);
+}
+
+/* a régua de três segmentos que resume o macro da refeição */
+.macro-rule {
+  display: flex;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+.macro-rule i {
+  display: block;
+  height: 100%;
+}
+
+/* pastilha de macro do topo */
+.macro {
+  display: grid;
+  gap: 5px;
+}
+.macro-name {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.macro-val {
+  font-size: 15px;
+  font-weight: 800;
+}
+.meter {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+/* A barra ocupa a pista inteira e cresce por transform: escala e deslocamento não
+   disparam layout, então o medidor sobe liso mesmo com a lista toda na tela. */
+.meter i,
+.meter span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transform-origin: left center;
+  transition: transform var(--slow) var(--ease);
+}
+.meter span {
+  /* O previsto fala a mesma língua do histograma: listras a 45°, não uma
+     transparência que o sol da academia apaga. Listra esticada vira outra coisa,
+     então este aqui não escala — aparece por recorte. */
+  transform: none;
+  transition: clip-path var(--slow) var(--ease);
+}
+
+/* botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-btn);
+  font-weight: 700;
+  font-size: 14.5px;
+  background: var(--card-2);
+  color: var(--ink);
+}
+.btn:hover:not(:disabled) {
+  background: var(--line);
+}
+.btn-primary {
+  background: var(--brand-on-card);
+  color: var(--brand-ink);
+  box-shadow: 0 6px 16px -8px var(--brand);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-strong);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--card-2);
+}
+.btn-brand-ghost {
+  background: transparent;
+  color: var(--brand-on-card);
+  font-weight: 800;
+}
+.btn-brand-ghost:hover:not(:disabled) {
+  background: var(--brand-wash);
+}
+.btn-danger {
+  background: transparent;
+  color: var(--over);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--over-wash);
+}
+/* nada abaixo de 40 px: o app é de uma mão, em pé, na academia */
+.btn-sm {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+.btn-pill {
+  border-radius: 999px;
+}
+
+/* pastilha */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--card-2);
+  color: var(--ink-2);
+}
+.pill-brand {
+  background: var(--brand-wash);
+  color: var(--brand-strong);
+}
+.pill-ok {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+}
+.pill-over {
+  background: var(--over-wash);
+  color: var(--over);
+}
+.pill-dashed {
+  background: transparent;
+  border: 1.5px dashed var(--line-strong);
+  color: var(--ink-3);
+}
+
+/* linha de alimento */
+.food-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  transition: background-color var(--base) var(--ease);
+}
+.food-row:first-child {
+  border-top: 0;
+}
+.food-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+.food-sub {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.food-kcal {
+  font-size: 16px;
+  font-weight: 800;
+}
+.food-macros {
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.is-planned .food-name,
+.is-planned .food-kcal {
+  color: var(--ink-3);
+}
+.is-skipped .food-name {
+  text-decoration: line-through;
+  color: var(--ink-3);
+}
+.is-skipped .food-kcal {
+  color: var(--ink-3);
+}
+
+/* campo */
+.fld-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.field {
+  width: 100%;
+  background: var(--card-2);
+  color: var(--ink);
+  /* contorno em repouso: sem ele o campo lê como bloco cinza inerte e só
+     parece campo depois que a pessoa adivinha que é um */
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-field);
+  padding: 11px 13px;
+  font: inherit;
+  font-weight: 600;
+  outline: none;
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+.field::placeholder {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.field:focus {
+  border-color: var(--brand);
+  background: var(--card);
+}
+/* O navegador pinta campo preenchido automaticamente de azul-claro e apaga o mundo.
+   A sombra interna devolve a superfície do app; a senha salva é o caso comum aqui. */
+.field:-webkit-autofill,
+.field:-webkit-autofill:hover,
+.field:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 100px var(--card-2) inset;
+  caret-color: var(--brand);
+}
+.field:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px var(--card) inset;
+}
+
+/* segmentado */
+.seg {
+  display: grid;
+  background: var(--card-2);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  border-radius: 999px;
+  padding: 11px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(31, 36, 48, 0.12);
+}
+
+/* barra de abas */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--card) 96%, transparent);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* Em tela larga a barra deixa de ser uma faixa de ponta a ponta e vira uma peça
+   apoiada na mesma coluna do conteúdo — o app continua sendo de celular. */
+@media (min-width: 640px) {
+  .tabbar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 592px;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 34px rgba(31, 36, 48, 0.09);
+  }
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.tab.is-on {
+  color: var(--brand-on-card);
+}
+.tab-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color var(--base) var(--ease);
+}
+.tab.is-on .tab-dot {
+  background: var(--brand);
+}
+.action-slot {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.action-slot:not(:empty) {
+  padding: 10px 16px 4px;
+}
+.action-slot > * {
+  width: 100%;
+}
+
+/* folha */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 18, 26, 0.45);
+  backdrop-filter: blur(2px);
+  animation: fade var(--base) var(--ease);
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  max-height: 92dvh;
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  box-shadow: var(--shadow-sheet);
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+  animation: rise var(--base) var(--ease);
+}
+.sheet-grip {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  margin: 8px auto 2px;
+}
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+    opacity: 0.4;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 720px) {
+  .sheet {
+    left: 50%;
+    right: auto;
+    width: 560px;
+    transform: translateX(-50%);
+    border-radius: 24px;
+    bottom: 24px;
+  }
+  @keyframes rise {
+    from {
+      transform: translate(-50%, 28px);
+      opacity: 0.4;
+    }
+    to {
+      transform: translate(-50%, 0);
+    }
+  }
+}
+
+/* entrada dos cartões: um momento só, a partir de um estado já visível */
+.enter {
+  animation: enter var(--slow) var(--ease) both;
+}
+@keyframes enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(10px);
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--card-2) 0%, var(--line) 50%, var(--card-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+  border-radius: 12px;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
