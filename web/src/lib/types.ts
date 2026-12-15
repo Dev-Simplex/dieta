@@ -239,6 +239,15 @@ export type Exercise = {
   equipment: string | null;
   kind: "strength" | "cardio" | "mobility";
 };
+export type ProgressionKind = "none" | "linear" | "double" | "triple";
+export type ProgressionSuggestion = {
+  kind: ProgressionKind;
+  action: "repeat" | "add_load" | "add_reps" | "add_set";
+  sets: number;
+  reps: number;
+  load_kg: number | null;
+  reason: string;
+};
 export type RoutineExercise = {
   id: string;
   exercise_id: string;
@@ -249,6 +258,12 @@ export type RoutineExercise = {
   target_reps: number | null;
   target_rest_s: number | null;
   notes: string | null;
+  progression_type: ProgressionKind;
+  rep_min: number | null;
+  rep_max: number | null;
+  set_min: number | null;
+  set_max: number | null;
+  load_step_kg: number;
 };
 export type Routine = {
   id: string;
@@ -274,6 +289,7 @@ export type WorkoutExercise = {
   kind: Exercise["kind"];
   sets: WorkoutSet[];
   previous: { date: string; sets: WorkoutSet[] } | null;
+  progression: ProgressionSuggestion | null;
 };
 export type Workout = {
   id: string;

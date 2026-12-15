@@ -8,11 +8,20 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { del, get, patch, post } from "../lib/api";
-import type { Exercise, Routine, TrainingSummary, Workout, WorkoutExercise, WorkoutSet } from "../lib/types";
+import type {
+  Exercise,
+  ProgressionKind,
+  Routine,
+  TrainingSummary,
+  Workout,
+  WorkoutExercise,
+  WorkoutSet,
+} from "../lib/types";
 import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
+import { Segmented } from "../components/Segmented";
 import { IconCheck, IconMinus, IconPlus, IconPlusCircle, IconUndo } from "../lib/icons";
 
 export default function Training() {
@@ -102,6 +111,17 @@ export default function Training() {
                           {r.exercises.length} {r.exercises.length === 1 ? "exercício" : "exercícios"}
                           {r.exercises.length > 0 ? ` · ${r.exercises.map((e) => e.name).slice(0, 2).join(", ")}…` : ""}
                         </span>
+                        {r.exercises.some((e) => e.progression_type !== "none") && (
+                          <span className="flex flex-wrap gap-1.5" style={{ marginTop: 4 }}>
+                            {[...new Set(r.exercises.map((e) => e.progression_type))]
+                              .filter((k) => k !== "none")
+                              .map((k) => (
+                                <span key={k} className="pill pill-brand">
+                                  {rotuloProgressao(k)}
+                                </span>
+                              ))}
+                          </span>
+                        )}
                       </button>
                       <button
                         className="btn btn-sm"
@@ -335,6 +355,22 @@ function ExercicioCard({
             "primeira vez com este exercício"
           )}
         </p>
+        {bloco.progression && bloco.progression.kind !== "none" && (
+          <div className="mt-2" style={{ background: "var(--brand-wash)", borderRadius: 12, padding: "8px 11px" }}>
+            <div className="flex items-baseline justify-between gap-2">
+              <span style={{ fontSize: 11.5, fontWeight: 800, color: "var(--brand-strong)" }}>
+                META DE HOJE · {rotuloProgressao(bloco.progression.kind).toUpperCase()}
+              </span>
+              <span className="num" style={{ fontSize: 15, fontWeight: 800 }}>
+                {bloco.progression.sets}×{bloco.progression.reps}
+                {bloco.progression.load_kg != null ? ` · ${fmtNum(bloco.progression.load_kg, 1)} kg` : ""}
+              </span>
+            </div>
+            <p style={{ fontSize: 12.5, fontWeight: 600, color: "var(--ink-2)", paddingTop: 2 }}>
+              {bloco.progression.reason}
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="px-4">
@@ -491,6 +527,64 @@ function EscolherExercicio({
   );
 }
 
+type ItemRotina = {
+  exercise_id: string;
+  name: string;
+  target_sets: number;
+  target_reps: number;
+  progression_type: ProgressionKind;
+  rep_min: number;
+  rep_max: number;
+  set_min: number;
+  set_max: number;
+  load_step_kg: number;
+};
+
+const itemNovo: Omit<ItemRotina, "exercise_id" | "name"> = {
+  target_sets: 3,
+  target_reps: 10,
+  progression_type: "none",
+  rep_min: 8,
+  rep_max: 12,
+  set_min: 3,
+  set_max: 5,
+  load_step_kg: 2.5,
+};
+
+const faixa = (k: ProgressionKind) => k === "double" || k === "triple";
+
+function rotuloProgressao(k: ProgressionKind) {
+  return { none: "Fixa", linear: "Linear", double: "Dupla", triple: "Tripla" }[k];
+}
+
+function explicaProgressao(k: ProgressionKind) {
+  return {
+    none: "",
+    linear: "Fechou todas as séries nas reps da meta? A carga sobe na próxima.",
+    double: "Sobe uma repetição por vez até o fim da faixa; fechou a faixa, sobe a carga e volta ao começo.",
+    triple: "Primeiro as repetições, depois mais uma série; fechou séries e reps no máximo, sobe a carga.",
+  }[k];
+}
+
+function Campo({
+  rotulo,
+  valor,
+  onChange,
+  nome,
+}: {
+  rotulo: string;
+  valor: number;
+  onChange: (v: number) => void;
+  nome: string;
+}) {
+  return (
+    <label className="grid gap-0.5">
+      <span style={{ fontSize: 10.5, fontWeight: 700, color: "var(--ink-3)" }}>{rotulo}</span>
+      <CampoNumero className="field num" style={{ padding: "8px 10px" }} value={valor} aria-label={nome} onChange={onChange} />
+    </label>
+  );
+}
+
 function RotinaSheet({
   base,
   onClose,
@@ -507,6 +601,12 @@ function RotinaSheet({
       name: e.name,
       target_sets: e.target_sets ?? 3,
       target_reps: e.target_reps ?? 10,
+      progression_type: e.progression_type,
+      rep_min: e.rep_min ?? e.target_reps ?? 8,
+      rep_max: e.rep_max ?? (e.target_reps ?? 8) + 4,
+      set_min: e.set_min ?? e.target_sets ?? 3,
+      set_max: e.set_max ?? (e.target_sets ?? 3) + 2,
+      load_step_kg: e.load_step_kg ?? 2.5,
     })) ?? [],
   );
   const [buscando, setBuscando] = useState(false);
@@ -517,8 +617,14 @@ function RotinaSheet({
         name: nome.trim(),
         exercises: itens.map((i) => ({
           exercise_id: i.exercise_id,
-          target_sets: i.target_sets,
-          target_reps: i.target_reps,
+          target_sets: i.progression_type === "triple" ? i.set_min : i.target_sets,
+          target_reps: i.progression_type === "double" || i.progression_type === "triple" ? i.rep_min : i.target_reps,
+          progression_type: i.progression_type,
+          rep_min: faixa(i.progression_type) ? i.rep_min : null,
+          rep_max: faixa(i.progression_type) ? i.rep_max : null,
+          set_min: i.progression_type === "triple" ? i.set_min : null,
+          set_max: i.progression_type === "triple" ? i.set_max : null,
+          load_step_kg: i.load_step_kg,
         })),
       };
       return base ? patch(`/training/routines/${base.id}`, corpo) : post("/training/routines", corpo);
@@ -535,7 +641,7 @@ function RotinaSheet({
       <EscolherExercicio
         onClose={() => setBuscando(false)}
         onEscolher={(e) => {
-          setItens((l) => [...l, { exercise_id: e.id, name: e.name, target_sets: 3, target_reps: 10 }]);
+          setItens((l) => [...l, { ...itemNovo, exercise_id: e.id, name: e.name }]);
           setBuscando(false);
         }}
       />
@@ -581,39 +687,59 @@ function RotinaSheet({
               Nenhum ainda. A sessão nasce desta lista já montada.
             </p>
           )}
-          {itens.map((i, idx) => (
-            <div key={idx} className="grid items-center gap-2" style={{ gridTemplateColumns: "1fr 64px 64px 40px" }}>
-              <span className="food-name truncate">{i.name}</span>
-              <CampoNumero
-                className="field num"
-                style={{ padding: "8px 8px" }}
-                value={i.target_sets}
-                aria-label={`séries de ${i.name}`}
-                onChange={(v) => setItens((l) => l.map((x, j) => (j === idx ? { ...x, target_sets: v } : x)))}
-              />
-              <CampoNumero
-                className="field num"
-                style={{ padding: "8px 8px" }}
-                value={i.target_reps}
-                aria-label={`repetições de ${i.name}`}
-                onChange={(v) => setItens((l) => l.map((x, j) => (j === idx ? { ...x, target_reps: v } : x)))}
-              />
-              <button
-                className="btn btn-ghost btn-sm btn-pill"
-                aria-label={`tirar ${i.name}`}
-                onClick={() => setItens((l) => l.filter((_, j) => j !== idx))}
-              >
-                <IconMinus size={16} />
-              </button>
-            </div>
-          ))}
-          {itens.length > 0 && (
-            <div className="flex gap-2" style={{ fontSize: 11.5, fontWeight: 700, color: "var(--ink-3)" }}>
-              <span style={{ marginLeft: "auto", width: 64, textAlign: "center" }}>séries</span>
-              <span style={{ width: 64, textAlign: "center" }}>reps</span>
-              <span style={{ width: 40 }} />
-            </div>
-          )}
+          {itens.map((i, idx) => {
+            const muda = (p: Partial<ItemRotina>) =>
+              setItens((l) => l.map((x, j) => (j === idx ? { ...x, ...p } : x)));
+            return (
+              <div key={idx} className="grid gap-2" style={{ background: "var(--card-2)", borderRadius: 14, padding: 10 }}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="food-name truncate">{i.name}</span>
+                  <button
+                    className="btn btn-ghost btn-sm btn-pill"
+                    aria-label={`tirar ${i.name}`}
+                    onClick={() => setItens((l) => l.filter((_, j) => j !== idx))}
+                  >
+                    <IconMinus size={16} />
+                  </button>
+                </div>
+                <Segmented<ProgressionKind>
+                  label={`progressão de ${i.name}`}
+                  value={i.progression_type}
+                  onChange={(v) => muda({ progression_type: v })}
+                  options={[
+                    { value: "none", label: "Fixa" },
+                    { value: "linear", label: "Linear" },
+                    { value: "double", label: "Dupla" },
+                    { value: "triple", label: "Tripla" },
+                  ]}
+                />
+                <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+                  {i.progression_type === "triple" ? (
+                    <>
+                      <Campo rotulo="séries de" valor={i.set_min} onChange={(v) => muda({ set_min: v })} nome={`séries mínimas de ${i.name}`} />
+                      <Campo rotulo="até" valor={i.set_max} onChange={(v) => muda({ set_max: v })} nome={`séries máximas de ${i.name}`} />
+                    </>
+                  ) : (
+                    <Campo rotulo="séries" valor={i.target_sets} onChange={(v) => muda({ target_sets: v })} nome={`séries de ${i.name}`} />
+                  )}
+                  {faixa(i.progression_type) ? (
+                    <>
+                      <Campo rotulo="reps de" valor={i.rep_min} onChange={(v) => muda({ rep_min: v })} nome={`repetições mínimas de ${i.name}`} />
+                      <Campo rotulo="até" valor={i.rep_max} onChange={(v) => muda({ rep_max: v })} nome={`repetições máximas de ${i.name}`} />
+                    </>
+                  ) : (
+                    <Campo rotulo="reps" valor={i.target_reps} onChange={(v) => muda({ target_reps: v })} nome={`repetições de ${i.name}`} />
+                  )}
+                  {i.progression_type !== "none" && (
+                    <Campo rotulo="sobe (kg)" valor={i.load_step_kg} onChange={(v) => muda({ load_step_kg: v })} nome={`quanto sobe a carga de ${i.name}`} />
+                  )}
+                </div>
+                {i.progression_type !== "none" && (
+                  <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-2)" }}>{explicaProgressao(i.progression_type)}</p>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {salvar.isError && (

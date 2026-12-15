@@ -40,6 +40,10 @@ página de permissão. A tela reconhece que você já entrou.
 | `swap_food` | quantos gramas de outro alimento equivalem |
 | `log_weight` | grava a pesagem |
 | `log_workout` | grava séries ("supino 4x8 60") |
+| `search_exercises` | acha o exercício pelo nome, antes de montar rotina |
+| `list_routines` | rotinas, regra de progressão de cada exercício e a meta de hoje |
+| `save_routine` | monta ou troca uma rotina (progressão fixa, linear, dupla ou tripla) |
+| `get_training_progress` | evolução de um exercício e a meta da próxima sessão |
 | `search_product` / `save_product` | produto de marca no Open Food Facts; salva só depois de você conferir a embalagem |
 
 O app faz a conta; o Claude só interpreta a frase. Ele **nunca muda meta, dieta ou plano** (isso é no app).

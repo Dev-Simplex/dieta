@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime
 import json
 from decimal import Decimal
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import HTTPException
 from mcp.server.auth.middleware.auth_context import get_access_token
@@ -60,6 +60,20 @@ class MealItem(BaseModel):
     estimated: bool = Field(
         default=False, description='Verdadeiro se a quantidade é chute ("mais ou menos 200").'
     )
+
+
+class RoutineExercise(BaseModel):
+    exercise: str = Field(description="Nome do exercício.")
+    sets: int = Field(default=3, gt=0, le=20, description="Séries.")
+    reps: int = Field(default=10, gt=0, le=100, description="Repetições por série (ou o início da faixa).")
+    progression: Literal["none", "linear", "double", "triple"] = Field(
+        default="none", description="Regra de progressão."
+    )
+    rep_min: int | None = Field(default=None, gt=0, le=100, description="Faixa de repetições: mínimo.")
+    rep_max: int | None = Field(default=None, gt=0, le=100, description="Faixa de repetições: máximo.")
+    set_min: int | None = Field(default=None, gt=0, le=20, description="Progressão tripla: mínimo de séries.")
+    set_max: int | None = Field(default=None, gt=0, le=20, description="Progressão tripla: máximo de séries.")
+    load_step_kg: float = Field(default=2.5, gt=0, le=100, description="Quanto sobe a carga, em kg.")
 
 
 def _dec(v: float | None) -> Decimal | None:
@@ -337,6 +351,72 @@ def build_server() -> MCPServer:
         except HTTPException as e:
             raise _falha(e) from e
         return "Treino registrado.\n" + _json(r)
+
+    @mcp.tool(title="Buscar exercício", annotations=LEITURA)
+    async def search_exercises(
+        query: str = Field(min_length=2, description='Parte do nome, ex.: "supino", "agachamento".'),
+    ) -> str:
+        """Procura exercício pelo nome no catálogo da pessoa. Use antes de montar uma rotina, para
+        escolher o nome certo."""
+        ctx = await _ctx()
+        try:
+            r = await agent.training_exercises(query, ctx)
+        except HTTPException as e:
+            raise _falha(e) from e
+        return _json(r)
+
+    @mcp.tool(title="Ver rotinas de treino", annotations=LEITURA)
+    async def list_routines() -> str:
+        """Lista as rotinas de treino da pessoa, com séries, repetições, a regra de progressão de cada
+        exercício e a meta de hoje (carga da última vez já ajustada pela regra)."""
+        ctx = await _ctx()
+        try:
+            r = await agent.training_routines(ctx)
+        except HTTPException as e:
+            raise _falha(e) from e
+        return _json(r)
+
+    @mcp.tool(title="Montar rotina de treino", annotations=ESCRITA)
+    async def save_routine(
+        name: str = Field(min_length=1, max_length=120, description='Nome da rotina, ex.: "Treino A".'),
+        exercises: list[RoutineExercise] = Field(min_length=1, description="Exercícios, na ordem do treino."),
+        notes: str | None = Field(default=None, description="Observação da rotina."),
+    ) -> str:
+        """Cria a rotina, ou troca os exercícios de uma que já tenha esse nome. Progressão: "none" (repete),
+        "linear" (bateu séries x reps, sobe a carga), "double" (reps dentro de uma faixa, depois carga) ou
+        "triple" (reps, depois séries, depois carga). Se algum exercício não existir, nada é gravado:
+        use search_exercises e tente de novo."""
+        ctx = await _ctx()
+        try:
+            r = await agent.training_routine_save(
+                agent.RoutineSaveIn(
+                    name=name,
+                    notes=notes,
+                    exercises=[agent.RoutineItemIn(**e.model_dump()) for e in exercises],
+                ),
+                ctx,
+            )
+        except HTTPException as e:
+            raise _falha(e) from e
+        if not r["saved"]:
+            return "Não gravei. Exercícios não achados: " + ", ".join(r["not_found"]) + ". Use search_exercises."
+        return ("Rotina criada.\n" if r["created"] else "Rotina atualizada.\n") + _json(r["routine"])
+
+    @mcp.tool(title="Progresso no treino", annotations=LEITURA)
+    async def get_training_progress(
+        exercise: str = Field(min_length=2, description='Exercício, ex.: "supino".'),
+        sessions: int = Field(default=8, ge=1, le=30, description="Quantas sessões olhar."),
+    ) -> str:
+        """Mostra a evolução de um exercício (carga, repetições, volume, 1RM estimado por sessão) e a meta da
+        próxima sessão pela regra de progressão da rotina."""
+        ctx = await _ctx()
+        try:
+            r = await agent.training_progress(exercise, sessions, ctx)
+        except HTTPException as e:
+            raise _falha(e) from e
+        if not r["found"]:
+            return f'Exercício "{exercise}" não encontrado. Use search_exercises.'
+        return _json(r)
 
     @mcp.tool(title="Buscar produto de marca", annotations=LEITURA)
     async def search_product(

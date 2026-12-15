@@ -16,11 +16,20 @@ from decimal import Decimal
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from ..db import row, rows, user_conn
 from ..deps import Ctx, get_user_ctx, today_local
-from ..motor.training import best_sets, epley_1rm, session_volume, volume_by_muscle
+from ..motor.training import (
+    ProgressionKind,
+    ProgressionRule,
+    ProgressionSuggestion,
+    best_sets,
+    epley_1rm,
+    session_volume,
+    suggest_progression,
+    volume_by_muscle,
+)
 from ..motor.types import WorkoutSet
 from ..services.nutrition import num
 
@@ -43,6 +52,20 @@ class RoutineExerciseIn(BaseModel):
     target_reps: int | None = Field(default=None, gt=0, le=100)
     target_rest_s: int | None = Field(default=None, ge=0, le=900)
     notes: str | None = None
+    progression_type: ProgressionKind = "none"
+    rep_min: int | None = Field(default=None, gt=0, le=100)
+    rep_max: int | None = Field(default=None, gt=0, le=100)
+    set_min: int | None = Field(default=None, gt=0, le=20)
+    set_max: int | None = Field(default=None, gt=0, le=20)
+    load_step_kg: Decimal = Field(default=Decimal("2.5"), gt=0, le=100)
+
+    @model_validator(mode="after")
+    def _check_ranges(self) -> RoutineExerciseIn:
+        if self.rep_min is not None and self.rep_max is not None and self.rep_max < self.rep_min:
+            raise ValueError("rep_max precisa ser maior ou igual a rep_min")
+        if self.set_min is not None and self.set_max is not None and self.set_max < self.set_min:
+            raise ValueError("set_max precisa ser maior ou igual a set_min")
+        return self
 
 
 class RoutineIn(BaseModel):
@@ -110,6 +133,32 @@ def set_out(r: dict[str, Any]) -> dict[str, Any]:
         "done": r["done"],
         "is_warmup": r["is_warmup"],
     }
+
+
+def progression_out(p: ProgressionSuggestion | None) -> dict[str, Any] | None:
+    if p is None:
+        return None
+    return {
+        "kind": p.kind,
+        "action": p.action,
+        "sets": p.sets,
+        "reps": p.reps,
+        "load_kg": num(p.load_kg),
+        "reason": p.reason,
+    }
+
+
+def rule_from_row(item: dict[str, Any]) -> ProgressionRule:
+    return ProgressionRule(
+        kind=item.get("progression_type") or "none",
+        target_sets=item.get("target_sets") or 3,
+        target_reps=item.get("target_reps") or 10,
+        rep_min=item.get("rep_min"),
+        rep_max=item.get("rep_max"),
+        set_min=item.get("set_min"),
+        set_max=item.get("set_max"),
+        load_step_kg=item.get("load_step_kg") or Decimal("2.5"),
+    )
 
 
 def _motor_sets(sets: list[dict[str, Any]]) -> list[WorkoutSet]:
@@ -190,6 +239,12 @@ async def _routine_out(conn, r: dict[str, Any]) -> dict[str, Any]:
                 "target_reps": i["target_reps"],
                 "target_rest_s": i["target_rest_s"],
                 "notes": i["notes"],
+                "progression_type": i["progression_type"],
+                "rep_min": i["rep_min"],
+                "rep_max": i["rep_max"],
+                "set_min": i["set_min"],
+                "set_max": i["set_max"],
+                "load_step_kg": num(i["load_step_kg"]),
             }
             for i in itens
         ],
@@ -201,7 +256,8 @@ async def _grava_exercicios(conn, routine_id: str, itens: list[RoutineExerciseIn
     for pos, it in enumerate(itens):
         await conn.execute(
             "INSERT INTO routine_exercises (routine_id, exercise_id, position, target_sets, target_reps,"
-            " target_rest_s, notes) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+            " target_rest_s, notes, progression_type, rep_min, rep_max, set_min, set_max, load_step_kg)"
+            " VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
             routine_id,
             it.exercise_id,
             pos * 10,
@@ -209,6 +265,12 @@ async def _grava_exercicios(conn, routine_id: str, itens: list[RoutineExerciseIn
             it.target_reps,
             it.target_rest_s,
             it.notes,
+            it.progression_type,
+            it.rep_min,
+            it.rep_max,
+            it.set_min,
+            it.set_max,
+            it.load_step_kg,
         )
 
 
@@ -303,6 +365,7 @@ async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> d
                 "kind": s["kind"],
                 "sets": [],
                 "previous": None,
+                "progression": None,
             },
         )
         alvo["sets"].append(set_out(s))
@@ -310,6 +373,19 @@ async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> d
     if com_anterior:
         for eid, bloco in por_ex.items():
             bloco["previous"] = await _anterior(conn, ctx_user_id(w), eid, str(w["id"]))
+        # a meta que a rotina dá a este exercício hoje (progressão), para a sessão guiada mostrar o porquê
+        if w["routine_id"]:
+            plano = rows(
+                await conn.fetch(
+                    "SELECT * FROM routine_exercises WHERE routine_id = $1 ORDER BY position, id",
+                    w["routine_id"],
+                )
+            )
+            for item in plano:
+                bloco = por_ex.get(str(item["exercise_id"]))
+                if bloco is not None:
+                    sug = await sugestao_para(conn, ctx_user_id(w), item, str(w["id"]))
+                    bloco["progression"] = progression_out(sug)
 
     exercicios = sorted(por_ex.values(), key=lambda b: (pos.get(b["exercise_id"], 999), b["name"]))
     return {
@@ -331,12 +407,14 @@ def ctx_user_id(w: dict[str, Any]) -> str:
     return str(w["user_id"])
 
 
-async def _anterior(conn, user_id: str, exercise_id: str, exceto_workout: str) -> dict[str, Any] | None:
+async def _anterior(
+    conn, user_id: str, exercise_id: str, exceto_workout: str | None
+) -> dict[str, Any] | None:
     """As séries do mesmo exercício na última sessão anterior — o "quanto fiz da última vez"."""
     anterior = row(
         await conn.fetchrow(
             "SELECT w.id, w.date FROM workouts w JOIN workout_sets s ON s.workout_id = w.id"
-            " WHERE w.user_id = $1 AND s.exercise_id = $2 AND w.id <> $3 AND s.done"
+            " WHERE w.user_id = $1 AND s.exercise_id = $2 AND w.id IS DISTINCT FROM $3::uuid AND s.done"
             " GROUP BY w.id, w.date ORDER BY w.date DESC, w.created_at DESC LIMIT 1",
             user_id,
             exercise_id,
@@ -353,6 +431,25 @@ async def _anterior(conn, user_id: str, exercise_id: str, exceto_workout: str) -
         )
     )
     return {"date": anterior["date"], "sets": [set_out(s) for s in sets]}
+
+
+async def sugestao_para(
+    conn, user_id: str, item: dict[str, Any], exceto_workout: str | None
+) -> ProgressionSuggestion:
+    """A meta da próxima sessão para um exercício da rotina: regra de progressão + última sessão."""
+    ultima = await _anterior(conn, user_id, str(item["exercise_id"]), exceto_workout)
+    previas = [
+        WorkoutSet(
+            exercise_id=str(item["exercise_id"]),
+            set_no=s["set_no"],
+            reps=s["reps"],
+            load_kg=None if s["load_kg"] is None else Decimal(str(s["load_kg"])),
+            done=s["done"],
+            is_warmup=s["is_warmup"],
+        )
+        for s in (ultima["sets"] if ultima else [])
+    ]
+    return suggest_progression(rule_from_row(item), previas)
 
 
 @router.get("/workouts")
@@ -410,10 +507,8 @@ async def start_workout(body: WorkoutIn, ctx: Ctx = Depends(get_user_ctx)) -> di
                 )
                 for item in plano:
                     eid = str(item["exercise_id"])
-                    ultima = await _anterior(conn, ctx.user_id, eid, str(wid))
-                    cargas = [s["load_kg"] for s in (ultima["sets"] if ultima else []) if s["load_kg"] is not None]
-                    sugerida = max(cargas) if cargas else None
-                    for n_serie in range(1, (item["target_sets"] or 3) + 1):
+                    sug = await sugestao_para(conn, ctx.user_id, item, str(wid))
+                    for n_serie in range(1, sug.sets + 1):
                         await conn.execute(
                             "INSERT INTO workout_sets (workout_id, user_id, exercise_id, set_no, reps, load_kg, done)"
                             " VALUES ($1, $2, $3, $4, $5, $6, false)",
@@ -421,8 +516,8 @@ async def start_workout(body: WorkoutIn, ctx: Ctx = Depends(get_user_ctx)) -> di
                             ctx.user_id,
                             eid,
                             n_serie,
-                            item["target_reps"],
-                            sugerida,
+                            sug.reps,
+                            sug.load_kg,
                         )
         w = row(await conn.fetchrow("SELECT * FROM workouts WHERE id = $1", wid))
         return await _workout_out(conn, w, com_anterior=True)
