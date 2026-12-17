@@ -7,7 +7,7 @@
  *  Este hook não tem relógio por segundo: a tela de treino só redesenha quando o descanso começa,
  *  acaba ou fecha. Quem conta os segundos é o painel (`components/Descanso`).
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const CHAVE = "dieta.descanso";
 export const DESCANSO_PADRAO_S = 90;
@@ -67,7 +67,12 @@ export function useDescanso(workoutId: string | null) {
   const [estado, setEstado] = useState<Estado | null>(inicial);
   const [acabou, setAcabou] = useState(() => !!estado && Date.now() >= estado.fim);
 
+  // cópia sempre atual do estado: quem chama depois (o erro do servidor ao salvar a série, por
+  // exemplo) traz a função do render do clique, e o `estado` daquele render já ficou velho
+  const atual = useRef(estado);
+
   const trocar = useCallback((e: Estado | null) => {
+    atual.current = e;
     gravar(e);
     setEstado(e);
     setAcabou(false);
@@ -92,8 +97,12 @@ export function useDescanso(workoutId: string | null) {
       Math.max(0, estado.fim - Date.now()),
     );
     const fecha = window.setTimeout(() => trocar(null), Math.max(0, estado.fim + AVISO_MS - Date.now()));
+    // ao voltar à aba, o alarme pode ainda não ter disparado (o navegador segura alarmes em segundo plano)
     const aoVoltar = () => {
-      if (document.visibilityState === "visible" && Date.now() >= estado.fim + AVISO_MS) trocar(null);
+      if (document.visibilityState !== "visible") return;
+      const t = Date.now();
+      if (t >= estado.fim + AVISO_MS) trocar(null);
+      else if (t >= estado.fim) setAcabou(true);
     };
     document.addEventListener("visibilitychange", aoVoltar);
     return () => {
@@ -115,16 +124,15 @@ export function useDescanso(workoutId: string | null) {
   /** Desfazer a série que abriu o descanso cancela o descanso. */
   const cancelarDa = useCallback(
     (setId: string) => {
-      if (estado?.setId === setId) trocar(null);
+      if (atual.current?.setId === setId) trocar(null);
     },
-    [estado, trocar],
+    [trocar],
   );
 
   const mais = useCallback(() => {
-    if (estado && Date.now() < estado.fim) {
-      trocar({ ...estado, fim: estado.fim + EXTRA_S * 1000, total: estado.total + EXTRA_S });
-    }
-  }, [estado, trocar]);
+    const e = atual.current;
+    if (e && Date.now() < e.fim) trocar({ ...e, fim: e.fim + EXTRA_S * 1000, total: e.total + EXTRA_S });
+  }, [trocar]);
 
   const fechar = useCallback(() => trocar(null), [trocar]);
 

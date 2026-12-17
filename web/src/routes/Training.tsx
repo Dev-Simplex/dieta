@@ -532,7 +532,11 @@ function SerieLinha({
         aria-label={serie.done ? `desfazer série ${serie.set_no}` : `marcar série ${serie.set_no} como feita`}
         disabled={salvar.isPending}
         onClick={marcar}
-        onDoubleClick={() => remover.mutate()}
+        onDoubleClick={() => {
+          // série apagada não deixa descanso órfão
+          onDesfeita();
+          remover.mutate();
+        }}
         style={{
           width: 40,
           height: 40,

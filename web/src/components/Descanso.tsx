@@ -16,10 +16,12 @@ export function PainelDescanso({ d }: { d: Descanso }) {
   );
 }
 
-/** Relógio do painel, a cada 250 ms; nasce com a hora certa porque o painel monta quando o descanso abre. */
-function useAgora() {
+/** Relógio do painel, a cada 250 ms enquanto conta; nasce com a hora certa porque o painel monta quando o
+ *  descanso abre, e para no aviso de fim, que não tem mais o que contar. */
+function useAgora(ligado: boolean) {
   const [agora, setAgora] = useState(() => Date.now());
   useEffect(() => {
+    if (!ligado) return;
     const tique = () => setAgora(Date.now());
     const id = window.setInterval(tique, 250);
     document.addEventListener("visibilitychange", tique);
@@ -27,12 +29,12 @@ function useAgora() {
       window.clearInterval(id);
       document.removeEventListener("visibilitychange", tique);
     };
-  }, []);
+  }, [ligado]);
   return agora;
 }
 
 function Painel({ d }: { d: Descanso }) {
-  const agora = useAgora();
+  const agora = useAgora(!d.acabou);
   const totalMs = d.totalS * 1000;
   // até o primeiro tique depois de recomeçar, o relógio está um pouco atrás; o teto evita mostrar mais que o total
   const restanteMs = d.acabou ? 0 : Math.min(totalMs, Math.max(0, d.fim - agora));
@@ -54,22 +56,19 @@ function Painel({ d }: { d: Descanso }) {
           <div style={{ fontSize: 12.5, fontWeight: 700, color: d.acabou ? "var(--ink-2)" : "var(--ink-3)" }}>
             {d.acabou ? "Descanso acabou" : "Descanso"}
           </div>
+          {/* o tempo é número de olhar de longe (Display do DESIGN.md); a frase do fim é Title, na mesma altura */}
           {d.acabou ? (
-            <div style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--ok)" }}>
+            <div style={{ fontSize: 19, fontWeight: 800, lineHeight: "34px", letterSpacing: "-0.01em", color: "var(--ok)" }}>
               Próxima série
             </div>
           ) : (
-            <div
-              role="timer"
-              className="num"
-              style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em" }}
-            >
+            <div role="timer" className="num" style={{ fontSize: 34, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.02em" }}>
               {minSeg(Math.ceil(restanteMs / 1000))}
             </div>
           )}
         </div>
         {!d.acabou && (
-          <button className="btn btn-sm" onClick={d.mais} aria-label={`mais ${EXTRA_S} segundos de descanso`}>
+          <button className="btn btn-sm" onClick={d.mais} aria-label={`+${EXTRA_S} s de descanso`}>
             +{EXTRA_S} s
           </button>
         )}
