@@ -1,4 +1,4 @@
-"""Treino (plano, seção 6.6): volume, 1RM estimado (Epley), recordes e progressão (linear, dupla e tripla).
+"""Treino (plano, seção 6.6): volume, 1RM (Epley e Brzycki), recordes e progressão (linear, dupla e tripla).
 
 Calorias do treino não entram na meta (A7).
 """
@@ -54,6 +54,15 @@ def epley_1rm(load_kg: Decimal, reps: int) -> Decimal:
     return load_kg * (Decimal(30) + Decimal(reps)) / Decimal(30)
 
 
+def brzycki_1rm(load_kg: Decimal, reps: int) -> Decimal | None:
+    """1RM pelo Brzycki: carga × 36 ÷ (37 − reps). Fora do domínio (reps >= 37), `None`."""
+    if reps <= 0 or load_kg < 0:
+        raise ValueError("reps > 0 e carga >= 0")
+    if reps >= 37:
+        return None
+    return load_kg * Decimal(36) / Decimal(37 - reps)
+
+
 def set_volume(s: WorkoutSet) -> Decimal:
     if s.is_warmup or not s.done or s.reps is None or s.load_kg is None:
         return ZERO
@@ -72,12 +81,76 @@ def volume_by_muscle(sets: Iterable[WorkoutSet], muscle_of: dict[str, str]) -> d
     return out
 
 
+def _is_work_set(s: WorkoutSet) -> bool:
+    """Série que conta: feita, sem aquecimento, com reps e carga informadas."""
+    return not s.is_warmup and s.done and bool(s.reps) and s.load_kg is not None
+
+
+RecordKind = Literal["load", "one_rm", "volume"]
+RECORD_KINDS: tuple[RecordKind, ...] = ("load", "one_rm", "volume")
+
+
+def _record_marks(s: WorkoutSet) -> dict[RecordKind, Decimal]:
+    assert s.reps is not None and s.load_kg is not None
+    return {
+        "load": s.load_kg,
+        "one_rm": epley_1rm(s.load_kg, s.reps),
+        "volume": Decimal(s.reps) * s.load_kg,
+    }
+
+
+def _is_record_candidate(s: WorkoutSet) -> bool:
+    return _is_work_set(s) and s.load_kg is not None and s.load_kg > ZERO
+
+
+def session_records(
+    previous: Iterable[WorkoutSet], current: Sequence[WorkoutSet]
+) -> list[tuple[RecordKind, ...]]:
+    """Quais recordes (carga, 1RM Epley, volume da série) cada série da sessão bate.
+
+    `previous` são as séries das sessões anteriores (o chamador já cortou por `(date, created_at)`);
+    `current` são as séries da sessão. O resultado sai alinhado a `current`.
+
+    - Só contam séries feitas, sem aquecimento, com reps > 0 e carga > 0.
+    - Bater é superar estritamente a melhor marca anterior do exercício, em cada tipo.
+    - Sem histórico válido do exercício (primeira vez), não há recorde.
+    - Em cada tipo, só a melhor série da sessão leva o selo; no empate fica a de menor `set_no`.
+    """
+    prior: dict[str, dict[RecordKind, Decimal]] = {}
+    for s in previous:
+        if not _is_record_candidate(s):
+            continue
+        marks = prior.setdefault(s.exercise_id, {})
+        for kind, value in _record_marks(s).items():
+            if kind not in marks or value > marks[kind]:
+                marks[kind] = value
+
+    # a melhor série da sessão em cada tipo, por exercício: (valor, índice em `current`)
+    winners: dict[tuple[str, RecordKind], tuple[Decimal, int]] = {}
+    for i, s in enumerate(current):
+        if not _is_record_candidate(s) or s.exercise_id not in prior:
+            continue
+        for kind, value in _record_marks(s).items():
+            if value <= prior[s.exercise_id][kind]:
+                continue
+            key = (s.exercise_id, kind)
+            held = winners.get(key)
+            if held is None or value > held[0] or (value == held[0] and s.set_no < current[held[1]].set_no):
+                winners[key] = (value, i)
+
+    out: list[set[RecordKind]] = [set() for _ in current]
+    for (_, kind), (_, i) in winners.items():
+        out[i].add(kind)
+    return [tuple(k for k in RECORD_KINDS if k in found) for found in out]
+
+
 def best_sets(sets: Iterable[WorkoutSet]) -> dict[str, tuple[WorkoutSet, Decimal]]:
     """Por exercício, a série com maior 1RM estimado (a candidata a recorde)."""
     best: dict[str, tuple[WorkoutSet, Decimal]] = {}
     for s in sets:
-        if s.is_warmup or not s.done or not s.reps or s.load_kg is None:
+        if not _is_work_set(s):
             continue
+        assert s.reps is not None and s.load_kg is not None
         e1rm = epley_1rm(s.load_kg, s.reps)
         if s.exercise_id not in best or e1rm > best[s.exercise_id][1]:
             best[s.exercise_id] = (s, e1rm)

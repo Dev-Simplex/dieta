@@ -79,6 +79,113 @@ async def test_rotina_guarda_progressao_e_sessao_nasce_pela_regra(client):
     assert bloco["previous"] is not None
 
 
+async def test_serie_que_supera_o_historico_volta_com_records(client):
+    _email, _tok, auth = await nova_conta(client)
+    supino = (await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)).json()[0]
+    ontem = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+
+    # sessão 1 (ontem): primeira vez no exercício, então nenhuma série tem selo
+    w1 = (await client.post("/training/workouts", headers=auth, json={"date": ontem})).json()
+    w1 = (
+        await client.post(
+            f"/training/workouts/{w1['id']}/sets", headers=auth, json={"exercise_id": supino["id"], "reps": 8, "load_kg": 80}
+        )
+    ).json()
+    serie_antiga = w1["exercises"][0]["sets"][0]
+    assert serie_antiga["records"] == []
+    assert serie_antiga["one_rm_kg"] == 101.3  # Epley: 80 × 38 ÷ 30
+    assert serie_antiga["one_rm_brzycki_kg"] == 99.3  # Brzycki: 80 × 36 ÷ 29
+
+    # sessão 2 (hoje): a série 1 está só prevista (não feita), a 2 e a 3 superam a marca
+    w2 = (await client.post("/training/workouts", headers=auth, json={})).json()
+    for reps, carga, feita in [(8, 82.5, False), (8, 82.5, True), (8, 85, True)]:
+        w2 = (
+            await client.post(
+                f"/training/workouts/{w2['id']}/sets",
+                headers=auth,
+                json={"exercise_id": supino["id"], "reps": reps, "load_kg": carga, "done": feita},
+            )
+        ).json()
+    s1, s2, s3 = w2["exercises"][0]["sets"]
+    assert s1["records"] == []  # não feita
+    assert s2["records"] == []  # superou, mas a série 3 é melhor
+    assert s3["records"] == ["load", "one_rm", "volume"]
+
+    # desmarcar a série 3 tira o selo dela e ele migra para a 2
+    w2 = (await client.patch(f"/training/sets/{s3['id']}", headers=auth, json={"done": False})).json()
+    _, s2, s3 = w2["exercises"][0]["sets"]
+    assert s3["records"] == []
+    assert s2["records"] == ["load", "one_rm", "volume"]
+
+    # a sessão antiga continua sem selo: ela só se compara ao que veio antes dela
+    w1 = (await client.get(f"/training/workouts/{w1['id']}", headers=auth)).json()
+    assert w1["exercises"][0]["sets"][0]["records"] == []
+
+    # marcar a série 1 (igual à 2, set_no menor) leva o selo para ela
+    w2 = (await client.patch(f"/training/sets/{s1['id']}", headers=auth, json={"done": True})).json()
+    s1, s2, _ = w2["exercises"][0]["sets"]
+    assert s1["records"] == ["load", "one_rm", "volume"]
+    assert s2["records"] == []
+
+
+async def _sessao(client, auth, dia, series):
+    """Cria a sessão (na ordem da chamada, logo com `created_at` crescente) e devolve ela com as séries."""
+    w = (await client.post("/training/workouts", headers=auth, json={"date": dia.isoformat()})).json()
+    for exercicio, reps, carga in series:
+        w = (
+            await client.post(
+                f"/training/workouts/{w['id']}/sets",
+                headers=auth,
+                json={"exercise_id": exercicio, "reps": reps, "load_kg": carga},
+            )
+        ).json()
+    return w
+
+
+def _records(w, exercicio):
+    bloco = next(b for b in w["exercises"] if b["exercise_id"] == exercicio)
+    return [s["records"] for s in bloco["sets"]]
+
+
+async def test_corte_do_historico_e_por_data_e_criacao(client):
+    _email, _tok, auth = await nova_conta(client)
+    supino = (await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)).json()[0]["id"]
+    remada = (await client.get("/training/exercises", params={"q": "Remada curvada com barra"}, headers=auth)).json()[0]["id"]
+    agacho = (await client.get("/training/exercises", params={"q": "Agachamento livre"}, headers=auth)).json()[0]["id"]
+    hoje = datetime.date.today()
+    ontem = hoje - datetime.timedelta(days=1)
+    anteontem = hoje - datetime.timedelta(days=2)
+
+    # (a) mesma data: a criada depois enxerga a criada antes, e não o contrário
+    # (agachamento, para não misturar com o histórico do (b))
+    a1 = await _sessao(client, auth, anteontem, [(agacho, 8, 80)])
+    a2 = await _sessao(client, auth, anteontem, [(agacho, 8, 82.5)])
+    assert _records(a2, agacho) == [["load", "one_rm", "volume"]]
+    a1 = (await client.get(f"/training/workouts/{a1['id']}", headers=auth)).json()
+    assert _records(a1, agacho) == [[]]
+
+    # (b) criada depois, mas datada antes: a de data antiga não vê a de data nova como histórico;
+    # a de data nova vê a antiga. Supino: a antiga é mais pesada; remada: a antiga é mais leve.
+    nova = await _sessao(client, auth, hoje, [(supino, 8, 80), (remada, 8, 80)])
+    antiga = await _sessao(client, auth, ontem, [(supino, 8, 90), (remada, 8, 70)])
+    assert _records(antiga, supino) == [[]]  # os 80 kg de hoje não contam como histórico (dado antes)
+    assert _records(antiga, remada) == [[]]  # primeira vez até ontem
+    nova = (await client.get(f"/training/workouts/{nova['id']}", headers=auth)).json()
+    assert _records(nova, supino) == [[]]  # 80 não supera os 90 de ontem
+    assert _records(nova, remada) == [["load", "one_rm", "volume"]]  # 80 supera os 70 de ontem, criada depois
+
+
+async def test_serie_sem_carga_ou_fora_do_brzycki_volta_com_1rm_nulo(client):
+    _email, _tok, auth = await nova_conta(client)
+    supino = (await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)).json()[0]["id"]
+    w = await _sessao(client, auth, datetime.date.today(), [(supino, 10, 0), (supino, 40, 20), (supino, 10, 100)])
+    sem_carga, muitas_reps, normal = w["exercises"][0]["sets"]
+    assert sem_carga["one_rm_kg"] is None and sem_carga["one_rm_brzycki_kg"] is None
+    assert muitas_reps["one_rm_kg"] == 46.7  # Epley: 20 × 70 ÷ 30
+    assert muitas_reps["one_rm_brzycki_kg"] is None  # 40 reps: fora do domínio do Brzycki
+    assert normal["one_rm_kg"] == 133.3 and normal["one_rm_brzycki_kg"] == 133.3  # 100×10 pelos dois
+
+
 async def test_ferramentas_de_treino_do_mcp(client):
     email, _tok, _auth = await nova_conta(client)
     _, _, _, tok = await conecta(client, email)

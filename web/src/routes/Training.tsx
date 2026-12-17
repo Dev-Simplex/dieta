@@ -397,6 +397,9 @@ function ExercicioCard({
   );
 }
 
+const ROTULO_RECORDE = { load: "carga", one_rm: "1RM", volume: "volume" } as const;
+const EXTENSO_RECORDE = { load: "carga", one_rm: "1RM estimado", volume: "volume" } as const;
+
 function SerieLinha({
   serie,
   anterior,
@@ -422,6 +425,7 @@ function SerieLinha({
     onSuccess: onMudou,
   });
 
+  const recordes = serie.records ?? [];
   const marcar = () => salvar.mutate({ done: !serie.done, reps, load_kg: carga });
 
   return (
@@ -477,6 +481,16 @@ function SerieLinha({
       >
         {serie.done ? <IconCheck size={19} /> : null}
       </button>
+      {recordes.length > 0 && (
+        <span
+          role="img"
+          className="pill pill-ok"
+          style={{ gridColumn: "2 / -1", justifySelf: "start" }}
+          aria-label={`Recorde de ${recordes.map((k) => EXTENSO_RECORDE[k]).join(", ")} na série ${serie.set_no}`}
+        >
+          Recorde · {recordes.map((k) => ROTULO_RECORDE[k]).join(" · ")}
+        </span>
+      )}
     </div>
   );
 }
