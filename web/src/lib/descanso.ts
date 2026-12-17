@@ -12,8 +12,11 @@ import { useCallback, useEffect, useState } from "react";
 const CHAVE = "dieta.descanso";
 export const DESCANSO_PADRAO_S = 90;
 export const EXTRA_S = 15;
-/** Quanto tempo o aviso "Descanso acabou" fica na tela antes de fechar sozinho. */
-const AVISO_MS = 3000;
+/** Quanto tempo o aviso "Descanso acabou" fica na tela antes de fechar sozinho: na academia ninguém
+ *  olha o celular no segundo exato, então ele espera até a próxima série, "Fechar" ou 1 minuto. */
+const AVISO_MS = 60_000;
+/** Alarme que dispara mais tarde que isso (aba em segundo plano, tela voltando) não vibra. */
+const VIBRA_ATE_MS = 1500;
 
 type Estado = { workoutId: string; setId: string; fim: number; total: number };
 
@@ -50,10 +53,10 @@ export function minSeg(segundos: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** Descanso salvo que ainda não acabou; o que acabou com a tela fechada some sem aviso. */
+/** Descanso salvo que ainda vale: correndo, ou acabado há menos de `AVISO_MS` (volta mostrando o aviso). */
 function inicial(): Estado | null {
   const e = ler();
-  if (e && e.fim > Date.now()) return e;
+  if (e && Date.now() < e.fim + AVISO_MS) return e;
   if (e) gravar(null);
   return null;
 }
@@ -62,7 +65,7 @@ export type Descanso = ReturnType<typeof useDescanso>;
 
 export function useDescanso(workoutId: string | null) {
   const [estado, setEstado] = useState<Estado | null>(inicial);
-  const [acabou, setAcabou] = useState(false);
+  const [acabou, setAcabou] = useState(() => !!estado && Date.now() >= estado.fim);
 
   const trocar = useCallback((e: Estado | null) => {
     gravar(e);
@@ -75,13 +78,16 @@ export function useDescanso(workoutId: string | null) {
     if (!estado) return;
     const noFim = window.setTimeout(
       () => {
-        if (Date.now() >= estado.fim + AVISO_MS) {
-          // alarme atrasado (aba em segundo plano): fecha sem vibrar fora de hora
+        const atraso = Date.now() - estado.fim;
+        if (atraso >= AVISO_MS) {
           trocar(null);
           return;
         }
         setAcabou(true);
-        if (document.visibilityState === "visible" && "vibrate" in navigator) navigator.vibrate([200, 100, 200]);
+        // só vibra na hora certa e com a tela à vista; quem volta depois vê o aviso, sem susto atrasado
+        if (atraso < VIBRA_ATE_MS && document.visibilityState === "visible" && "vibrate" in navigator) {
+          navigator.vibrate([200, 100, 200]);
+        }
       },
       Math.max(0, estado.fim - Date.now()),
     );

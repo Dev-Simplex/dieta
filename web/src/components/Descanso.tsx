@@ -38,29 +38,41 @@ function Painel({ d }: { d: Descanso }) {
   const restanteMs = d.acabou ? 0 : Math.min(totalMs, Math.max(0, d.fim - agora));
   const fracao = totalMs > 0 ? restanteMs / totalMs : 0;
 
+  // no fim o painel troca de cor e de frase: verde de "pode ir", grande o bastante para ver de relance
   return (
-    <div className="enter" style={{ background: "var(--card-2)", borderRadius: 14, padding: "10px 12px" }}>
+    <div
+      className="enter"
+      style={{
+        background: d.acabou ? "color-mix(in srgb, var(--ok) 14%, var(--card-2))" : "var(--card-2)",
+        borderRadius: 14,
+        padding: "10px 12px",
+        transition: "background-color var(--base) var(--ease)",
+      }}
+    >
       <div className="flex items-center gap-2">
         <div className="min-w-0 grow">
-          <div style={{ fontSize: 12.5, fontWeight: 700, color: d.acabou ? "var(--ink)" : "var(--ink-3)" }}>
-            {d.acabou ? "Descanso acabou: próxima série" : "Descanso"}
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: d.acabou ? "var(--ink-2)" : "var(--ink-3)" }}>
+            {d.acabou ? "Descanso acabou" : "Descanso"}
           </div>
-          <div
-            role="timer"
-            className="num"
-            style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em" }}
-          >
-            {minSeg(Math.ceil(restanteMs / 1000))}
-          </div>
+          {d.acabou ? (
+            <div style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--ok)" }}>
+              Próxima série
+            </div>
+          ) : (
+            <div
+              role="timer"
+              className="num"
+              style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.05, letterSpacing: "-0.02em" }}
+            >
+              {minSeg(Math.ceil(restanteMs / 1000))}
+            </div>
+          )}
         </div>
-        <button
-          className="btn btn-sm"
-          disabled={d.acabou}
-          onClick={d.mais}
-          aria-label={`mais ${EXTRA_S} segundos de descanso`}
-        >
-          +{EXTRA_S} s
-        </button>
+        {!d.acabou && (
+          <button className="btn btn-sm" onClick={d.mais} aria-label={`mais ${EXTRA_S} segundos de descanso`}>
+            +{EXTRA_S} s
+          </button>
+        )}
         <button
           className="btn btn-ghost btn-sm"
           onClick={d.fechar}
@@ -70,7 +82,12 @@ function Painel({ d }: { d: Descanso }) {
         </button>
       </div>
       <div className="meter" style={{ marginTop: 8 }} aria-hidden="true">
-        <i style={{ background: "var(--brand)", transform: `scaleX(${fracao})` }} />
+        <i
+          style={{
+            background: d.acabou ? "var(--ok)" : "var(--brand)",
+            transform: `scaleX(${d.acabou ? 1 : fracao})`,
+          }}
+        />
       </div>
     </div>
   );
