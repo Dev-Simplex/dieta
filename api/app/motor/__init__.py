@@ -12,7 +12,15 @@ from .nutrients import (
 )
 from .substitute import equivalent_grams
 from .targets import bmr_harris, bmr_katch, bmr_mifflin, compute_targets, macros_from_percent
-from .training import best_sets, epley_1rm, session_volume, volume_by_muscle
+from .training import (
+    ProgressionRule,
+    ProgressionSuggestion,
+    best_sets,
+    epley_1rm,
+    session_volume,
+    suggest_progression,
+    volume_by_muscle,
+)
 from .types import (
     DayBalance,
     Entry,
@@ -36,6 +44,8 @@ __all__ = [
     "Goal",
     "Nutrients",
     "Profile",
+    "ProgressionRule",
+    "ProgressionSuggestion",
     "Recipe",
     "RecipeItem",
     "Resolver",
@@ -61,6 +71,7 @@ __all__ = [
     "recipe_nutrients",
     "recipe_per100",
     "session_volume",
+    "suggest_progression",
     "volume_by_muscle",
     "weekly_change",
 ]

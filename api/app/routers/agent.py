@@ -25,18 +25,24 @@ from typing import Any
 
 import jwt
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from ..config import get_settings
 from ..db import row, rows, user_conn
 from ..deps import Ctx, get_agent_ctx, today_local
 from ..motor import Entry, Nutrients, day_balance, entry_nutrients, equivalent_grams
-from ..motor.training import epley_1rm
+from ..motor.training import ProgressionKind, epley_1rm
 from ..security import sha256
 from ..services import produtos as off
 from ..services.nutrition import build_resolver, food_from_row, num, nutrients_out, targets_from_snapshot
 from .diary import abre_dia
 from .foods import FOOD_COLS
+from .training import (
+    _routine_out,
+    progression_out,
+    set_out,
+    sugestao_para,
+)
 
 router = APIRouter(prefix="/agent", tags=["hermes"])
 
@@ -84,6 +90,32 @@ class WorkoutIn(BaseModel):
     sets: int | None = Field(default=None, gt=0, le=20)
     reps: int | None = Field(default=None, gt=0, le=100)
     load_kg: Decimal | None = Field(default=None, ge=0)
+
+
+class RoutineItemIn(BaseModel):
+    exercise: str = Field(min_length=1, description="Nome do exercício, como a pessoa diz.")
+    sets: int = Field(default=3, gt=0, le=20)
+    reps: int = Field(default=10, gt=0, le=100)
+    progression: ProgressionKind = "none"
+    rep_min: int | None = Field(default=None, gt=0, le=100)
+    rep_max: int | None = Field(default=None, gt=0, le=100)
+    set_min: int | None = Field(default=None, gt=0, le=20)
+    set_max: int | None = Field(default=None, gt=0, le=20)
+    load_step_kg: Decimal = Field(default=Decimal("2.5"), gt=0, le=100)
+
+    @model_validator(mode="after")
+    def _faixas(self) -> RoutineItemIn:
+        if self.rep_min and self.rep_max and self.rep_max < self.rep_min:
+            raise ValueError("rep_max precisa ser maior ou igual a rep_min")
+        if self.set_min and self.set_max and self.set_max < self.set_min:
+            raise ValueError("set_max precisa ser maior ou igual a set_min")
+        return self
+
+
+class RoutineSaveIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    notes: str | None = None
+    exercises: list[RoutineItemIn] = Field(min_length=1, max_length=30)
 
 
 class SubstituteIn(BaseModel):
@@ -943,3 +975,174 @@ async def workout(body: WorkoutIn, ctx: Ctx = Depends(get_agent_ctx)) -> dict[st
         "load_kg": num(carga),
         "one_rm_kg": num(epley_1rm(carga, reps)) if carga else None,
     }
+
+
+# ---------------------------------------------------------------- treino: rotinas e progresso
+
+
+async def _acha_exercicio(conn, nome: str) -> dict[str, Any] | None:
+    return row(
+        await conn.fetchrow(
+            "SELECT id, name FROM exercises WHERE archived_at IS NULL"
+            " AND name_norm LIKE '%' || norm_text($1) || '%'"
+            " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, length(name) LIMIT 1",
+            nome,
+        )
+    )
+
+
+@router.get("/training/exercises")
+async def training_exercises(
+    q: str = Query(min_length=2), ctx: Ctx = Depends(get_agent_ctx)
+) -> dict[str, Any]:
+    """Procura exercício pelo nome, para montar rotina ou registrar treino."""
+    ctx.require_scope("read")
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        achados = rows(
+            await conn.fetch(
+                "SELECT name, muscle_group, equipment FROM exercises WHERE archived_at IS NULL"
+                " AND name_norm LIKE '%' || norm_text($1) || '%'"
+                " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, length(name) LIMIT 15",
+                q,
+            )
+        )
+    return {"query": q, "exercises": achados}
+
+
+@router.get("/training/routines")
+async def training_routines(ctx: Ctx = Depends(get_agent_ctx)) -> dict[str, Any]:
+    """As rotinas da pessoa e a meta de hoje de cada exercício (regra de progressão + última sessão)."""
+    ctx.require_scope("read")
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        achadas = rows(await conn.fetch("SELECT * FROM routines WHERE archived_at IS NULL ORDER BY name"))
+        saida = []
+        for r in achadas:
+            out = await _routine_out(conn, r)
+            itens = rows(
+                await conn.fetch(
+                    "SELECT * FROM routine_exercises WHERE routine_id = $1 ORDER BY position, id", r["id"]
+                )
+            )
+            alvo = {}
+            for item in itens:
+                alvo[str(item["exercise_id"])] = progression_out(
+                    await sugestao_para(conn, ctx.user_id, item, None)
+                )
+            for e in out["exercises"]:
+                e["next_target"] = alvo.get(e["exercise_id"])
+            saida.append(out)
+    return {"routines": saida}
+
+
+@router.post("/training/routine", status_code=status.HTTP_201_CREATED)
+async def training_routine_save(body: RoutineSaveIn, ctx: Ctx = Depends(get_agent_ctx)) -> dict[str, Any]:
+    """Cria a rotina, ou troca os exercícios de uma que já tenha o mesmo nome. Se algum exercício não
+    for achado, não grava nada e devolve quais faltaram."""
+    ctx.require_scope("write:workout")
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        achados: list[dict[str, Any]] = []
+        faltou: list[str] = []
+        for it in body.exercises:
+            ex = await _acha_exercicio(conn, it.exercise)
+            if ex is None:
+                faltou.append(it.exercise)
+            achados.append(ex or {})
+        if faltou:
+            return {"saved": False, "not_found": faltou}
+        async with conn.transaction():
+            rid = await conn.fetchval(
+                "SELECT id FROM routines WHERE user_id = $1 AND archived_at IS NULL"
+                " AND lower(name) = lower($2)",
+                ctx.user_id,
+                body.name.strip(),
+            )
+            criada = rid is None
+            if criada:
+                rid = await conn.fetchval(
+                    "INSERT INTO routines (user_id, name, notes) VALUES ($1, $2, $3) RETURNING id",
+                    ctx.user_id,
+                    body.name.strip(),
+                    body.notes,
+                )
+            else:
+                await conn.execute(
+                    "UPDATE routines SET notes = coalesce($2, notes), updated_at = now() WHERE id = $1",
+                    rid,
+                    body.notes,
+                )
+            await conn.execute("DELETE FROM routine_exercises WHERE routine_id = $1", rid)
+            for pos, (it, ex) in enumerate(zip(body.exercises, achados, strict=True)):
+                await conn.execute(
+                    "INSERT INTO routine_exercises (routine_id, exercise_id, position, target_sets,"
+                    " target_reps, progression_type, rep_min, rep_max, set_min, set_max, load_step_kg)"
+                    " VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+                    rid,
+                    ex["id"],
+                    pos * 10,
+                    it.sets,
+                    it.reps,
+                    it.progression,
+                    it.rep_min,
+                    it.rep_max,
+                    it.set_min,
+                    it.set_max,
+                    it.load_step_kg,
+                )
+        out = await _routine_out(conn, row(await conn.fetchrow("SELECT * FROM routines WHERE id = $1", rid)))
+    return {"saved": True, "created": criada, "routine": out}
+
+
+@router.get("/training/progress")
+async def training_progress(
+    exercise: str = Query(min_length=2),
+    n: int = Query(default=8, ge=1, le=30),
+    ctx: Ctx = Depends(get_agent_ctx),
+) -> dict[str, Any]:
+    """As últimas sessões de um exercício (séries, volume e 1RM estimado) e a meta da próxima."""
+    ctx.require_scope("read")
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        ex = await _acha_exercicio(conn, exercise)
+        if ex is None:
+            return {"found": False, "query": exercise}
+        sessoes = rows(
+            await conn.fetch(
+                "SELECT w.id, w.date FROM workouts w JOIN workout_sets s ON s.workout_id = w.id"
+                " WHERE w.user_id = $1 AND s.exercise_id = $2 AND s.done"
+                " GROUP BY w.id, w.date ORDER BY w.date DESC, max(w.created_at) DESC LIMIT $3",
+                ctx.user_id,
+                ex["id"],
+                n,
+            )
+        )
+        historico = []
+        for sessao in sessoes:
+            sets = rows(
+                await conn.fetch(
+                    "SELECT * FROM workout_sets WHERE workout_id = $1 AND exercise_id = $2 AND done"
+                    " ORDER BY set_no",
+                    sessao["id"],
+                    ex["id"],
+                )
+            )
+            validas = [x for x in sets if not x["is_warmup"] and x["reps"] and x["load_kg"] is not None]
+            historico.append(
+                {
+                    "date": sessao["date"],
+                    "sets": [set_out(x) for x in sets],
+                    "volume_kg": num(sum((Decimal(x["reps"]) * x["load_kg"] for x in validas), Decimal(0))),
+                    "one_rm_kg": num(
+                        max((epley_1rm(x["load_kg"], x["reps"]) for x in validas), default=None)
+                    ),
+                }
+            )
+        item = row(
+            await conn.fetchrow(
+                "SELECT re.* FROM routine_exercises re JOIN routines r ON r.id = re.routine_id"
+                " WHERE r.user_id = $1 AND r.archived_at IS NULL AND re.exercise_id = $2"
+                " ORDER BY r.updated_at DESC LIMIT 1",
+                ctx.user_id,
+                ex["id"],
+            )
+        )
+        proximo = progression_out(await sugestao_para(conn, ctx.user_id, item, None)) if item else None
+    return {"found": True, "exercise": ex["name"], "sessions": historico, "next_target": proximo}

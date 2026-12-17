@@ -429,6 +429,10 @@ async def test_tools_list(client):
         "swap_food",
         "log_weight",
         "log_workout",
+        "search_exercises",
+        "list_routines",
+        "save_routine",
+        "get_training_progress",
         "search_product",
         "save_product",
     }
