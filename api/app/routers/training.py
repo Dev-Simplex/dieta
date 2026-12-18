@@ -25,7 +25,9 @@ from ..motor.training import (
     ProgressionRule,
     ProgressionSuggestion,
     best_sets,
+    brzycki_1rm,
     epley_1rm,
+    session_records,
     session_volume,
     suggest_progression,
     volume_by_muscle,
@@ -122,7 +124,16 @@ def exercise_out(r: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _one_rm_out(r: dict[str, Any]) -> tuple[Decimal | None, Decimal | None]:
+    """1RM estimado da série (Epley, Brzycki); sem reps ou sem carga positiva, não há estimativa."""
+    reps, carga = r["reps"], r["load_kg"]
+    if not reps or carga is None or carga <= 0:
+        return None, None
+    return epley_1rm(carga, reps), brzycki_1rm(carga, reps)
+
+
 def set_out(r: dict[str, Any]) -> dict[str, Any]:
+    epley, brzycki = _one_rm_out(r)
     return {
         "id": str(r["id"]),
         "exercise_id": str(r["exercise_id"]),
@@ -132,6 +143,8 @@ def set_out(r: dict[str, Any]) -> dict[str, Any]:
         "rpe": num(r["rpe"]),
         "done": r["done"],
         "is_warmup": r["is_warmup"],
+        "one_rm_kg": num(epley),
+        "one_rm_brzycki_kg": num(brzycki),
     }
 
 
@@ -178,19 +191,43 @@ def _motor_sets(sets: list[dict[str, Any]]) -> list[WorkoutSet]:
 # ---------------------------------------------------------------- exercícios
 
 
+# Onde a busca de exercício procura: nome (português e inglês), grupo e músculos.
+_ONDE_BUSCAR = (
+    "norm_text(concat_ws(' ', name, name_en, muscle_group, primary_muscle,"
+    " array_to_string(secondary_muscles, ' ')))"
+)
+# A base tem ~1.300 exercícios: a lista não manda todos a cada letra digitada.
+LIMITE_EXERCICIOS = 100
+
+
+def busca_exercicios_sql(q: str | None) -> tuple[str, list[str]]:
+    """Cada palavra precisa aparecer no nome ou num músculo do exercício.
+
+    "rosca halter" acha a rosca alternada com halteres; "peito" e "glúteo" acham os
+    exercícios desses músculos mesmo sem a palavra no nome. Ordem: os meus, depois os
+    comuns de academia, depois os que têm a busca inteira no nome.
+    """
+    palavras = (q or "").split()[:6]
+    sql = "SELECT * FROM exercises WHERE archived_at IS NULL"
+    for i in range(1, len(palavras) + 1):
+        sql += f" AND {_ONDE_BUSCAR} LIKE '%' || norm_text(${i}) || '%'"
+    ordem = ["scope DESC", "is_common DESC"]
+    args = list(palavras)
+    if palavras:
+        args.append(" ".join(palavras))
+        ordem.append(f"name_norm LIKE '%' || norm_text(${len(args)}) || '%' DESC")
+    sql += " ORDER BY " + ", ".join([*ordem, "muscle_group", "name"]) + f" LIMIT {LIMITE_EXERCICIOS}"
+    return sql, args
+
+
 @router.get("/exercises")
 async def list_exercises(
     q: str | None = Query(default=None),
     ctx: Ctx = Depends(get_user_ctx),
 ) -> list[dict[str, Any]]:
     """Os meus primeiro, depois a base — a mesma ordem de camadas dos alimentos."""
+    sql, args = busca_exercicios_sql(q)
     async with user_conn(ctx.user_id, ctx.actor) as conn:
-        sql = "SELECT * FROM exercises WHERE archived_at IS NULL"
-        args: list[Any] = []
-        if q:
-            sql += " AND name_norm LIKE '%' || norm_text($1) || '%'"
-            args.append(q)
-        sql += " ORDER BY scope DESC, muscle_group, name"
         return [exercise_out(r) for r in rows(await conn.fetch(sql, *args))]
 
 
@@ -353,8 +390,23 @@ async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> d
     ) if w["routine_id"] else []
     pos = {str(o["exercise_id"]): i for i, o in enumerate(ordem)}
 
+    # recordes: cada série contra o histórico do exercício nas sessões anteriores, calculado na leitura
+    exercicios_ids = list(musculo)
+    historico = rows(
+        await conn.fetch(
+            "SELECT s.* FROM workout_sets s JOIN workouts h ON h.id = s.workout_id"
+            " WHERE h.user_id = $1 AND s.exercise_id = ANY($2::uuid[]) AND s.done AND NOT s.is_warmup"
+            " AND (h.date, h.created_at) < ($3::date, $4::timestamptz)",
+            w["user_id"],
+            exercicios_ids,
+            w["date"],
+            w["created_at"],
+        )
+    ) if exercicios_ids else []
+    recordes = session_records(_motor_sets(historico), ms)
+
     por_ex: dict[str, dict[str, Any]] = {}
-    for s in sets:
+    for s, bate in zip(sets, recordes, strict=True):
         eid = str(s["exercise_id"])
         alvo = por_ex.setdefault(
             eid,
@@ -368,7 +420,7 @@ async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> d
                 "progression": None,
             },
         )
-        alvo["sets"].append(set_out(s))
+        alvo["sets"].append({**set_out(s), "records": list(bate)})
 
     if com_anterior:
         for eid, bloco in por_ex.items():
