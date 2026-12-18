@@ -30,23 +30,32 @@ def test_calendar_only_misses_elapsed_planned_days_and_keeps_schedule_history():
     assert by_date[date(2026, 1, 20)]["status"] == "pending"
 
 
-def test_summary_counts_unique_days_and_excludes_today_until_it_is_done():
+def test_summary_counts_unique_days_and_excludes_today_until_tomorrow():
     today = date(2026, 1, 16)  # sexta
     versions = [(date(2026, 1, 12), {1, 3, 5})]
     days = calendar_days(date(2026, 1, 12), today, today, versions, {}, {date(2026, 1, 12)})
     assert attendance_summary(days, today) == {"visits": 1, "planned_elapsed": 2, "planned_done": 1}
 
-    days = calendar_days(
-        date(2026, 1, 12), today, today, versions, {}, {date(2026, 1, 12), today}
-    )
-    assert attendance_summary(days, today) == {"visits": 2, "planned_elapsed": 3, "planned_done": 2}
+    days = calendar_days(date(2026, 1, 12), today, today, versions, {}, {date(2026, 1, 12), today})
+    assert days[-1]["status"] == "pending"
+    assert attendance_summary(days, today) == {"visits": 1, "planned_elapsed": 2, "planned_done": 1}
+
+    tomorrow = date(2026, 1, 17)
+    days = calendar_days(date(2026, 1, 12), tomorrow, tomorrow, versions, {}, {date(2026, 1, 12), today})
+    assert days[-2]["status"] == "done"
+    assert attendance_summary(days, tomorrow) == {"visits": 2, "planned_elapsed": 3, "planned_done": 2}
 
 
 def test_attendance_on_rest_day_counts_as_visit_but_not_planned_day():
     today = date(2026, 1, 16)
-    days = calendar_days(today, today, today, [], {}, {today})
+    yesterday = date(2026, 1, 15)
+    days = calendar_days(yesterday, yesterday, today, [], {}, {yesterday})
     assert days[0]["status"] == "done"
     assert attendance_summary(days, today) == {"visits": 1, "planned_elapsed": 0, "planned_done": 0}
+
+    days = calendar_days(today, today, today, [], {}, {today})
+    assert days[0]["status"] == "pending"
+    assert attendance_summary(days, today) == {"visits": 0, "planned_elapsed": 0, "planned_done": 0}
 
 
 def test_future_workout_date_does_not_mark_future_attendance():

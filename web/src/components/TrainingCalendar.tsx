@@ -9,14 +9,14 @@ const weekdays = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const weekdaysLong = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
 const statusLabel = { done: "fui", missed: "não fui", pending: "planejado", rest: "descanso" };
 
-function StatusBadge({ status }: { status: TrainingCalendarDay["status"] }) {
+function StatusBadge({ status, label }: { status: TrainingCalendarDay["status"]; label?: string }) {
   return (
     <span className={`training-calendar-status is-${status}`}>
       {status === "done" && <IconCheck size={15} />}
       {status === "missed" && <IconClose size={15} />}
       {status === "pending" && <span className="training-calendar-pending-mark" aria-hidden="true" />}
       {status === "rest" && <span aria-hidden="true">–</span>}
-      {statusLabel[status]}
+      {label ?? statusLabel[status]}
     </span>
   );
 }
@@ -33,6 +33,7 @@ export function TrainingCalendar() {
   const qc = useQueryClient();
   const [view, setView] = useState<{ year: number; month: number } | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [openedExplanation, setOpenedExplanation] = useState<"done" | "missed" | null>(null);
   const [editingSchedule, setEditingSchedule] = useState(false);
   const [draftWeekdays, setDraftWeekdays] = useState<number[]>([]);
 
@@ -188,7 +189,7 @@ export function TrainingCalendar() {
               {calendar.data.days.map((day: TrainingCalendarDay) => (
                 <button key={day.date} type="button"
                   className={`training-calendar-day is-${day.status}${day.date === calendar.data?.today ? " is-today" : ""}${selectedDate === day.date ? " is-selected" : ""}`}
-                  aria-label={`${dateLabel(day.date)}: ${statusLabel[day.status]}`}
+                  aria-label={`${dateLabel(day.date)}: ${day.status === "pending" && !day.planned ? "resultado amanhã" : statusLabel[day.status]}`}
                   aria-pressed={selectedDate === day.date}
                   onClick={() => setSelectedDate(day.date)}>
                   <span className="num">{Number(day.date.slice(-2))}</span>
@@ -198,26 +199,47 @@ export function TrainingCalendar() {
                 </button>
               ))}
             </div>
-            <div className="training-calendar-legend" aria-label="legenda do calendário">
-              <StatusBadge status="done" />
-              <StatusBadge status="missed" />
-              <StatusBadge status="pending" />
-              <StatusBadge status="rest" />
+            <div className="training-calendar-explanations" aria-label="Como funciona a presença no treino">
+              <button type="button" className="training-calendar-explanation is-done"
+                aria-pressed={openedExplanation === "done"}
+                onClick={() => setOpenedExplanation("done")}>
+                <span className="training-calendar-explanation-icon"><IconCheck size={21} /></span>
+                <span><strong>Fui</strong><small>✓ automático amanhã</small></span>
+              </button>
+              <button type="button" className="training-calendar-explanation is-missed"
+                aria-pressed={openedExplanation === "missed"}
+                onClick={() => setOpenedExplanation("missed")}>
+                <span className="training-calendar-explanation-icon"><IconClose size={21} /></span>
+                <span><strong>Não fui</strong><small>× automático amanhã</small></span>
+              </button>
             </div>
+            <p className="training-calendar-explanation-text" role="status">
+              {openedExplanation === "done"
+                ? "O ✓ aparece no dia seguinte ao treino, após concluir a sessão ou registrar uma série."
+                : openedExplanation === "missed"
+                  ? "O × aparece no dia seguinte se era um dia planejado e não houve treino. Não precisa marcar."
+                  : "O resultado de cada dia aparece no dia seguinte. Toque em Fui ou Não fui para entender."}
+            </p>
+            <p className="training-calendar-legend">○ pendente · sem marca: descanso</p>
             {selected && (
               <div className="training-calendar-detail">
                 <div className="training-calendar-detail-header">
                   <strong>{dateLabel(selected.date)}</strong>
-                  <StatusBadge status={selected.status} />
+                  <StatusBadge status={selected.status}
+                    label={selected.status === "pending" && !selected.planned ? "resultado amanhã" : undefined} />
                 </div>
-                {selected.workout && <p>Treino concluído registrado neste dia.</p>}
+                {selected.workout && (
+                  <p>{selected.date === calendar.data.today
+                    ? "Treino registrado. A presença aparece amanhã."
+                    : "Treino registrado neste dia."}</p>
+                )}
                 {selected.overridden && (
                   <p>{selected.planned ? "Planejado só para este dia" : "Descanso só para este dia"}; seus dias da semana não mudam.</p>
                 )}
-                {selected.date <= calendar.data.today && !selected.workout && (
+                {selected.date < calendar.data.today && !selected.workout && (
                   <button type="button" className="btn btn-sm" disabled={busy}
                     onClick={() => markAttendance.mutate({ day: selected.date, attended: !selected.manual })}>
-                    {selected.manual ? "Desfazer presença" : "✓ Marcar que fui"}
+                    {selected.manual ? "Desfazer presença" : "✓ Corrigir: eu fui"}
                   </button>
                 )}
                 {selected.date >= calendar.data.today && (

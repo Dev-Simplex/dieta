@@ -43,8 +43,7 @@ async def _days(conn, user_id: str, start: date, end: date, today: date) -> list
         end,
     )
     overrides = await conn.fetch(
-        "SELECT date, planned FROM training_day_overrides"
-        " WHERE user_id = $1 AND date BETWEEN $2 AND $3",
+        "SELECT date, planned FROM training_day_overrides WHERE user_id = $1 AND date BETWEEN $2 AND $3",
         user_id,
         start,
         end,
@@ -55,15 +54,18 @@ async def _days(conn, user_id: str, start: date, end: date, today: date) -> list
         start,
         end,
     )
-    completed = await conn.fetch(
-        "SELECT DISTINCT date FROM workouts WHERE user_id = $1 AND ended_at IS NOT NULL"
-        " AND date BETWEEN $2 AND $3",
+    activity = await conn.fetch(
+        "SELECT DISTINCT w.date FROM workouts w WHERE w.user_id = $1"
+        " AND w.date BETWEEN $2 AND $3"
+        " AND (w.ended_at IS NOT NULL"
+        " OR EXISTS (SELECT 1 FROM workout_sets s WHERE s.workout_id = w.id"
+        " AND s.user_id = w.user_id AND s.done))",
         user_id,
         start,
         end,
     )
     manual_dates = {visit["date"] for visit in manual if visit["date"] <= today}
-    workout_dates = {visit["date"] for visit in completed if visit["date"] <= today}
+    workout_dates = {visit["date"] for visit in activity if visit["date"] <= today}
     days = calendar_days(
         start,
         end,
@@ -72,8 +74,10 @@ async def _days(conn, user_id: str, start: date, end: date, today: date) -> list
         {override["date"]: override["planned"] for override in overrides},
         manual_dates | workout_dates,
     )
-    return [{**day, "manual": day["date"] in manual_dates,
-             "workout": day["date"] in workout_dates} for day in days]
+    return [
+        {**day, "manual": day["date"] in manual_dates, "workout": day["date"] in workout_dates}
+        for day in days
+    ]
 
 
 @router.get("")
@@ -88,8 +92,12 @@ async def month_calendar(
         selected_month = month or today.month
         start = date(selected_year, selected_month, 1)
         end = date(selected_year, selected_month, calendar.monthrange(selected_year, selected_month)[1])
-        return {"year": selected_year, "month": selected_month, "today": today,
-                "days": await _days(conn, ctx.user_id, start, end, today)}
+        return {
+            "year": selected_year,
+            "month": selected_month,
+            "today": today,
+            "days": await _days(conn, ctx.user_id, start, end, today),
+        }
 
 
 @router.get("/summary")
@@ -116,8 +124,10 @@ async def get_schedule(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
             " WHERE user_id = $1 ORDER BY starts_on DESC LIMIT 1",
             ctx.user_id,
         )
-        return {"weekdays": list(latest["weekdays"]) if latest else [],
-                "effective_from": latest["starts_on"] if latest else None}
+        return {
+            "weekdays": list(latest["weekdays"]) if latest else [],
+            "effective_from": latest["starts_on"] if latest else None,
+        }
 
 
 @router.put("/schedule")
