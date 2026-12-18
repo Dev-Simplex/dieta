@@ -272,6 +272,7 @@ export type Routine = {
   archived_at: string | null;
   exercises: RoutineExercise[];
 };
+export type RecordKind = "load" | "one_rm" | "volume";
 export type WorkoutSet = {
   id: string;
   exercise_id: string;
@@ -281,6 +282,10 @@ export type WorkoutSet = {
   rpe: number | null;
   done: boolean;
   is_warmup: boolean;
+  one_rm_kg: number | null;
+  one_rm_brzycki_kg: number | null;
+  /** Recordes que a série bate contra as sessões anteriores; só vem nas séries da sessão. */
+  records?: RecordKind[];
 };
 export type WorkoutExercise = {
   exercise_id: string;

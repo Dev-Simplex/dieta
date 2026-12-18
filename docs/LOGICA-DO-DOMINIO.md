@@ -110,8 +110,21 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
   planejados já encerrados com os cumpridos. Treinos repetidos na mesma data contam como uma ida.
   O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
-- Volume = Σ reps × carga das séries feitas, sem aquecimento. Recorde = maior 1RM estimado por exercício.
+- 1RM estimado (Brzycki): `carga × 36 ÷ (37 − reps)`; com 1 rep é a própria carga e, com 37 reps ou mais, não há estimativa. Vai junto como dado; o recorde de 1RM usa o Epley.
+- Volume = Σ reps × carga das séries feitas, sem aquecimento. O cartão Recordes mostra o maior 1RM estimado (Epley) por exercício.
+- Recorde na sessão: uma série bate o recorde de **carga**, de **1RM** (Epley) ou de **volume** (reps × carga da série) quando supera estritamente a melhor marca do exercício nas sessões anteriores, contadas por `(date, created_at)`. Só contam séries feitas, sem aquecimento, com reps > 0 e carga > 0.
+  - Na primeira vez no exercício, sem histórico, não há selo.
+  - Em cada tipo, só a melhor série da sessão leva o selo; ele migra se uma série seguinte for melhor, e no empate fica com a de menor número de série.
+  - O servidor calcula na leitura (nada é gravado) e devolve `records` em cada série da sessão; a tela só mostra o selo.
 - Calorias do treino **não** entram na meta (o fator de atividade já embute). Só informação.
+- Catálogo global: os exercícios do ExerciseDB v1 com nome em português (`db/seeds/README.md`), mais o que a pessoa
+  cadastra na camada `user`. Os exercícios comuns de academia (`is_common`) vêm primeiro.
+- Busca de exercício: cada palavra precisa aparecer no nome (português ou inglês), no grupo ou num músculo, sem
+  acento e sem caixa. Ordem: os da pessoa, os comuns, os que têm a busca inteira no nome. Quando o assistente
+  registra "supino 4x8 60", vale o exercício da pessoa, depois o comum, depois o de nome mais curto.
+- Descanso entre séries: começa ao marcar a série; o tempo é o `target_rest_s` do exercício na rotina da sessão, 90 s
+  sem rotina ou sem alvo, e alvo 0 é sem descanso. +15 s soma ao que falta. O relógio é do app
+  (`web/src/lib/descanso.ts`), não do motor.
 
 ## 4. O que a IA (Hermes) pode e não pode
 

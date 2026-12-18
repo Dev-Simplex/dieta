@@ -928,7 +928,7 @@ async def workout(body: WorkoutIn, ctx: Ctx = Depends(get_agent_ctx)) -> dict[st
             await conn.fetchrow(
                 "SELECT id, name FROM exercises WHERE archived_at IS NULL"
                 " AND name_norm LIKE '%' || norm_text($1) || '%'"
-                " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, length(name) LIMIT 1",
+                " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, is_common DESC, length(name) LIMIT 1",
                 nome,
             )
         )
@@ -985,7 +985,7 @@ async def _acha_exercicio(conn, nome: str) -> dict[str, Any] | None:
         await conn.fetchrow(
             "SELECT id, name FROM exercises WHERE archived_at IS NULL"
             " AND name_norm LIKE '%' || norm_text($1) || '%'"
-            " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, length(name) LIMIT 1",
+            " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, is_common DESC, length(name) LIMIT 1",
             nome,
         )
     )
@@ -1002,7 +1002,7 @@ async def training_exercises(
             await conn.fetch(
                 "SELECT name, muscle_group, equipment FROM exercises WHERE archived_at IS NULL"
                 " AND name_norm LIKE '%' || norm_text($1) || '%'"
-                " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, length(name) LIMIT 15",
+                " ORDER BY CASE scope WHEN 'user' THEN 0 ELSE 1 END, is_common DESC, length(name) LIMIT 15",
                 q,
             )
         )

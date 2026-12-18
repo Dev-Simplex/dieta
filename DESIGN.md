@@ -380,9 +380,9 @@ e latin-ext, `font-display: swap`) porque uma PWA de cozinha precisa da letra ce
 
 ### Hierarchy
 
-- **Display** (800, 34–42 px, entrelinha 1, `-0.02em`): os três números que a pessoa olha de
+- **Display** (800, 34–42 px, entrelinha 1, `-0.02em`): os quatro números que a pessoa olha de
   longe — a meta calculada na sessão inicial (42), o contador de gramas (38), a marca "Dieta"
-  na entrada (34). Sempre com `.num`.
+  na entrada (34) e o tempo de descanso no treino (34). Sempre com `.num`.
 - **Headline** (800, 26 px, entrelinha 1,15): o título da capa coral da sessão inicial. Uma
   por tela, e só nas telas que têm capa.
 - **Title** (800, 15–19 px, `-0.01em`): título do cabeçalho (19), título de folha (18), nome
@@ -395,7 +395,7 @@ e latin-ext, `font-display: swap`) porque uma PWA de cozinha precisa da letra ce
 ### Named Rules
 
 **A regra do peso, não do tamanho.** A escala inteira do app vive entre 10,5 px e 19 px; só
-três números escapam para cima. A hierarquia é feita por peso (800 para o que conta, 700 para
+quatro números escapam para cima. A hierarquia é feita por peso (800 para o que conta, 700 para
 rótulo, 600 para corpo) e por cor (tinta, tinta 2, tinta 3). Uma tela nova que precise de um
 título maior está, quase sempre, precisando de um cartão a mais.
 
