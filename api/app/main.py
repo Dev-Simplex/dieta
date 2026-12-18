@@ -29,6 +29,7 @@ from .routers import (
     prep,
     recipes,
     training,
+    training_calendar,
 )
 
 conector = Conector()
@@ -84,6 +85,7 @@ app.include_router(history.router)
 app.include_router(body.router)
 app.include_router(recipes.router)
 app.include_router(training.router)
+app.include_router(training_calendar.router)
 app.include_router(prep.router)
 app.include_router(agent_keys.router)
 app.include_router(agent.router)

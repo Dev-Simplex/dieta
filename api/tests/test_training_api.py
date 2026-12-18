@@ -12,6 +12,7 @@ import uuid
 import httpx
 import pytest
 
+from app.deps import today_local
 from app.main import app
 
 from .test_conector import chama, conecta, nova_conta
@@ -123,3 +124,105 @@ async def test_ferramentas_de_treino_do_mcp(client):
     assert not err and '"found":true' in txt and "next_target" in txt
     # rotina agora é só tríceps com progressão fixa: o texto traz a meta, com a carga de 30 kg
     assert "30" in txt
+
+
+async def test_calendario_presenca_manual_automatica_e_isolamento(client):
+    _email, _token, auth = await nova_conta(client)
+    today = today_local()
+    tomorrow = today + datetime.timedelta(days=1)
+    yesterday = today - datetime.timedelta(days=1)
+
+    schedule = await client.put(
+        "/training/calendar/schedule", headers=auth, json={"weekdays": [today.isoweekday()]}
+    )
+    assert schedule.status_code == 200, schedule.text
+    assert schedule.json()["effective_from"] == today.isoformat()
+    assert (await client.put(
+        "/training/calendar/schedule", headers=auth, json={"weekdays": [1, 1]}
+    )).status_code == 422
+
+    calendar = (await client.get(
+        "/training/calendar", headers=auth, params={"year": today.year, "month": today.month}
+    )).json()
+    current_day = next(day for day in calendar["days"] if day["date"] == today.isoformat())
+    assert current_day["status"] == "pending"
+
+    assert (await client.put(
+        f"/training/calendar/{tomorrow}/attendance", headers=auth, json={"attended": True}
+    )).status_code == 422
+    assert (await client.put(
+        f"/training/calendar/{yesterday}/planned", headers=auth, json={"planned": True}
+    )).status_code == 422
+
+    marked = await client.put(
+        f"/training/calendar/{today}/attendance", headers=auth, json={"attended": True}
+    )
+    assert marked.status_code == 200 and marked.json() == {"manual": True, "attended": True}
+    assert (await client.put(
+        f"/training/calendar/{today}/attendance", headers=auth, json={"attended": True}
+    )).status_code == 200  # repetir não duplica
+    summary = (await client.get("/training/calendar/summary", headers=auth)).json()
+    assert summary["week"]["visits"] == 1
+    assert summary["month"]["planned_done"] == 1
+    assert summary["year"]["visits"] == 1
+
+    other_email, _, other_auth = await nova_conta(client)
+    assert other_email
+    other_summary = (await client.get("/training/calendar/summary", headers=other_auth)).json()
+    assert other_summary["week"]["visits"] == 0
+
+    workout = await client.post("/training/workouts", headers=auth, json={"date": today.isoformat()})
+    assert workout.status_code == 201, workout.text
+    finished = await client.patch(
+        f"/training/workouts/{workout.json()['id']}", headers=auth, json={"ended": True}
+    )
+    assert finished.status_code == 200, finished.text
+    second = await client.post("/training/workouts", headers=auth, json={"date": today.isoformat()})
+    assert second.status_code == 201, second.text
+    assert (await client.patch(
+        f"/training/workouts/{second.json()['id']}", headers=auth, json={"ended": True}
+    )).status_code == 200
+    cleared = await client.put(
+        f"/training/calendar/{today}/attendance", headers=auth, json={"attended": False}
+    )
+    assert cleared.status_code == 200 and cleared.json() == {"manual": False, "attended": True}
+    assert (await client.get("/training/calendar/summary", headers=auth)).json()["week"]["visits"] == 1
+
+    changed = await client.put(
+        "/training/calendar/schedule", headers=auth, json={"weekdays": [tomorrow.isoweekday()]}
+    )
+    assert changed.status_code == 200 and changed.json()["effective_from"] == tomorrow.isoformat()
+    calendar = (await client.get(
+        "/training/calendar", headers=auth, params={"year": today.year, "month": today.month}
+    )).json()
+    assert next(day for day in calendar["days"] if day["date"] == today.isoformat())["planned"]
+    override = await client.put(
+        f"/training/calendar/{tomorrow}/planned", headers=auth, json={"planned": False}
+    )
+    assert override.status_code == 200
+    future_calendar = (await client.get(
+        "/training/calendar", headers=auth, params={"year": tomorrow.year, "month": tomorrow.month}
+    )).json()
+    assert next(day for day in future_calendar["days"] if day["date"] == tomorrow.isoformat())["status"] == "rest"
+    assert (await client.delete(
+        f"/training/calendar/{tomorrow}/planned", headers=auth
+    )).status_code == 200
+    future_calendar = (await client.get(
+        "/training/calendar", headers=auth, params={"year": tomorrow.year, "month": tomorrow.month}
+    )).json()
+    assert next(day for day in future_calendar["days"] if day["date"] == tomorrow.isoformat())["status"] == "pending"
+
+
+async def test_fuso_do_calendario_pode_ser_ajustado_pela_pessoa(client):
+    _email, _token, auth = await nova_conta(client)
+    current = await client.get("/auth/timezone", headers=auth)
+    assert current.status_code == 200 and current.json() == {"timezone": "America/Cuiaba"}
+
+    invalid = await client.patch("/auth/timezone", headers=auth, json={"timezone": "fuso-inexistente"})
+    assert invalid.status_code == 422
+    changed = await client.patch("/auth/timezone", headers=auth, json={"timezone": "Europe/London"})
+    assert changed.status_code == 200 and changed.json() == {"timezone": "Europe/London"}
+    assert (await client.get("/auth/timezone", headers=auth)).json() == {"timezone": "Europe/London"}
+
+    _other_email, _other_token, other_auth = await nova_conta(client)
+    assert (await client.get("/auth/timezone", headers=other_auth)).json() == {"timezone": "America/Cuiaba"}

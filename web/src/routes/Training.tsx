@@ -19,6 +19,7 @@ import type {
 } from "../lib/types";
 import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
 import { ScreenHeader } from "../components/ScreenHeader";
+import { TrainingCalendar } from "../components/TrainingCalendar";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
 import { Segmented } from "../components/Segmented";
@@ -43,7 +44,7 @@ export default function Training() {
   });
 
   const recarrega = () => {
-    for (const k of ["training-summary", "workouts", "workout", "routines"]) {
+    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar"]) {
       qc.invalidateQueries({ queryKey: [k] });
     }
   };
@@ -62,7 +63,10 @@ export default function Training() {
 
       <main className="mx-auto px-4 pb-36" style={{ maxWidth: 560, marginTop: -14 }}>
         {aberta.data && !aberta.data.ended_at ? (
-          <SessaoAoVivo sessao={aberta.data} onMudou={recarrega} />
+          <>
+            <SessaoAoVivo sessao={aberta.data} onMudou={recarrega} />
+            <TrainingCalendar />
+          </>
         ) : (
           <>
             <section className="card card-pad enter" aria-label="esta semana">
@@ -140,6 +144,8 @@ export default function Training() {
                 </p>
               )}
             </section>
+
+            <TrainingCalendar />
 
             {resumo.data && resumo.data.records.length > 0 && (
               <section className="card mt-4 enter" aria-label="recordes">

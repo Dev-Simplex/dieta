@@ -99,6 +99,15 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 
 ### 3.7 Treino
 
+- Calendário de presença: a pessoa escolhe os dias da semana em que pretende treinar. O primeiro plano vale hoje;
+  alterações seguintes começam amanhã, sem reescrever as datas passadas. Uma exceção pontual pode incluir ou tirar
+  do plano o dia atual ou futuro.
+- Dia com sessão concluída ou presença marcada manualmente é **foi**. A presença manual não cria séries, volume nem
+  recordes; desfazê-la não apaga uma sessão concluída. Dia planejado que terminou sem presença é **faltou**; descanso
+  não é falta, e o dia atual ou futuro ainda não cumprido é **pendente**.
+- Frequência da semana, do mês e do ano conta datas distintas com presença. A aderência compara dias planejados já
+  encerrados (mais o dia atual se cumprido) com os cumpridos. Treinos repetidos na mesma data contam como uma ida.
+  O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
 - Volume = Σ reps × carga das séries feitas, sem aquecimento. Recorde = maior 1RM estimado por exercício.
 - Calorias do treino **não** entram na meta (o fator de atividade já embute). Só informação.

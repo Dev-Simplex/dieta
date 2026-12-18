@@ -150,6 +150,7 @@ export default function Settings() {
         <section className="card card-pad mt-4 enter" aria-label="conta">
           <CardHead title="Conta" action="Trocar a senha" onAction={() => setChangePw(true)} />
           <Line label="e-mail" value={user?.email ?? "—"} />
+          <TimezoneSetting />
           <div className="flex flex-wrap gap-2 pt-3" style={{ borderTop: "1px solid var(--line)" }}>
             <button className="btn btn-ghost btn-sm" onClick={() => void logout()}>
               Sair
@@ -204,6 +205,49 @@ export default function Settings() {
       {changePw && <PasswordSheet onClose={() => setChangePw(false)} />}
       {deleting && <DeleteAccountSheet soGoogle={user?.has_password === false} onClose={() => setDeleting(false)} />}
     </>
+  );
+}
+
+function TimezoneSetting() {
+  const qc = useQueryClient();
+  const deviceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const timezone = useQuery({
+    queryKey: ["auth-timezone"],
+    queryFn: () => get<{ timezone: string }>("/auth/timezone"),
+  });
+  const save = useMutation({
+    mutationFn: () => patch<{ timezone: string }>("/auth/timezone", { timezone: deviceTimezone }),
+    onSuccess: () => {
+      for (const key of ["auth-timezone", "training-calendar", "training-calendar-frequency", "training-summary"]) {
+        qc.invalidateQueries({ queryKey: [key] });
+      }
+    },
+  });
+  return (
+    <div className="py-3" style={{ borderTop: "1px solid var(--line)" }}>
+      <div className="flex items-center justify-between gap-3">
+        <span style={{ fontWeight: 600, color: "var(--ink-2)" }}>Fuso dos treinos</span>
+        <span style={{ fontWeight: 700, textAlign: "right" }}>
+          {timezone.data?.timezone.replaceAll("_", " ") ?? "Carregando…"}
+        </span>
+      </div>
+      {timezone.data && deviceTimezone && timezone.data.timezone !== deviceTimezone && (
+        <button type="button" className="btn btn-brand-ghost btn-sm mt-2"
+          disabled={save.isPending} onClick={() => save.mutate()}>
+          Usar fuso deste aparelho ({deviceTimezone.replaceAll("_", " ")})
+        </button>
+      )}
+      {timezone.data && timezone.data.timezone === deviceTimezone && (
+        <p className="pt-1" style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+          O calendário usa o fuso deste aparelho.
+        </p>
+      )}
+      {(timezone.isError || save.isError) && (
+        <p role="alert" style={{ fontSize: 12.5, color: "var(--over)" }}>
+          {save.error instanceof Error ? save.error.message : "Não foi possível carregar o fuso. Reabra Ajustes."}
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -11,7 +11,6 @@ Caloria de treino não entra na meta (decisão A7).
 from __future__ import annotations
 
 import datetime
-from datetime import date
 from decimal import Decimal
 from typing import Any, Literal
 
@@ -19,7 +18,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field, model_validator
 
 from ..db import row, rows, user_conn
-from ..deps import Ctx, get_user_ctx, today_local
+from ..deps import Ctx, get_user_ctx, today_for_user
 from ..motor.training import (
     ProgressionKind,
     ProgressionRule,
@@ -488,8 +487,8 @@ async def get_workout(workout_id: str, ctx: Ctx = Depends(get_user_ctx)) -> dict
 async def start_workout(body: WorkoutIn, ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
     """Começa a sessão. Com rotina, já deixa as séries previstas na tela — com a carga
     da última vez, que é o palpite certo em 90% dos dias."""
-    on = body.date or today_local()
     async with user_conn(ctx.user_id, ctx.actor) as conn:
+        on = body.date or await today_for_user(conn, ctx.user_id)
         async with conn.transaction():
             wid = await conn.fetchval(
                 "INSERT INTO workouts (user_id, date, routine_id, started_at)"
@@ -616,9 +615,9 @@ async def delete_set(set_id: str, ctx: Ctx = Depends(get_user_ctx)) -> dict[str,
 @router.get("/summary")
 async def summary(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
     """Volume da semana, sessões do mês e os recordes por exercício (1RM estimado)."""
-    hoje = today_local()
-    inicio_semana = hoje - datetime.timedelta(days=hoje.weekday())
     async with user_conn(ctx.user_id, ctx.actor) as conn:
+        hoje = await today_for_user(conn, ctx.user_id)
+        inicio_semana = hoje - datetime.timedelta(days=hoje.weekday())
         sets_semana = rows(
             await conn.fetch(
                 "SELECT s.*, e.muscle_group FROM workout_sets s"

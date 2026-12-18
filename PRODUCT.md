@@ -37,6 +37,8 @@ calcula e mostra a fórmula ao lado), tudo por 100 g com base brasileira (TACO),
 - Registro custa **um toque para "comi como planejado"** e **três toques para uma refeição planejada**; fora do
   plano entra pela busca, por foto (estimativa marcada) ou pelo assistente.
 - Treino ao vivo na academia, com o celular na mão entre séries.
+- Calendário de presença no treino: a pessoa planeja seus dias, vê quando foi ou faltou e acompanha as idas da
+  semana, do mês e do ano. Descanso não é falta.
 
 ## Capabilities and Constraints
 
