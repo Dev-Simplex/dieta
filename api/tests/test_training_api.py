@@ -123,3 +123,56 @@ async def test_ferramentas_de_treino_do_mcp(client):
     assert not err and '"found":true' in txt and "next_target" in txt
     # rotina agora é só tríceps com progressão fixa: o texto traz a meta, com a carga de 30 kg
     assert "30" in txt
+
+
+async def test_semente_de_exercicios_roda_duas_vezes_sem_duplicar(monkeypatch, capsys):
+    import asyncpg
+
+    from app.config import get_settings
+
+    from .test_exercise_catalog import seed
+
+    dsn = get_settings().admin_database_url
+    monkeypatch.setattr(seed, "DSN", dsn)
+
+    async def contagem() -> tuple[int, int]:
+        conn = await asyncpg.connect(dsn)
+        try:
+            return (
+                await conn.fetchval("SELECT count(*) FROM exercises WHERE scope = 'global'"),
+                await conn.fetchval("SELECT count(*) FROM exercises WHERE source = 'exercisedb'"),
+            )
+        finally:
+            await conn.close()
+
+    await seed.main()
+    depois_da_primeira = await contagem()
+    await seed.main()
+    assert await contagem() == depois_da_primeira
+    assert depois_da_primeira[1] == 1318
+    assert "0 novos" in capsys.readouterr().out.splitlines()[-1]
+
+
+async def test_busca_de_exercicio_acha_por_nome_e_por_musculo(client):
+    _email, _tok, auth = await nova_conta(client)
+
+    async def busca(q: str) -> list[str]:
+        r = await client.get("/training/exercises", params={"q": q}, headers=auth)
+        assert r.status_code == 200, r.text
+        return [e["name"] for e in r.json()]
+
+    # os comuns de academia vêm antes das dezenas de variações
+    assert set((await busca("supino"))[:4]) == {
+        "Supino inclinado com barra",
+        "Supino inclinado com halteres",
+        "Supino reto com barra",
+        "Supino reto com halteres",
+    }
+    # cada palavra filtra: não precisa estar junta no nome
+    assert "Rosca alternada com halteres" in await busca("rosca halter")
+    # pelo músculo, mesmo sem a palavra no nome
+    assert "Elevação pélvica" in await busca("glúteo")
+    assert "Barra fixa" in await busca("dorsal")
+    # pelo nome original em inglês
+    assert "Supino reto com barra" in await busca("barbell bench press")
+    assert len(await busca("")) <= 100

@@ -102,6 +102,11 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
 - Volume = Σ reps × carga das séries feitas, sem aquecimento. Recorde = maior 1RM estimado por exercício.
 - Calorias do treino **não** entram na meta (o fator de atividade já embute). Só informação.
+- Catálogo global: os exercícios do ExerciseDB v1 com nome em português (`db/seeds/README.md`), mais o que a pessoa
+  cadastra na camada `user`. Os exercícios comuns de academia (`is_common`) vêm primeiro.
+- Busca de exercício: cada palavra precisa aparecer no nome (português ou inglês), no grupo ou num músculo, sem
+  acento e sem caixa. Ordem: os da pessoa, os comuns, os que têm a busca inteira no nome. Quando o assistente
+  registra "supino 4x8 60", vale o exercício da pessoa, depois o comum, depois o de nome mais curto.
 
 ## 4. O que a IA (Hermes) pode e não pode
 

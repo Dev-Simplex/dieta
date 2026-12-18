@@ -1,0 +1,1319 @@
+external_id,nome,name_en,body_part,target,secondary_muscles,equipment,comum
+0001,Abdominal 3/4,3/4 sit-up,waist,abs,hip flexors|lower back,body weight,0
+0002,Flexão lateral de tronco a 45°,45° side bend,waist,abs,obliques,body weight,0
+0003,Abdominal bicicleta no ar,air bike,waist,abs,hip flexors,body weight,0
+0006,Toque alternado nos calcanhares,alternate heel touchers,waist,abs,obliques,body weight,0
+0007,Puxada alternada na polia,alternate lateral pulldown,back,lats,biceps|rhomboids,cable,0
+0009,Mergulho assistido no peito (ajoelhado),assisted chest dip (kneeling),chest,pectorals,triceps|shoulders,leverage machine,0
+0010,Elevação de joelhos suspenso assistida com empurrão para baixo,assisted hanging knee raise with throw down,waist,abs,hip flexors|lower back,assisted,0
+0011,Elevação de joelhos suspenso assistida,assisted hanging knee raise,waist,abs,hip flexors,assisted,0
+0012,Elevação de pernas deitado assistida com empurrão lateral,assisted lying leg raise with lateral throw down,waist,abs,hip flexors|obliques,assisted,0
+0013,Elevação de pernas deitado assistida com empurrão para baixo,assisted lying leg raise with throw down,waist,abs,hip flexors|quadriceps,assisted,0
+0014,Giro russo assistido com medicine ball,assisted motion russian twist,waist,abs,obliques|lower back,medicine ball,0
+0015,Barra fixa assistida pegada fechada paralela,assisted parallel close grip pull-up,back,lats,biceps|forearms,leverage machine,0
+0016,Flexão de joelhos assistida de bruços,assisted prone hamstring,upper legs,hamstrings,glutes|lower back,assisted,0
+0017,Barra fixa assistida,assisted pull-up,back,lats,biceps|forearms,leverage machine,0
+0018,Tríceps francês assistido em pé (com toalha),assisted standing triceps extension (with towel),upper arms,triceps,shoulders,assisted,0
+0019,Mergulho de tríceps assistido (ajoelhado),assisted triceps dip (kneeling),upper arms,triceps,chest|shoulders,leverage machine,0
+0020,Prancha de equilíbrio,balance board,upper legs,quads,calves|hamstrings|glutes,body weight,0
+0022,Pullover com desenvolvimento com barra,barbell pullover to press,back,lats,triceps|chest|shoulders,barbell,0
+0023,Rosca alternada com barra,barbell alternate biceps curl,upper arms,biceps,forearms,barbell,0
+0024,Agachamento frontal até o banco com barra,barbell bench front squat,upper legs,quads,hamstrings|glutes|calves,barbell,0
+0025,Supino reto com barra,barbell bench press,chest,pectorals,triceps|shoulders,barbell,1
+0026,Agachamento até o banco com barra,barbell bench squat,upper legs,quads,glutes|hamstrings|calves,barbell,0
+0027,Remada curvada com barra,barbell bent over row,back,upper back,biceps|forearms,barbell,1
+0028,Clean and press com barra,barbell clean and press,upper legs,quads,hamstrings|glutes|shoulders|triceps,barbell,0
+0029,Agachamento frontal com barra pegada de clean,barbell clean-grip front squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+0030,Supino com barra pegada fechada,barbell close-grip bench press,upper arms,triceps,chest|shoulders,barbell,0
+0031,Rosca direta com barra,barbell curl,upper arms,biceps,forearms,barbell,1
+0032,Levantamento terra,barbell deadlift,upper legs,glutes,hamstrings|lower back,barbell,1
+0033,Supino declinado com barra,barbell decline bench press,chest,pectorals,triceps|shoulders,barbell,0
+0034,Pullover declinado com barra de braços flexionados,barbell decline bent arm pullover,back,lats,triceps|chest,barbell,0
+0035,Supino declinado com barra pegada fechada até a testa,barbell decline close grip to skull press,upper arms,triceps,chest|shoulders,barbell,0
+0036,Supino declinado com barra pegada aberta,barbell decline wide-grip press,chest,pectorals,triceps|shoulders,barbell,0
+0037,Pullover declinado com barra pegada aberta,barbell decline wide-grip pullover,back,lats,triceps|chest,barbell,0
+0038,Rosca drag com barra,barbell drag curl,upper arms,biceps,forearms,barbell,0
+0039,Agachamento frontal com barra apoiada no peito,barbell front chest squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+0040,Elevação frontal com pullover com barra,barbell front raise and pullover,chest,pectorals,deltoids|triceps,barbell,0
+0041,Elevação frontal com barra,barbell front raise,shoulders,delts,biceps|triceps,barbell,0
+0042,Agachamento frontal com barra,barbell front squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+0043,Agachamento livre,barbell full squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,1
+0044,Good morning com barra,barbell good morning,upper legs,hamstrings,lower back,barbell,0
+0045,Supino guilhotina com barra,barbell guillotine bench press,chest,pectorals,shoulders|triceps,barbell,0
+0046,Agachamento hack com barra,barbell hack squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0047,Supino inclinado com barra,barbell incline bench press,chest,pectorals,shoulders|triceps,barbell,1
+0048,Supino inclinado com barra pegada supinada para tríceps,barbell incline reverse-grip press,upper arms,triceps,chest|shoulders,barbell,0
+0049,Remada no banco inclinado com barra,barbell incline row,back,upper back,biceps|forearms,barbell,0
+0050,Elevação de ombros no banco inclinado com barra,barbell incline shoulder raise,chest,serratus anterior,deltoids|trapezius,barbell,0
+0051,Agachamento Jefferson com barra,barbell jefferson squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0052,Supino JM com barra,barbell jm bench press,upper arms,triceps,chest|shoulders,barbell,0
+0053,Agachamento com salto com barra,barbell jump squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0054,Afundo com barra,barbell lunge,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0055,Supino deitado com barra pegada fechada para tríceps,barbell lying close-grip press,upper arms,triceps,chest|shoulders,barbell,0
+0056,Tríceps testa com barra pegada fechada,barbell lying close-grip triceps extension,upper arms,triceps,shoulders,barbell,0
+0057,Extensão de tríceps deitado com barra,barbell lying extension,upper arms,triceps,shoulders,barbell,0
+0058,Elevação de quadril deitado com barra,barbell lying lifting (on hip),upper legs,glutes,hamstrings|quadriceps,barbell,0
+0059,Rosca scott deitado com barra,barbell lying preacher curl,upper arms,biceps,forearms,barbell,0
+0060,Tríceps testa,barbell lying triceps extension skull crusher,upper arms,triceps,shoulders,barbell,1
+0061,Tríceps testa com barra,barbell lying triceps extension,upper arms,triceps,shoulders,barbell,0
+0063,Agachamento com barra pés juntos,barbell narrow stance squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0064,Remada curvada unilateral com barra,barbell one arm bent over row,back,upper back,biceps|forearms,barbell,0
+0065,Supino unilateral no chão com barra,barbell one arm floor press,upper arms,triceps,chest|shoulders,barbell,0
+0066,Levantamento terra lateral unilateral com barra,barbell one arm side deadlift,upper legs,glutes,hamstrings|quadriceps|lower back,barbell,0
+0067,Arranco unilateral com barra,barbell one arm snatch,shoulders,delts,traps|forearms|core,barbell,0
+0068,Agachamento unilateral com barra,barbell one leg squat,upper legs,quads,glutes|hamstrings|calves,barbell,0
+0069,Agachamento acima da cabeça com barra,barbell overhead squat,upper legs,quads,glutes|hamstrings|calves|core,barbell,0
+0070,Rosca scott,barbell preacher curl,upper arms,biceps,forearms,barbell,1
+0071,Abdominal completo com desenvolvimento com barra,barbell press sit-up,waist,abs,shoulders|chest,barbell,0
+0072,Rosca de bruços no banco inclinado com barra,barbell prone incline curl,upper arms,biceps,forearms,barbell,0
+0073,Pullover com barra,barbell pullover,back,lats,chest|triceps,barbell,0
+0074,Levantamento terra parcial no rack (rack pull),barbell rack pull,upper legs,glutes,hamstrings|lower back,barbell,0
+0075,Elevação para deltoide posterior com barra,barbell rear delt raise,shoulders,delts,traps|rhomboids,barbell,0
+0076,Remada para deltoide posterior com barra,barbell rear delt row,shoulders,delts,trapezius|rhomboids|biceps,barbell,0
+0077,Afundo para trás com barra v. 2,barbell rear lunge v. 2,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0078,Afundo para trás com barra,barbell rear lunge,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0079,Rosca de punho inversa com barra v. 2,barbell revers wrist curl v. 2,lower arms,forearms,biceps|brachialis,barbell,0
+0080,Rosca inversa com barra,barbell reverse curl,upper arms,biceps,forearms,barbell,0
+0081,Rosca scott inversa com barra,barbell reverse preacher curl,upper arms,biceps,forearms,barbell,0
+0082,Rosca de punho inversa com barra,barbell reverse wrist curl,lower arms,forearms,biceps|brachialis,barbell,0
+0083,Rollout com barra a partir do banco,barbell rollerout from bench,waist,abs,shoulders|triceps,barbell,0
+0084,Rollout com barra,barbell rollerout,waist,abs,lower back,barbell,0
+0085,Levantamento terra romeno com barra,barbell romanian deadlift,upper legs,glutes,hamstrings|lower back,barbell,0
+0086,Desenvolvimento militar sentado atrás da nuca com barra,barbell seated behind head military press,shoulders,delts,triceps|upper back,barbell,0
+0087,Desenvolvimento Bradford sentado com barra,barbell seated bradford rocky press,shoulders,delts,triceps|upper back,barbell,0
+0088,Panturrilha sentado com barra,barbell seated calf raise,lower legs,calves,hamstrings|quadriceps,barbell,0
+0089,Rosca concentrada sentado com barra pegada fechada,barbell seated close-grip concentration curl,upper arms,biceps,forearms,barbell,0
+0090,Good morning sentado com barra,barbell seated good morning,upper legs,glutes,hamstrings|lower back,barbell,0
+0091,Desenvolvimento com barra,barbell seated overhead press,shoulders,delts,triceps|upper back,barbell,1
+0092,Tríceps francês sentado com barra,barbell seated overhead triceps extension,upper arms,triceps,shoulders,barbell,0
+0094,Rotação de tronco sentado com barra,barbell seated twist,waist,abs,obliques|lower back,barbell,0
+0095,Encolhimento de ombros com barra,barbell shrug,back,traps,shoulders,barbell,0
+0096,Flexão lateral de tronco com barra v. 2,barbell side bent v. 2,waist,abs,obliques|lower back,barbell,0
+0097,Agachamento split lateral com barra v. 2,barbell side split squat v. 2,upper legs,quads,glutes|hamstrings|calves,barbell,0
+0098,Agachamento split lateral com barra,barbell side split squat,upper legs,quads,glutes|hamstrings|calves,barbell,0
+0099,Búlgaro com barra,barbell single leg split squat,upper legs,quads,glutes|hamstrings|calves,barbell,0
+0100,Esquiador com barra,barbell skier,shoulders,delts,triceps|core,barbell,0
+0101,Agachamento rápido com barra,barbell speed squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0102,Agachamento ajoelhado com barra,barbell squat (on knees),upper legs,quads,glutes|hamstrings|calves,barbell,0
+0103,Rollout em pé com barra,barbell standing ab rollerout,waist,abs,shoulders|lower back,barbell,0
+0104,Rosca de punho por trás em pé com barra,barbell standing back wrist curl,lower arms,forearms,biceps|shoulders,barbell,0
+0105,Desenvolvimento Bradford em pé com barra,barbell standing bradford press,shoulders,delts,triceps|upper back,barbell,0
+0106,Rosca em pé com barra pegada fechada,barbell standing close grip curl,upper arms,biceps,forearms,barbell,0
+0107,Elevação frontal acima da cabeça em pé com barra,barbell standing front raise over head,shoulders,delts,triceps|upper back,barbell,0
+0108,Panturrilha em pé com barra,barbell standing leg calf raise,lower legs,calves,hamstrings|glutes,barbell,0
+0109,Tríceps francês em pé com barra,barbell standing overhead triceps extension,upper arms,triceps,shoulders,barbell,0
+0110,Rosca em pé com barra pegada pronada,barbell standing reverse grip curl,upper arms,biceps,forearms,barbell,0
+0111,Panturrilha em pé com balanço com barra,barbell standing rocking leg calf raise,lower legs,calves,hamstrings|quadriceps,barbell,0
+0112,Rotação de tronco em pé com barra,barbell standing twist,waist,abs,obliques|lower back,barbell,0
+0113,Rosca em pé com barra pegada aberta,barbell standing wide-grip curl,upper arms,biceps,forearms|shoulders,barbell,0
+0114,Subida no banco com barra,barbell step-up,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+0115,Good morning com pernas estendidas com barra,barbell stiff leg good morning,upper legs,glutes,hamstrings|lower back,barbell,0
+0116,Stiff com barra,barbell straight leg deadlift,upper legs,hamstrings,glutes|lower back,barbell,1
+0117,Levantamento terra sumô com barra,barbell sumo deadlift,upper legs,glutes,hamstrings|quadriceps|lower back,barbell,0
+0118,Remada curvada com barra pegada supinada,barbell reverse grip bent over row,back,upper back,biceps|forearms,barbell,0
+0119,Remada alta com barra v. 2,barbell upright row v. 2,shoulders,delts,traps|biceps,barbell,0
+0120,Remada alta com barra,barbell upright row,shoulders,delts,traps|biceps,barbell,0
+0121,Remada alta com barra v. 3,barbell upright row v. 3,shoulders,delts,traps|biceps,barbell,0
+0122,Supino reto com barra pegada aberta,barbell wide bench press,chest,pectorals,shoulders|triceps,barbell,0
+0123,Remada alta com barra pegada aberta,barbell wide-grip upright row,shoulders,delts,traps|biceps,barbell,0
+0124,Agachamento com barra pés afastados,barbell wide squat,upper legs,quads,glutes|hamstrings|calves,barbell,0
+0125,Rosca de punho com barra v. 2,barbell wrist curl v. 2,lower arms,forearms,biceps|brachialis,barbell,0
+0126,Rosca de punho com barra,barbell wrist curl,lower arms,forearms,biceps|brachialis,barbell,0
+0127,Agachamento Zercher com barra,barbell zercher squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+0128,Corda naval,battling ropes,shoulders,delts,forearms|core,rope,0
+0129,Mergulho no banco,bench dip (knees bent),upper arms,triceps,chest|shoulders,body weight,1
+0130,Extensão de quadril no banco,bench hip extension,upper legs,glutes,hamstrings,body weight,0
+0137,Body-up,body-up,upper arms,triceps,chest|shoulders,body weight,0
+0138,Elevação de quadril invertida (bottoms-up),bottoms-up,waist,abs,obliques|hip flexors,body weight,0
+0139,Barra fixa para bíceps pegada fechada,biceps narrow pull-ups,upper arms,biceps,forearms|shoulders,body weight,0
+0140,Barra fixa para bíceps,biceps pull-up,upper arms,biceps,forearms|shoulders,body weight,0
+0148,Desenvolvimento alternado na polia,cable alternate shoulder press,shoulders,delts,triceps|upper back,cable,0
+0149,Extensão de tríceps alternada na polia,cable alternate triceps extension,upper arms,triceps,shoulders,cable,0
+0150,Puxada frente na polia,cable bar lateral pulldown,back,lats,biceps|rhomboids|rear deltoids,cable,1
+0151,Supino na polia,cable bench press,chest,pectorals,triceps|shoulders,cable,0
+0152,Extensão de tríceps concentrada na polia (no joelho),cable concentration extension (on knee),upper arms,triceps,forearms,cable,0
+0153,Puxada na polia cruzada,cable cross-over lateral pulldown,back,lats,biceps|rhomboids|rear deltoids,cable,0
+0154,Crucifixo inverso na polia cruzada,cable cross-over revers fly,shoulders,delts,rhomboids|trapezius,cable,0
+0155,Crossover na polia (variação),cable cross-over variation,chest,pectorals,deltoids|triceps,cable,0
+0157,Levantamento terra na polia,cable deadlift,upper legs,glutes,hamstrings|quadriceps|lower back,cable,0
+0158,Crucifixo declinado na polia,cable decline fly,chest,pectorals,shoulders|triceps,cable,0
+0159,Remada sentada declinada na polia pegada aberta,cable decline seated wide-grip row,back,upper back,biceps|forearms,cable,0
+0160,Remada sentada no chão na polia pegada aberta,cable floor seated wide-grip row,back,upper back,biceps|forearms,cable,0
+0161,Elevação para frente na polia,cable forward raise,shoulders,delts,triceps|forearms,cable,0
+0162,Elevação frontal na polia,cable front raise,shoulders,delts,triceps|forearms,cable,0
+0164,Elevação frontal de ombro na polia,cable front shoulder raise,shoulders,delts,trapezius|biceps,cable,0
+0165,Rosca martelo na polia com corda,cable hammer curl (with rope),upper arms,biceps,forearms,cable,0
+0167,Remada alta na polia (ajoelhado),cable high row (kneeling),back,upper back,biceps|shoulders,cable,0
+0168,Adução de quadril na polia,cable hip adduction,upper legs,adductors,glutes|quadriceps,cable,0
+0169,Supino inclinado na polia,cable incline bench press,chest,pectorals,deltoids|triceps,cable,0
+0170,Crucifixo inclinado na polia na bola suíça,cable incline fly (on stability ball),chest,pectorals,deltoids|triceps,cable,0
+0171,Crucifixo inclinado na polia,cable incline fly,chest,pectorals,deltoids|triceps,cable,0
+0172,Pulldown inclinado na polia,cable incline pushdown,back,lats,triceps|shoulders,cable,0
+0173,Extensão de tríceps no banco inclinado na polia,cable incline triceps extension,upper arms,triceps,shoulders,cable,0
+0174,Giro judô na polia,cable judo flip,waist,abs,obliques|shoulders,cable,0
+0175,Abdominal na polia,cable kneeling crunch,waist,abs,obliques,cable,1
+0176,Extensão de tríceps ajoelhado na polia,cable kneeling triceps extension,upper arms,triceps,shoulders,cable,0
+0177,Puxada na polia com corda,cable lateral pulldown (with rope attachment),back,lats,biceps|forearms,cable,0
+0178,Elevação lateral na polia,cable lateral raise,shoulders,delts,traps|triceps,cable,0
+0179,Crucifixo na polia baixa,cable low fly,chest,pectorals,deltoids|triceps,cable,0
+0180,Remada baixa na polia,cable low seated row,back,upper back,biceps|forearms,cable,1
+0182,Rosca deitado na polia pegada fechada,cable lying close-grip curl,upper arms,biceps,forearms,cable,0
+0184,Pullover com extensão deitado na polia com corda,cable lying extension pullover (with rope attachment),back,lats,triceps|shoulders,cable,0
+0185,Crucifixo deitado na polia,cable lying fly,chest,pectorals,deltoids|triceps,cable,0
+0186,Tríceps testa na polia v. 2,cable lying triceps extension v. 2,upper arms,triceps,shoulders,cable,0
+0188,Crucifixo na polia média,cable middle fly,chest,pectorals,deltoids|triceps,cable,0
+0189,Remada curvada unilateral na polia,cable one arm bent over row,back,upper back,biceps|forearms,cable,0
+0190,Rosca unilateral na polia,cable one arm curl,upper arms,biceps,forearms,cable,0
+0191,Crucifixo unilateral curvado na polia,cable one arm lateral bent-over,chest,pectorals,deltoids|trapezius,cable,0
+0192,Elevação lateral unilateral na polia,cable one arm lateral raise,shoulders,delts,traps|triceps,cable,0
+0193,Remada alta unilateral na polia com tronco reto (ajoelhado),cable one arm straight back high row (kneeling),back,upper back,biceps|shoulders,cable,0
+0194,Tríceps francês na polia com corda,cable overhead triceps extension (rope attachment),upper arms,triceps,shoulders,cable,0
+0195,Rosca scott na polia,cable preacher curl,upper arms,biceps,forearms,cable,0
+0196,Pull through na polia com corda,cable pull through (with rope),upper legs,glutes,hamstrings|lower back,cable,0
+0197,Puxada na polia (barra pro lat),cable pulldown (pro lat bar),back,lats,biceps|forearms,cable,0
+0198,Puxada na polia,cable pulldown,back,lats,biceps|forearms,cable,0
+0199,Pulldown na polia de braços estendidos v. 2,cable pushdown (straight arm) v. 2,back,lats,triceps|shoulders,cable,0
+0200,Tríceps corda,cable pushdown (with rope attachment),upper arms,triceps,forearms,cable,1
+0201,Tríceps na polia com barra,cable pushdown,upper arms,triceps,forearms,cable,1
+0202,Remada para deltoide posterior na polia (estribos),cable rear delt row (stirrups),shoulders,delts,trapezius|rhomboids|biceps,cable,0
+0203,Face pull na polia,cable rear delt row (with rope),shoulders,delts,trapezius|rhomboids|biceps,cable,1
+0204,Tríceps na polia com puxada para trás,cable rear drive,upper arms,triceps,shoulders|back,cable,0
+0205,Puxada atrás na polia,cable rear pulldown,back,lats,biceps|rhomboids|rear deltoids,cable,0
+0206,Rosca inversa na polia,cable reverse curl,upper arms,biceps,forearms,cable,0
+0207,Tríceps na polia pegada supinada,cable reverse-grip pushdown,upper arms,triceps,forearms,cable,0
+0208,Remada alta sentada na polia com tronco reto pegada supinada,cable reverse-grip straight back seated high row,back,upper back,biceps|forearms,cable,0
+0209,Rosca scott inversa na polia,cable reverse preacher curl,upper arms,biceps,forearms,cable,0
+0210,Rosca de punho inversa na polia,cable reverse wrist curl,lower arms,forearms,forearms|wrists,cable,0
+0211,Giro russo na polia (na bola suíça),cable russian twists (on stability ball),waist,abs,obliques|lower back,cable,0
+0212,Abdominal sentado na polia,cable seated crunch,waist,abs,obliques,cable,0
+0213,Remada alta sentada na polia (triângulo),cable seated high row (v-bar),back,lats,biceps|rhomboids|rear deltoids,cable,0
+0214,Remada sentada alternada unilateral na polia,cable seated one arm alternate row,back,upper back,biceps|forearms,cable,0
+0215,Elevação lateral posterior sentado na polia,cable seated rear lateral raise,shoulders,delts,traps|rhomboids,cable,0
+0216,Rotação interna de ombro sentado na polia,cable seated shoulder internal rotation,shoulders,delts,rotator cuff|triceps,cable,0
+0218,Remada sentada na polia pegada aberta,cable seated wide-grip row,back,upper back,biceps|forearms,cable,0
+0219,Desenvolvimento na polia,cable shoulder press,shoulders,delts,triceps|upper back,cable,0
+0220,Encolhimento de ombros na polia,cable shrug,back,traps,shoulders,cable,0
+0221,Abdominal lateral na polia (no bosu),cable side bend crunch (bosu ball),waist,abs,obliques,cable,0
+0222,Flexão lateral de tronco na polia,cable side bend,waist,abs,obliques,cable,0
+0223,Abdominal lateral na polia,cable side crunch,waist,abs,obliques,cable,0
+0224,Rosca de punho por trás em pé na polia,cable standing back wrist curl,lower arms,forearms,biceps|brachialis,cable,0
+0225,Crucifixo inverso alto em pé na polia cruzada,cable standing cross-over high reverse fly,shoulders,delts,trapezius|rhomboids|rear deltoids,cable,0
+0226,Abdominal em pé na polia,cable standing crunch,waist,abs,obliques,cable,0
+0227,Crossover na polia,cable standing fly,chest,pectorals,deltoids|triceps,cable,1
+0228,Extensão de quadril em pé na polia,cable standing hip extension,upper legs,glutes,hamstrings|quadriceps,cable,0
+0229,Rosca interna em pé na polia,cable standing inner curl,upper arms,biceps,forearms,cable,0
+0230,Elevação diagonal em pé na polia,cable standing lift,waist,abs,obliques|lower back,cable,0
+0231,Extensão de tríceps unilateral em pé na polia,cable standing one arm triceps extension,upper arms,triceps,shoulders,cable,0
+0232,Puxada em pé na polia com corda para bíceps,cable standing pulldown (with rope),upper arms,biceps,forearms|shoulders,cable,0
+0233,Face pull em pé na polia,cable standing rear delt row (with rope),shoulders,delts,trapezius|rhomboids|biceps,cable,0
+0234,Remada em pé na polia (triângulo),cable standing row (v-bar),back,upper back,biceps|shoulders,cable,0
+0235,Rotação externa de ombro em pé na polia,cable standing shoulder external rotation,shoulders,delts,rotator cuff|trapezius,cable,0
+0236,Remada em pé com rotação na polia (triângulo),cable standing twist row (v-bar),back,upper back,biceps|shoulders,cable,0
+0237,Pullover na polia com corda,cable straight arm pulldown (with rope),back,lats,biceps|forearms,cable,0
+0238,Pullover na polia,cable straight arm pulldown,back,lats,shoulders|biceps,cable,1
+0239,Remada sentada na polia com tronco reto,cable straight back seated row,back,upper back,biceps|forearms|shoulders,cable,0
+0240,Crucifixo inverso deitado na polia,cable supine reverse fly,shoulders,delts,trapezius|rhomboids,cable,0
+0241,Tríceps na polia com triângulo,cable triceps pushdown (v-bar),upper arms,triceps,forearms,cable,0
+0242,Abdominal infra grupado na polia,cable tuck reverse crunch,waist,abs,hip flexors,cable,0
+0243,Rotação de tronco na polia,cable twist,waist,abs,obliques,cable,0
+0244,Puxada com rotação na polia,cable twisting pull,back,lats,shoulders|biceps,cable,0
+0245,Puxada supinada na polia,cable underhand pulldown,back,lats,biceps|forearms,cable,1
+0246,Remada alta na polia,cable upright row,shoulders,delts,traps|biceps,cable,0
+0247,Rosca de punho na polia,cable wrist curl,lower arms,forearms,biceps|brachialis,cable,0
+0248,Remada deitada com barra curvada,cambered bar lying row,back,upper back,biceps|forearms,barbell,0
+0251,Mergulho nas paralelas para peito,chest dip,chest,pectorals,triceps|shoulders,body weight,0
+0253,Barra fixa supinada (pegada paralela fechada),chin-ups (narrow parallel grip),back,upper back,biceps|forearms,body weight,0
+0257,Alongamento de joelhos em círculos,circles knee stretch,lower legs,calves,hamstrings|quadriceps,body weight,0
+0258,Flexão de braço relógio,clock push-up,chest,pectorals,triceps|shoulders|core,body weight,0
+0259,Flexão de braço pegada fechada,close-grip push-up,upper arms,triceps,chest|shoulders,body weight,0
+0260,Abdominal casulo,cocoons,waist,abs,hip flexors|lower back,body weight,0
+0262,Abdominal cruzado,cross body crunch,waist,abs,obliques,body weight,0
+0267,Abdominal com mãos acima da cabeça,crunch (hands overhead),waist,abs,hip flexors,body weight,0
+0271,Abdominal na bola suíça,crunch (on stability ball),waist,abs,hip flexors,stability ball,0
+0272,Abdominal na bola suíça com braços estendidos,"crunch (on stability ball, arms straight)",waist,abs,hip flexors,stability ball,0
+0274,Abdominal supra,crunch floor,waist,abs,hip flexors,body weight,1
+0276,Inseto morto (dead bug),dead bug,waist,abs,hip flexors|lower back,body weight,0
+0277,Abdominal declinado,decline crunch,waist,abs,hip flexors,body weight,0
+0279,Flexão de braço declinada,decline push-up,chest,pectorals,triceps|shoulders,body weight,0
+0282,Abdominal completo declinado,decline sit-up,waist,abs,hip flexors|lower back,body weight,0
+0283,Flexão de braço diamante,diamond push-up,upper arms,triceps,chest|shoulders,body weight,0
+0284,Panturrilha burrinho,donkey calf raise,lower legs,calves,hamstrings|glutes,body weight,0
+0285,Rosca alternada com halteres,dumbbell alternate biceps curl,upper arms,biceps,forearms,dumbbell,1
+0286,Desenvolvimento lateral alternado com halteres,dumbbell alternate side press,shoulders,delts,triceps|core,dumbbell,0
+0287,Desenvolvimento Arnold com halteres v. 2,dumbbell arnold press v. 2,shoulders,delts,triceps|upper chest,dumbbell,0
+0288,Pullover circular com halter,dumbbell around pullover,chest,pectorals,triceps|latissimus dorsi,dumbbell,0
+0289,Supino reto com halteres,dumbbell bench press,chest,pectorals,triceps|shoulders,dumbbell,1
+0290,Desenvolvimento sentado no banco com halteres,dumbbell bench seated press,shoulders,delts,triceps|chest,dumbbell,0
+0291,Agachamento até o banco com halteres,dumbbell bench squat,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+0292,Remada unilateral com halter,dumbbell one arm bent-over row,back,upper back,biceps|forearms,dumbbell,1
+0293,Remada curvada com halteres,dumbbell bent over row,back,upper back,biceps|forearms,dumbbell,0
+0294,Rosca bíceps com halteres,dumbbell biceps curl,upper arms,biceps,forearms,dumbbell,0
+0295,Clean com halteres,dumbbell clean,upper legs,glutes,hamstrings|quadriceps|calves,dumbbell,0
+0296,Supino com halteres pegada fechada,dumbbell close-grip press,upper arms,triceps,chest|shoulders,dumbbell,0
+0297,Rosca concentrada com halter,dumbbell concentration curl,upper arms,biceps,forearms,dumbbell,0
+0298,Rosca martelo cruzada com halteres,dumbbell cross body hammer curl,upper arms,biceps,forearms,dumbbell,0
+0299,Desenvolvimento cubano com halteres,dumbbell cuban press,shoulders,delts,triceps|upper back,dumbbell,0
+0300,Levantamento terra com halteres,dumbbell deadlift,upper legs,glutes,hamstrings|lower back,dumbbell,0
+0301,Supino declinado com halteres,dumbbell decline bench press,chest,pectorals,triceps|shoulders,dumbbell,0
+0302,Crucifixo declinado com halteres,dumbbell decline fly,chest,pectorals,shoulders,dumbbell,0
+0303,Supino declinado com halteres pegada neutra,dumbbell decline hammer press,chest,pectorals,triceps|shoulders,dumbbell,0
+0304,Encolhimento de ombros declinado com halteres v. 2,dumbbell decline shrug v. 2,back,traps,shoulders|rhomboids,dumbbell,0
+0305,Encolhimento de ombros declinado com halteres,dumbbell decline shrug,back,traps,shoulders|rhomboids,dumbbell,0
+0306,Extensão de tríceps declinado com halteres,dumbbell decline triceps extension,upper arms,triceps,shoulders,dumbbell,0
+0307,Crucifixo declinado com rotação com halteres,dumbbell decline twist fly,chest,pectorals,shoulders|triceps,dumbbell,0
+0308,Crucifixo com halteres,dumbbell fly,chest,pectorals,shoulders,dumbbell,1
+0309,Elevação frontal com halteres v. 2,dumbbell front raise v. 2,shoulders,delts,trapezius|biceps,dumbbell,0
+0310,Elevação frontal,dumbbell front raise,shoulders,delts,biceps|trapezius,dumbbell,1
+0311,Elevação lateral com polegar para cima com halteres,dumbbell full can lateral raise,shoulders,delts,traps|rotator cuff,dumbbell,0
+0312,Rosca martelo com halteres v. 2,dumbbell hammer curl v. 2,upper arms,biceps,forearms,dumbbell,0
+0313,Rosca martelo,dumbbell hammer curl,upper arms,biceps,forearms,dumbbell,1
+0314,Supino inclinado com halteres,dumbbell incline bench press,chest,pectorals,shoulders|triceps,dumbbell,1
+0315,Rosca bíceps no banco inclinado com halteres,dumbbell incline biceps curl,upper arms,biceps,forearms,dumbbell,0
+0316,Crucifixo inclinado com halteres (breeding),dumbbell incline breeding,chest,pectorals,shoulders|triceps,dumbbell,0
+0317,Rosca no banco inclinado com halteres v. 2,dumbbell incline curl v. 2,upper arms,biceps,forearms,dumbbell,0
+0318,Rosca no banco inclinado com halteres,dumbbell incline curl,upper arms,biceps,forearms,dumbbell,0
+0319,Crucifixo inclinado com halteres,dumbbell incline fly,chest,pectorals,shoulders,dumbbell,0
+0320,Rosca martelo no banco inclinado com halteres,dumbbell incline hammer curl,upper arms,biceps,forearms,dumbbell,0
+0321,Supino inclinado com halteres pegada neutra,dumbbell incline hammer press,chest,pectorals,shoulders|triceps,dumbbell,0
+0322,Rosca bíceps interna no banco inclinado com halteres,dumbbell incline inner biceps curl,upper arms,biceps,forearms,dumbbell,0
+0323,Elevação lateral unilateral no banco inclinado com halter,dumbbell incline one arm lateral raise,shoulders,delts,trapezius|triceps,dumbbell,0
+0324,Supino inclinado com halteres palmas para dentro,dumbbell incline palm-in press,chest,pectorals,shoulders|triceps,dumbbell,0
+0325,Elevação no banco inclinado com halteres,dumbbell incline raise,shoulders,delts,trapezius|triceps,dumbbell,0
+0326,Elevação lateral posterior no banco inclinado com halteres,dumbbell incline rear lateral raise,shoulders,delts,traps|rhomboids,dumbbell,0
+0327,Remada no banco inclinado com halteres,dumbbell incline row,back,upper back,biceps|shoulders,dumbbell,0
+0328,Elevação de ombros no banco inclinado com halteres,dumbbell incline shoulder raise,chest,serratus anterior,deltoids|trapezius,dumbbell,0
+0329,Encolhimento de ombros no banco inclinado com halteres,dumbbell incline shrug,back,traps,shoulders,dumbbell,0
+0330,Extensão de tríceps no banco inclinado com halteres,dumbbell incline triceps extension,upper arms,triceps,shoulders,dumbbell,0
+0331,Crucifixo inclinado com rotação com halteres,dumbbell incline twisted flyes,chest,pectorals,shoulders|triceps,dumbbell,0
+0332,Cruz de ferro com halteres,dumbbell iron cross,shoulders,delts,triceps|chest,dumbbell,0
+0333,Tríceps coice com halteres,dumbbell kickback,upper arms,triceps,shoulders,dumbbell,0
+0334,Elevação lateral,dumbbell lateral raise,shoulders,delts,traps,dumbbell,1
+0335,Elevação lateral para frontal com halteres,dumbbell lateral to front raise,shoulders,delts,trapezius|biceps,dumbbell,0
+0336,Afundo com halteres,dumbbell lunge,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,1
+0337,Tríceps testa cruzado com halter (sobre o rosto),dumbbell lying extension (across face),upper arms,triceps,shoulders,dumbbell,0
+0338,Supino de cotovelo deitado com halteres,dumbbell lying elbow press,upper arms,triceps,chest|shoulders,dumbbell,0
+0339,Flexão de joelhos deitado com halter,dumbbell lying femoral,upper legs,hamstrings,glutes,dumbbell,0
+0340,Supino deitado com halteres pegada neutra,dumbbell lying hammer press,chest,pectorals,triceps|shoulders,dumbbell,0
+0341,Deltoide posterior unilateral deitado com halter,dumbbell lying one arm deltoid rear,shoulders,delts,trapezius|rhomboids,dumbbell,0
+0342,Supino unilateral deitado com halter v. 2,dumbbell lying one arm press v. 2,chest,pectorals,triceps|shoulders,dumbbell,0
+0343,Supino unilateral deitado com halter,dumbbell lying one arm press,chest,pectorals,triceps|shoulders,dumbbell,0
+0344,Tríceps testa unilateral com halter pegada pronada,dumbbell lying one arm pronated triceps extension,upper arms,triceps,shoulders,dumbbell,0
+0345,Elevação lateral posterior unilateral deitado com halter,dumbbell lying one arm rear lateral raise,shoulders,delts,traps|rhomboids,dumbbell,0
+0346,Tríceps testa unilateral com halter pegada supinada,dumbbell lying one arm supinated triceps extension,upper arms,triceps,forearms,dumbbell,0
+0347,Pronação deitado com halter,dumbbell lying pronation,lower arms,forearms,biceps|shoulders,dumbbell,0
+0348,Elevação lateral posterior deitado com halteres,dumbbell lying rear lateral raise,shoulders,delts,traps|rhomboids,dumbbell,0
+0349,Supinação deitado com halter,dumbbell lying supination,lower arms,forearms,biceps|shoulders,dumbbell,0
+0350,Rosca deitado com halteres,dumbbell lying supine curl,upper arms,biceps,forearms,dumbbell,0
+0351,Tríceps testa com halteres,dumbbell lying triceps extension,upper arms,triceps,shoulders,dumbbell,0
+0352,Supino com halteres pegada neutra,dumbbell neutral grip bench press,upper arms,triceps,chest|shoulders,dumbbell,0
+0353,Rosca concentrada unilateral com halter (na bola suíça),dumbbell one arm concentration curl (on stability ball),upper arms,biceps,forearms,dumbbell,0
+0354,Tríceps coice unilateral com halter,dumbbell one arm kickback,upper arms,triceps,shoulders,dumbbell,0
+0355,Elevação lateral unilateral com halter,dumbbell one arm lateral raise,shoulders,delts,trapezius|triceps,dumbbell,0
+0356,Elevação lateral unilateral com halter com apoio,dumbbell one arm lateral raise with support,shoulders,delts,trapezius|rotator cuff,dumbbell,0
+0358,Rosca de punho inversa unilateral com halter,dumbbell one arm reverse wrist curl,lower arms,forearms,wrist extensors,dumbbell,0
+0359,Crucifixo inverso unilateral com halter (com apoio),dumbbell one arm reverse fly (with support),shoulders,delts,trapezius|rhomboids,dumbbell,0
+0360,Desenvolvimento unilateral com halter v. 2,dumbbell one arm shoulder press v. 2,shoulders,delts,triceps|upper back,dumbbell,0
+0361,Desenvolvimento unilateral com halter,dumbbell one arm shoulder press,shoulders,delts,triceps|upper back,dumbbell,0
+0362,Extensão de tríceps unilateral com halter (no banco),dumbbell one arm triceps extension (on bench),upper arms,triceps,shoulders,dumbbell,0
+0363,Remada alta unilateral com halter,dumbbell one arm upright row,shoulders,delts,traps|biceps,dumbbell,0
+0364,Rosca de punho unilateral com halter,dumbbell one arm wrist curl,lower arms,forearms,biceps|brachialis,dumbbell,0
+0365,Rosca de punho neutra sobre o banco com halteres,dumbbell over bench neutral wrist curl,upper arms,biceps,forearms,dumbbell,0
+0366,Rosca de punho neutra unilateral sobre o banco com halter,dumbbell over bench one arm neutral wrist curl,upper arms,biceps,forearms,dumbbell,0
+0367,Rosca de punho unilateral sobre o banco com halter,dumbbell over bench one arm wrist curl,lower arms,forearms,biceps|shoulders,dumbbell,0
+0368,Rosca de punho inversa sobre o banco com halteres,dumbbell over bench revers wrist curl,lower arms,forearms,biceps|brachialis,dumbbell,0
+0369,Rosca de punho sobre o banco com halteres,dumbbell over bench wrist curl,lower arms,forearms,biceps|brachialis,dumbbell,0
+0370,Rosca martelo no banco scott com halter,dumbbell peacher hammer curl,upper arms,biceps,forearms,dumbbell,0
+0371,Agachamento pliométrico com halteres,dumbbell plyo squat,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+0372,Rosca scott com halter,dumbbell preacher curl,upper arms,biceps,forearms,dumbbell,0
+0373,Extensão de tríceps com halteres pegada pronada,dumbbell pronate-grip triceps extension,upper arms,triceps,forearms,dumbbell,0
+0374,Rosca de bruços no banco inclinado com halteres,dumbbell prone incline curl,upper arms,biceps,forearms,dumbbell,0
+0375,Pullover com halter,dumbbell pullover,chest,pectorals,latissimus dorsi|triceps,dumbbell,0
+0376,Elevação com halteres,dumbbell raise,shoulders,delts,traps|rhomboids,dumbbell,0
+0377,Remada para deltoide posterior com halteres,dumbbell rear delt row_shoulder,shoulders,delts,trapezius|rhomboids,dumbbell,0
+0378,Crucifixo posterior com halteres,dumbbell rear fly,shoulders,delts,trapezius|rhomboids,dumbbell,0
+0379,Elevação lateral posterior com halteres (apoiando a cabeça),dumbbell rear lateral raise (support head),shoulders,delts,traps|rhomboids,dumbbell,0
+0380,Elevação lateral posterior com halteres,dumbbell rear lateral raise,shoulders,delts,traps|rhomboids,dumbbell,0
+0381,Afundo para trás com halteres,dumbbell rear lunge,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+0382,Rosca bíceps com halteres pegada pronada,dumbbell revers grip biceps curl,upper arms,biceps,forearms,dumbbell,0
+0383,Crucifixo inverso,dumbbell reverse fly,shoulders,delts,trapezius|rhomboids,dumbbell,1
+0384,Rosca scott inversa com halter,dumbbell reverse preacher curl,upper arms,biceps,forearms,dumbbell,0
+0385,Rosca de punho inversa com halteres,dumbbell reverse wrist curl,lower arms,forearms,biceps|brachialis,dumbbell,0
+0386,Crucifixo inverso com rotação com halteres,dumbbell rotation reverse fly,shoulders,delts,trapezius|rhomboids,dumbbell,0
+0387,Elevação frontal alternada sentado com halteres,dumbbell seated alternate front raise,shoulders,delts,trapezius|biceps,dumbbell,0
+0388,Desenvolvimento alternado sentado com halteres,dumbbell seated alternate press,shoulders,delts,triceps|chest,dumbbell,0
+0389,Extensão de tríceps sentado no banco com halter,dumbbell seated bench extension,upper arms,triceps,shoulders,dumbbell,0
+0390,Rosca bíceps sentado com halteres (na bola suíça),dumbbell seated biceps curl (on stability ball),upper arms,biceps,forearms,dumbbell,0
+0391,Rosca sentado com halteres,dumbbell seated curl,upper arms,biceps,forearms,dumbbell,0
+0392,Elevação frontal sentado com halteres,dumbbell seated front raise,shoulders,delts,trapezius|biceps,dumbbell,0
+0393,Rosca bíceps interna sentado com halteres,dumbbell seated inner biceps curl,upper arms,biceps,forearms,dumbbell,0
+0394,Tríceps coice sentado com halteres,dumbbell seated kickback,upper arms,triceps,shoulders,dumbbell,0
+0395,Elevação lateral sentado com halteres v. 2,dumbbell seated lateral raise v. 2,shoulders,delts,traps|triceps,dumbbell,0
+0396,Elevação lateral sentado com halteres,dumbbell seated lateral raise,shoulders,delts,traps|upper back,dumbbell,0
+0397,Rosca de punho neutra sentado com halteres,dumbbell seated neutral wrist curl,upper arms,biceps,forearms,dumbbell,0
+0398,Tríceps coice unilateral sentado com halter,dumbbell seated one arm kickback,upper arms,triceps,shoulders,dumbbell,0
+0399,Rotação de punho unilateral sentado com halter,dumbbell seated one arm rotate,lower arms,forearms,shoulders|biceps,dumbbell,0
+0400,Panturrilha unilateral sentado com halter,dumbbell seated one leg calf raise,lower legs,calves,hamstrings|glutes,dumbbell,0
+0401,Rosca de punho sentado com halteres palmas para cima,dumbbell seated palms up wrist curl,lower arms,forearms,biceps|shoulders,dumbbell,0
+0402,Rosca scott sentado com halter,dumbbell seated preacher curl,upper arms,biceps,forearms,dumbbell,0
+0403,Rosca concentrada sentado com halter pegada pronada,dumbbell seated revers grip concentration curl,upper arms,biceps,forearms,dumbbell,0
+0404,Desenvolvimento sentado com halteres (pegada neutra),dumbbell seated shoulder press (parallel grip),shoulders,delts,triceps|upper back,dumbbell,0
+0405,Desenvolvimento com halteres,dumbbell seated shoulder press,shoulders,delts,triceps|upper back,dumbbell,1
+0406,Encolhimento de ombros,dumbbell shrug,back,traps,shoulders,dumbbell,1
+0407,Flexão lateral de tronco com halter,dumbbell side bend,waist,abs,obliques,dumbbell,0
+0408,Elevação unilateral deitado de lado com halter,dumbbell side lying one hand raise,shoulders,delts,trapezius|rhomboids,dumbbell,0
+0409,Panturrilha unilateral com halter,dumbbell single leg calf raise,lower legs,calves,ankles,dumbbell,0
+0410,Búlgaro com halteres,dumbbell single leg split squat,upper legs,quads,glutes|hamstrings|calves,dumbbell,1
+0411,Agachamento unilateral com halteres,dumbbell single leg squat,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+0413,Agachamento com halteres,dumbbell squat,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+0414,Desenvolvimento alternado em pé com halteres,dumbbell standing alternate overhead press,shoulders,delts,triceps|core,dumbbell,0
+0415,Elevação alternada em pé com halteres,dumbbell standing alternate raise,shoulders,delts,traps|forearms,dumbbell,0
+0416,Rosca bíceps em pé com halteres,dumbbell standing biceps curl,upper arms,biceps,forearms,dumbbell,0
+0417,Panturrilha em pé com halteres,dumbbell standing calf raise,lower legs,calves,ankles,dumbbell,0
+0418,Rosca concentrada em pé com halteres,dumbbell standing concentration curl,upper arms,biceps,forearms,dumbbell,0
+0419,Elevação frontal acima da cabeça em pé com halteres,dumbbell standing front raise above head,shoulders,delts,trapezius|biceps,dumbbell,0
+0420,Tríceps coice em pé com halteres,dumbbell standing kickback,upper arms,triceps,shoulders,dumbbell,0
+0421,Rosca concentrada unilateral em pé com halter,dumbbell standing one arm concentration curl,upper arms,biceps,forearms,dumbbell,0
+0422,Rosca unilateral em pé com halter (apoiado no banco inclinado),dumbbell standing one arm curl (over incline bench),upper arms,biceps,forearms,dumbbell,0
+0423,Extensão de tríceps unilateral em pé com halter,dumbbell standing one arm extension,upper arms,triceps,shoulders,dumbbell,0
+0424,Desenvolvimento unilateral em pé com halter palma para dentro,dumbbell standing one arm palm in press,shoulders,delts,triceps|core,dumbbell,0
+0425,Rosca inversa unilateral em pé com halter,dumbbell standing one arm reverse curl,upper arms,biceps,forearms,dumbbell,0
+0426,Desenvolvimento em pé com halteres,dumbbell standing overhead press,shoulders,delts,triceps|upper back,dumbbell,0
+0427,Desenvolvimento em pé com halteres palmas para dentro,dumbbell standing palms in press,shoulders,delts,triceps|chest,dumbbell,0
+0428,Rosca scott em pé com halter,dumbbell standing preacher curl,upper arms,biceps,forearms,dumbbell,0
+0429,Rosca inversa em pé com halteres,dumbbell standing reverse curl,upper arms,biceps,forearms,dumbbell,0
+0430,Tríceps francês com halter,dumbbell standing triceps extension,upper arms,triceps,shoulders,dumbbell,1
+0431,Subida no banco com halteres,dumbbell step-up,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+0432,Stiff com halteres,dumbbell stiff leg deadlift,upper legs,glutes,hamstrings|lower back,dumbbell,0
+0433,Pullover com halter de braços estendidos,dumbbell straight arm pullover,chest,pectorals,latissimus dorsi|triceps,dumbbell,0
+0434,Levantamento terra com pernas estendidas com halteres,dumbbell straight leg deadlift,upper legs,glutes,hamstrings|lower back,dumbbell,0
+0436,Tate press com halteres,dumbbell tate press,upper arms,triceps,shoulders,dumbbell,0
+0437,Remada alta com halteres,dumbbell upright row,shoulders,delts,traps|biceps,dumbbell,0
+0438,Desenvolvimento em W com halteres,dumbbell w-press,shoulders,delts,triceps|chest,dumbbell,0
+0439,Rosca Zottman com halteres,dumbbell zottman curl,upper arms,biceps,forearms,dumbbell,0
+0443,Cotovelo no joelho,elbow-to-knee,waist,abs,obliques,body weight,0
+0445,Desenvolvimento antigravidade com barra W,ez barbell anti gravity press,shoulders,delts,triceps|chest,ez barbell,0
+0446,Rosca com barra W pegada fechada,ez barbell close-grip curl,upper arms,biceps,forearms,ez barbell,0
+0447,Rosca com barra W,ez barbell curl,upper arms,biceps,forearms,ez barbell,0
+0448,Supino declinado com barra W pegada fechada até o rosto,ez barbell decline close grip face press,upper arms,triceps,chest|shoulders,ez barbell,0
+0449,Extensão de tríceps no banco inclinado com barra W,ez barbell incline triceps extension,upper arms,triceps,shoulders,ez barbell,0
+0450,Supino JM com barra W,ez barbell jm bench press,upper arms,triceps,chest|shoulders,ez barbell,0
+0451,Rosca inversa com barra W,ez barbell reverse grip curl,upper arms,biceps,forearms,ez barbell,0
+0452,Rosca scott inversa com barra W,ez barbell reverse grip preacher curl,upper arms,biceps,forearms,ez barbell,0
+0453,Tríceps francês sentado com barra W,ez barbell seated triceps extension,upper arms,triceps,shoulders,ez barbell,0
+0454,Rosca spider com barra W,ez barbell spider curl,upper arms,biceps,forearms,ez barbell,0
+0455,Rosca de dedos com barra,finger curls,lower arms,forearms,wrist flexors|grip muscles,barbell,0
+0456,Abdominal completo com joelhos flexionados,flexion leg sit up (bent knee),waist,abs,hip flexors,body weight,0
+0457,Abdominal completo com braços estendidos,flexion leg sit up (straight arm),waist,abs,hip flexors|quadriceps,body weight,0
+0458,Crucifixo no chão com barra,floor fly (with barbell),chest,pectorals,deltoids|triceps,barbell,0
+0459,Batida de pernas (flutter kick),flutter kicks,upper legs,glutes,hip flexors|lower abs,body weight,0
+0464,Prancha frontal com rotação,front plank with twist,waist,abs,obliques|shoulders,body weight,0
+0466,Barra fixa ao esterno (Gironda),gironda sternum chin,back,lats,biceps|rhomboids|rear deltoids,body weight,0
+0467,Barra fixa gorila,gorilla chin,waist,abs,forearms|biceps,body weight,0
+0469,Abdominal com abertura de pernas (borboleta),groin crunch,waist,abs,hip flexors|inner thighs,body weight,0
+0471,Flexão de braço em parada de mão,handstand push-up,upper arms,triceps,shoulders|chest|core,body weight,0
+0472,Elevação de pernas suspenso,hanging leg raise,waist,abs,hip flexors,body weight,1
+0473,Elevação de pernas suspenso em pike,hanging pike,waist,abs,hip flexors|shoulders,body weight,0
+0474,Elevação de quadril suspenso com pernas estendidas,hanging straight leg hip raise,waist,abs,hip flexors,body weight,0
+0475,Elevação de pernas estendidas suspenso,hanging straight leg raise,waist,abs,hip flexors,body weight,0
+0476,Elevação de quadril suspenso com pernas estendidas e rotação,hanging straight twisting leg hip raise,waist,abs,obliques|hip flexors,body weight,0
+0484,Elevação de quadril (joelhos flexionados),hip raise (bent knee),waist,abs,glutes|hamstrings,body weight,0
+0488,Hiperextensão lombar (no banco),hyperextension (on bench),back,spine,glutes|hamstrings,body weight,0
+0489,Hiperextensão lombar,hyperextension,back,spine,glutes|hamstrings,body weight,0
+0490,Flexão de braço inclinada pegada fechada,incline close-grip push-up,upper arms,triceps,chest|shoulders,body weight,0
+0491,Elevação de pernas e quadril no banco inclinado (pernas estendidas),incline leg hip raise (leg straight),waist,abs,hip flexors,body weight,0
+0492,Flexão inclinada com salto em profundidade,incline push up depth jump,chest,pectorals,triceps|shoulders|core,body weight,0
+0493,Flexão de braço inclinada,incline push-up,chest,pectorals,triceps|shoulders,body weight,0
+0494,Flexão de braço inclinada pegada invertida,incline reverse grip push-up,chest,pectorals,triceps|shoulders,body weight,0
+0495,Abdominal completo inclinado com rotação,incline twisting sit-up,waist,abs,obliques,body weight,0
+0496,Flexão de joelhos invertida (apoio no banco),inverse leg curl (bench support),upper legs,hamstrings,glutes|calves,body weight,0
+0497,Remada invertida v. 2,inverted row v. 2,back,upper back,biceps|forearms,body weight,0
+0498,Remada invertida com fitas,inverted row with straps,back,upper back,biceps|forearms,body weight,0
+0499,Remada invertida,inverted row,back,upper back,biceps|forearms,body weight,0
+0500,Limpador isométrico,isometric wipers,chest,pectorals,shoulders|triceps|core,body weight,0
+0501,Burpee com polichinelo,jack burpee,cardio,cardiovascular system,quadriceps|hamstrings|calves|shoulders|triceps|core,body weight,0
+0507,Abdominal canivete,jackknife sit-up,waist,abs,hip flexors,body weight,0
+0508,Abdominal Janda,janda sit-up,waist,abs,hip flexors|lower back,body weight,0
+0513,Agachamento com salto v. 2,jump squat v. 2,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+0514,Agachamento com salto,jump squat,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+0517,Moinho avançado com kettlebell,kettlebell advanced windmill,waist,abs,obliques|shoulders,kettlebell,0
+0518,Hang clean alternado com kettlebell,kettlebell alternating hang clean,lower arms,forearms,shoulders|traps|core,kettlebell,0
+0519,Supino alternado no chão com kettlebell,kettlebell alternating press on floor,chest,pectorals,shoulders|triceps,kettlebell,0
+0520,Desenvolvimento alternado com kettlebell,kettlebell alternating press,shoulders,delts,triceps|core,kettlebell,0
+0521,Remada renegada alternada com kettlebell,kettlebell alternating renegade row,back,upper back,core|shoulders,kettlebell,0
+0522,Remada alternada com kettlebell,kettlebell alternating row,back,upper back,biceps|forearms,kettlebell,0
+0523,Desenvolvimento Arnold com kettlebell,kettlebell arnold press,shoulders,delts,triceps|upper back,kettlebell,0
+0524,Bent press com kettlebell,kettlebell bent press,waist,abs,shoulders|triceps|obliques,kettlebell,0
+0525,Hang clean com kettlebell invertido,kettlebell bottoms up clean from the hang position,upper arms,biceps,forearms|shoulders,kettlebell,0
+0526,Hang clean alternado com dois kettlebells,kettlebell double alternating hang clean,upper arms,biceps,forearms|shoulders,kettlebell,0
+0527,Jerk duplo com kettlebell,kettlebell double jerk,shoulders,delts,triceps|core,kettlebell,0
+0528,Push press duplo com kettlebell,kettlebell double push press,shoulders,delts,triceps|core,kettlebell,0
+0529,Arranco duplo com kettlebell,kettlebell double snatch,shoulders,delts,trapezius|forearms|core,kettlebell,0
+0530,Moinho duplo com kettlebell,kettlebell double windmill,waist,abs,shoulders|hamstrings,kettlebell,0
+0531,Supino unilateral no chão com kettlebell amplitude estendida,kettlebell extended range one arm press on floor,chest,pectorals,triceps|shoulders,kettlebell,0
+0532,Oito com kettlebell,kettlebell figure 8,waist,abs,shoulders|forearms,kettlebell,0
+0533,Agachamento frontal com kettlebell,kettlebell front squat,upper legs,glutes,quadriceps|hamstrings|calves,kettlebell,0
+0534,Agachamento goblet com kettlebell,kettlebell goblet squat,upper legs,glutes,quadriceps|hamstrings|calves,kettlebell,0
+0535,Hang clean com kettlebell,kettlebell hang clean,upper legs,hamstrings,glutes|quadriceps|calves,kettlebell,0
+0536,Afundo com passagem do kettlebell,kettlebell lunge pass through,upper legs,glutes,quadriceps|hamstrings|calves,kettlebell,0
+0537,Clean and jerk unilateral com kettlebell,kettlebell one arm clean and jerk,shoulders,delts,triceps|core,kettlebell,0
+0538,Jerk unilateral com kettlebell,kettlebell one arm jerk,shoulders,delts,triceps|core,kettlebell,0
+0539,Desenvolvimento militar unilateral para o lado com kettlebell,kettlebell one arm military press to the side,shoulders,delts,triceps|core,kettlebell,0
+0540,Push press unilateral com kettlebell,kettlebell one arm push press,shoulders,delts,triceps|core,kettlebell,0
+0541,Remada unilateral com kettlebell,kettlebell one arm row,back,upper back,biceps|forearms,kettlebell,0
+0542,Arranco unilateral com kettlebell,kettlebell one arm snatch,shoulders,delts,trapezius|forearms|core,kettlebell,0
+0543,Ceia do pirata com kettlebell,kettlebell pirate supper legs,shoulders,delts,triceps|forearms,kettlebell,0
+0544,Agachamento pistol com kettlebell,kettlebell pistol squat,upper legs,glutes,quadriceps|hamstrings|calves,kettlebell,0
+0545,Flexão pliométrica com kettlebell,kettlebell plyo push-up,chest,pectorals,triceps|shoulders|core,kettlebell,0
+0546,Desenvolvimento sentado com kettlebell,kettlebell seated press,shoulders,delts,triceps|core,kettlebell,0
+0547,Desenvolvimento gangorra com kettlebell,kettlebell seesaw press,shoulders,delts,triceps|core,kettlebell,0
+0548,Puxada alta sumô com kettlebell,kettlebell sumo high pull,back,traps,shoulders|glutes|hamstrings,kettlebell,0
+0549,Kettlebell swing,kettlebell swing,upper legs,glutes,hamstrings|core,kettlebell,0
+0550,Thruster com kettlebell,kettlebell thruster,shoulders,delts,quadriceps|glutes|core,kettlebell,0
+0551,Levantamento turco com kettlebell (estilo agachamento),kettlebell turkish get up (squat style),upper legs,glutes,quadriceps|hamstrings|core,kettlebell,0
+0552,Clean com kettlebell com os dois braços,kettlebell two arm clean,shoulders,delts,traps|forearms,kettlebell,0
+0553,Desenvolvimento militar com kettlebell com os dois braços,kettlebell two arm military press,shoulders,delts,triceps|upper back,kettlebell,0
+0554,Moinho com kettlebell,kettlebell windmill,waist,abs,obliques|shoulders,kettlebell,0
+0555,Chute sentado,kick out sit,upper legs,hamstrings,quadriceps|glutes,body weight,0
+0558,Muscle up com impulso (kipping),kipping muscle up,back,lats,biceps|triceps|shoulders|core,body weight,0
+0562,Landmine 180,landmine 180,waist,abs,obliques|quadriceps,barbell,0
+0570,Recolhimento de pernas no banco reto,leg pull in flat bench,waist,abs,hip flexors|lower back,body weight,0
+0571,Remada sentada alternada na máquina pegada fechada,lever alternating narrow grip seated row,back,upper back,biceps|forearms,leverage machine,0
+0572,Barra fixa supinada assistida na máquina,lever assisted chin-up,back,lats,biceps|forearms,leverage machine,0
+0573,Extensão lombar na máquina,lever back extension,back,spine,glutes|hamstrings,leverage machine,0
+0574,Remada curvada na máquina,lever bent over row,back,upper back,biceps|forearms,barbell,0
+0575,Rosca bíceps na máquina,lever bicep curl,upper arms,biceps,forearms,leverage machine,0
+0576,Supino na máquina,lever chest press,chest,pectorals,triceps|shoulders,leverage machine,0
+0578,Levantamento terra na máquina,lever deadlift,upper legs,glutes,hamstrings|quadriceps,leverage machine,0
+0579,Puxada frente na máquina,lever front pulldown,back,lats,biceps|rhomboids|rear deltoids,leverage machine,0
+0580,Encolhimento de ombros na máquina sem pegada,lever gripless shrug,back,traps,shoulders|forearms,leverage machine,0
+0581,Remada alta na máquina,lever high row,back,upper back,biceps|rear deltoids,leverage machine,0
+0582,Flexora ajoelhado na máquina,lever kneeling leg curl,upper legs,hamstrings,glutes,leverage machine,0
+0583,Rotação de tronco ajoelhado na máquina,lever kneeling twist,waist,abs,obliques|lower back,leverage machine,0
+0584,Elevação lateral na máquina,lever lateral raise,shoulders,delts,traps|upper back,leverage machine,0
+0585,Cadeira extensora,lever leg extension,upper legs,quads,hamstrings,leverage machine,1
+0586,Mesa flexora,lever lying leg curl,upper legs,hamstrings,calves,leverage machine,1
+0587,Desenvolvimento militar na máquina,lever military press,shoulders,delts,triceps|upper chest,leverage machine,0
+0588,Remada sentada na máquina pegada fechada,lever narrow grip seated row,back,upper back,biceps|forearms,leverage machine,0
+0589,Remada curvada unilateral na máquina,lever one arm bent over row,back,upper back,biceps|forearms,barbell,0
+0590,Desenvolvimento unilateral na máquina,lever one arm shoulder press,shoulders,delts,triceps|upper back,leverage machine,0
+0591,Mergulho de tríceps na máquina pegada pronada,lever overhand triceps dip,upper arms,triceps,chest|shoulders,leverage machine,0
+0592,Rosca scott na máquina,lever preacher curl,upper arms,biceps,forearms,leverage machine,0
+0593,Hiperextensão reversa na máquina,lever reverse hyperextension,upper legs,glutes,hamstrings|lower back,leverage machine,0
+0594,Panturrilha sentado,lever seated calf raise,lower legs,calves,soleus|ankle stabilizers,leverage machine,1
+0595,Abdominal sentado na máquina (apoio no peito),lever seated crunch (chest pad),waist,abs,obliques,leverage machine,0
+0596,Peck deck,lever seated fly,chest,pectorals,deltoids|trapezius,leverage machine,1
+0597,Cadeira abdutora,lever seated hip abduction,upper legs,abductors,glutes|hamstrings,leverage machine,1
+0598,Cadeira adutora,lever seated hip adduction,upper legs,adductors,hamstrings|glutes,leverage machine,1
+0599,Cadeira flexora,lever seated leg curl,upper legs,hamstrings,calves,leverage machine,1
+0600,Abdominal com elevação de pernas sentado na máquina,lever seated leg raise crunch,waist,abs,hip flexors,leverage machine,0
+0601,Crucifixo inverso sentado na máquina (pegada neutra),lever seated reverse fly (parallel grip),shoulders,delts,trapezius|rhomboids,leverage machine,0
+0602,Crucifixo inverso na máquina,lever seated reverse fly,shoulders,delts,trapezius|rhomboids,leverage machine,0
+0603,Desenvolvimento na máquina,lever shoulder press,shoulders,delts,triceps|chest,leverage machine,0
+0604,Encolhimento de ombros na máquina,lever shrug,back,traps,shoulders,leverage machine,0
+0605,Panturrilha em pé,lever standing calf raise,lower legs,calves,soleus|ankle stabilizers,leverage machine,1
+0606,Remada cavalinho,lever t bar row,back,upper back,biceps|forearms,leverage machine,1
+0607,Extensão de tríceps na máquina,lever triceps extension,upper arms,triceps,shoulders,leverage machine,0
+0609,Ponte de Londres na corda,london bridge,back,upper back,shoulders|biceps|forearms,rope,0
+0613,Alongamento de quadríceps deitado de lado,lying (side) quads stretch,upper legs,quads,hamstrings,body weight,0
+0620,Elevação de pernas deitado no banco reto,lying leg raise flat bench,waist,abs,hip flexors,body weight,0
+0624,Marcha sentado na parede,march sit (wall),upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+0627,Barra fixa pegada mista,mixed grip chin-up,back,lats,biceps|forearms,body weight,0
+0628,Caminhada monstro,monster walk,upper legs,glutes,hamstrings|quadriceps,body weight,0
+0630,Escalador,mountain climber,cardio,cardiovascular system,core|shoulders|triceps,body weight,0
+0631,Muscle up,muscle up,back,lats,biceps|triceps|shoulders|chest,body weight,0
+0634,Abdominal negativo,negative crunch,waist,abs,hip flexors,body weight,0
+0635,Abdominal oblíquo no chão,oblique crunches floor,waist,abs,obliques,body weight,0
+0636,Rosca martelo com barra olímpica,olympic barbell hammer curl,upper arms,biceps,forearms,olympic barbell,0
+0637,Extensão de tríceps com barra olímpica,olympic barbell triceps extension,upper arms,triceps,shoulders,olympic barbell,0
+0638,Barra fixa supinada com um braço,one arm chin-up,back,lats,biceps|forearms,body weight,0
+0639,Mergulho com um braço,one arm dip,upper arms,triceps,chest|shoulders,body weight,0
+0640,Arremesso no chão unilateral (com medicine ball),one arm slam (with medicine ball),waist,abs,shoulders|back,medicine ball,0
+0641,Otis up com anilha,otis up,waist,abs,hip flexors|lower back,weighted,0
+0642,Flexão de braço com chute para fora,outside leg kick push-up,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+0643,Alongamento de tríceps acima da cabeça,overhead triceps stretch,upper arms,triceps,shoulders,body weight,0
+0648,Power clean,power clean,upper legs,hamstrings,glutes|quadriceps|calves,barbell,0
+0650,Puxada de joelhos na bola suíça,pull-in (on stability ball),waist,abs,hip flexors,stability ball,0
+0651,Barra fixa pegada neutra,pull up (neutral grip),back,lats,biceps|forearms,body weight,0
+0652,Barra fixa,pull-up,back,lats,biceps|forearms,body weight,1
+0653,Flexão de braço no bosu,push-up (bosu ball),chest,pectorals,triceps|shoulders|core,bosu ball,0
+0655,Flexão de braço na bola suíça,push-up (on stability ball),chest,pectorals,triceps|shoulders|core,stability ball,0
+0658,Flexão de braço na parede v. 2,push-up (wall) v. 2,chest,pectorals,triceps|shoulders,body weight,0
+0659,Flexão de braço na parede,push-up (wall),chest,pectorals,triceps|deltoids,body weight,0
+0660,Flexão de braço pegada fechada sobre halteres,push-up close-grip off dumbbell,upper arms,triceps,chest|shoulders,dumbbell,0
+0661,Flexão de braço com chute para dentro,push-up inside leg kick,upper legs,glutes,quadriceps|hamstrings|calves|core,body weight,0
+0662,Flexão de braço,push-up,chest,pectorals,triceps|deltoids|core,body weight,1
+0663,Flexão de braço na medicine ball,push-up medicine ball,chest,pectorals,triceps|shoulders|core,medicine ball,0
+0664,Flexão de braço com prancha lateral,push-up to side plank,waist,abs,shoulders|chest|triceps,body weight,0
+0666,Flexão de braço com elevação de um braço,raise single arm push-up,chest,pectorals,triceps|shoulders|core,body weight,0
+0668,Ponte declinada para trás,rear decline bridge,upper legs,glutes,hamstrings|lower back,body weight,0
+0669,Alongamento de deltoide posterior,rear deltoid stretch,shoulders,delts,trapezius|rhomboids,body weight,0
+0670,Barra fixa atrás da nuca,rear pull-up,back,lats,biceps|forearms,body weight,0
+0672,Mergulho invertido,reverse dip,upper arms,triceps,chest|shoulders,body weight,0
+0673,Puxada supinada na máquina,reverse grip machine lat pulldown,back,lats,biceps|forearms,leverage machine,0
+0674,Barra fixa pegada supinada,reverse grip pull-up,back,lats,biceps|forearms,body weight,0
+0675,Hiperextensão reversa (na bola suíça),reverse hyper extension (on stability ball),upper legs,glutes,hamstrings|lower back,stability ball,0
+0677,Mergulho nas argolas,ring dips,upper arms,triceps,chest|shoulders,body weight,0
+0678,Barra fixa Rocky,rocky pull-up pulldown,back,lats,biceps|forearms,body weight,0
+0680,Subida na corda,rope climb,back,upper back,forearms|biceps|shoulders,rope,0
+0684,Esteira,run (equipment),cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,1
+0685,Corrida na rua,run,cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,1
+0687,Giro russo,russian twist,waist,abs,obliques,body weight,0
+0688,Barra fixa escapular,scapular pull-up,back,traps,biceps|rhomboids|rear deltoids,body weight,0
+0689,Elevação de pernas sentado,seated leg raise,waist,abs,hip flexors,body weight,0
+0690,Alongamento de lombar sentado,seated lower back stretch,back,lats,glutes|hamstrings,body weight,0
+0691,Abdominal lateral sentado (na parede),seated side crunch (wall),waist,abs,obliques,body weight,0
+0696,Flexão de joelhos invertida autoassistida (no chão),self assisted inverse leg curl (on floor),upper legs,hamstrings,glutes|calves,body weight,0
+0697,Flexão de joelhos invertida autoassistida,self assisted inverse leg curl,upper legs,hamstrings,glutes|calves,body weight,0
+0699,Flexão de braço com toque no ombro,shoulder tap push-up,chest,pectorals,triceps|core,body weight,0
+0705,Prancha lateral v. 2,side bridge v. 2,waist,abs,obliques|glutes,body weight,0
+0709,Elevação lateral de quadril (nas paralelas),side hip (on parallel bars),waist,abs,obliques|hip flexors,body weight,0
+0710,Abdução de quadril deitado de lado,side hip abduction,upper legs,abductors,glutes|quadriceps,body weight,0
+0716,Alongamento de pescoço empurrando para o lado,side push neck stretch,neck,levator scapulae,trapezius|sternocleidomastoid,body weight,0
+0717,Flexão de braço lateral,side push-up,upper arms,triceps,shoulders|chest|core,body weight,0
+0720,Barra fixa de um lado ao outro,side-to-side chin,back,lats,biceps|forearms,body weight,0
+0721,Alongamento lateral de punho,side wrist pull stretch,lower arms,forearms,wrists|hands,body weight,0
+0725,Flexão de braço com um braço,single arm push-up,chest,pectorals,triceps|shoulders|core,body weight,0
+0727,Panturrilha unilateral (sobre um halter),single leg calf raise (on a dumbbell),lower legs,calves,ankles|feet,dumbbell,0
+0730,Deslizamento unilateral na plataforma,single leg platform slide,upper legs,hamstrings,glutes|quadriceps,body weight,0
+0735,Abdominal completo v. 2,sit-up v. 2,waist,abs,hip flexors,body weight,0
+0738,Panturrilha no leg press 45,sled 45° calf press,lower legs,calves,hamstrings,sled machine,0
+0739,Leg press 45,sled 45° leg press,upper legs,glutes,quadriceps|hamstrings|calves,sled machine,1
+0740,Leg press 45 com pés afastados,sled 45° leg wide press,upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+0741,Agachamento hack no trenó com pés juntos,sled closer hack squat,upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+0742,Panturrilha inclinada para frente no trenó,sled forward angled calf raise,lower legs,calves,hamstrings|glutes,sled machine,0
+0743,Agachamento hack no trenó,sled hack squat,upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+0744,Agachamento deitado no trenó,sled lying squat,upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+0746,Encolhimento de ombros por trás no Smith,smith back shrug,back,traps,shoulders,smith machine,0
+0747,Desenvolvimento atrás da nuca no Smith,smith behind neck press,shoulders,delts,triceps|upper back,smith machine,0
+0748,Supino reto no Smith,smith bench press,chest,pectorals,triceps|shoulders,smith machine,0
+0749,Good morning com joelhos flexionados no Smith,smith bent knee good morning,upper legs,glutes,hamstrings|lower back,smith machine,0
+0750,Agachamento até a cadeira no Smith,smith chair squat,upper legs,quads,glutes|hamstrings|calves,smith machine,0
+0751,Supino no Smith pegada fechada,smith close-grip bench press,upper arms,triceps,chest|shoulders,smith machine,0
+0752,Levantamento terra no Smith,smith deadlift,upper legs,glutes,hamstrings|quadriceps|lower back,smith machine,0
+0753,Supino declinado no Smith,smith decline bench press,chest,pectorals,triceps|shoulders,smith machine,0
+0754,Supino declinado no Smith pegada invertida,smith decline reverse-grip press,chest,pectorals,triceps|shoulders,smith machine,0
+0755,Agachamento hack no Smith,smith hack squat,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,0
+0756,Elevação de quadril no Smith,smith hip raise,waist,abs,glutes|hamstrings,smith machine,0
+0757,Supino inclinado no Smith,smith incline bench press,chest,pectorals,shoulders|triceps,smith machine,0
+0758,Supino inclinado no Smith pegada invertida,smith incline reverse-grip press,chest,pectorals,triceps|shoulders,smith machine,0
+0759,Elevação de ombros no banco inclinado no Smith,smith incline shoulder raises,chest,serratus anterior,deltoids|trapezius,smith machine,0
+0760,Leg press no Smith,smith leg press,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,0
+0761,Remada no Smith pegada fechada,smith narrow row,back,upper back,biceps|rear deltoids,smith machine,0
+0762,Remada para deltoide posterior no Smith,smith rear delt row,shoulders,delts,trapezius|rhomboids|biceps,smith machine,0
+0763,Panturrilha invertida no Smith,smith reverse calf raises,lower legs,calves,hamstrings,smith machine,0
+0764,Supino no Smith pegada invertida,smith reverse-grip press,chest,pectorals,triceps|shoulders,smith machine,0
+0765,Desenvolvimento sentado no Smith,smith seated shoulder press,shoulders,delts,triceps|upper back,smith machine,0
+0766,Desenvolvimento no Smith,smith shoulder press,shoulders,delts,triceps|upper back,smith machine,0
+0767,Encolhimento de ombros no Smith,smith shrug,back,traps,shoulders,smith machine,0
+0768,Búlgaro no Smith,smith single leg split squat,upper legs,quads,glutes|hamstrings,smith machine,0
+0769,Afundo de velocista no Smith,smith sprint lunge,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,0
+0770,Agachamento no Smith,smith squat,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,1
+0771,Rosca de punho por trás em pé no Smith,smith standing back wrist curl,lower arms,forearms,biceps|triceps,smith machine,0
+0772,Desenvolvimento militar em pé atrás da nuca no Smith,smith standing behind head military press,shoulders,delts,triceps|upper back,smith machine,0
+0773,Panturrilha em pé no Smith,smith standing leg calf raise,lower legs,calves,hamstrings|glutes,smith machine,0
+0774,Desenvolvimento militar em pé no Smith,smith standing military press,shoulders,delts,triceps|upper back,smith machine,0
+0775,Remada alta no Smith,smith upright row,shoulders,delts,traps|biceps,smith machine,0
+0776,Puxada de arranco (snatch pull),snatch pull,upper legs,quads,hamstrings|glutes|calves,barbell,0
+0777,Feiticeiro com halteres (spell caster),spell caster,waist,abs,obliques|lower back,dumbbell,0
+0778,Flexão de braço engatinhando (aranha),spider crawl push up,upper legs,glutes,core|chest|shoulders,body weight,0
+0786,Squat jerk com barra,squat jerk,upper legs,quads,glutes|hamstrings|calves|core,barbell,0
+0788,Desenvolvimento em pé atrás da nuca com barra,standing behind neck press,shoulders,delts,triceps|upper back,barbell,0
+0794,Alongamento lateral em pé,standing lateral stretch,back,lats,shoulders|obliques,body weight,0
+0795,Flexão de joelho unilateral em pé,standing single leg curl,upper legs,hamstrings,glutes,body weight,0
+0796,Roda abdominal em pé,standing wheel rollerout,waist,abs,lower back|shoulders,wheel roller,0
+0798,Bicicleta ergométrica leve,stationary bike walk,cardio,cardiovascular system,quadriceps|hamstrings|calves,leverage machine,0
+0803,Flexão de braço super-homem,superman push-up,chest,pectorals,core|shoulders,body weight,0
+0805,Rollout suspenso,suspended abdominal fallout,waist,abs,obliques|hip flexors,body weight,0
+0806,Flexão de braço suspensa,suspended push-up,chest,pectorals,triceps|shoulders|core,body weight,0
+0807,Abdominal infra suspenso,suspended reverse crunch,waist,abs,hip flexors,body weight,0
+0808,Remada suspensa,suspended row,back,upper back,biceps|shoulders,body weight,0
+0809,Agachamento split suspenso,suspended split squat,upper legs,quads,glutes|hamstrings|calves,body weight,0
+0811,Levantamento terra com barra hexagonal,trap bar deadlift,upper legs,glutes,hamstrings|quadriceps|lower back,trap bar,0
+0812,Mergulho no banco com pernas apoiadas,triceps dip (bench leg),upper arms,triceps,chest|shoulders,body weight,0
+0813,Mergulho de tríceps entre bancos,triceps dip (between benches),upper arms,triceps,chest|shoulders,body weight,0
+0814,Mergulho de tríceps,triceps dip,upper arms,triceps,chest|shoulders,body weight,0
+0815,Mergulho de tríceps no chão,triceps dips floor,upper arms,triceps,chest|shoulders,body weight,0
+0816,Tríceps press com peso do corpo,triceps press,upper arms,triceps,shoulders,body weight,0
+0817,Alongamento de tríceps,triceps stretch,upper arms,triceps,shoulders,body weight,0
+0818,Puxada na polia pegada paralela com dois puxadores,twin handle parallel grip lat pulldown,back,lats,biceps|rhomboids|rear deltoids,cable,0
+0826,Elevação de pernas vertical (nas paralelas),vertical leg raise (on parallel bars),waist,abs,hip flexors,body weight,0
+0830,Mergulho no banco com peso,weighted bench dip,upper arms,triceps,chest|shoulders,weighted,0
+0832,Abdominal com peso,weighted crunch,waist,abs,obliques,weighted,0
+0833,Panturrilha burrinho com peso,weighted donkey calf raise,lower legs,calves,hamstrings|glutes,weighted,0
+0834,Elevação frontal com anilha,weighted front raise,shoulders,delts,biceps|forearms,weighted,0
+0835,Hiperextensão lombar com peso (na bola suíça),weighted hyperextension (on stability ball),back,spine,glutes|hamstrings,weighted,0
+0840,Abdominal com peso acima da cabeça (na bola suíça),weighted overhead crunch (on stability ball),waist,abs,obliques|lower back,weighted,0
+0841,Barra fixa com peso,weighted pull-up,back,lats,biceps|forearms,weighted,0
+0844,Rotação de braços com peso,weighted round arm,shoulders,delts,triceps|upper back,weighted,0
+0845,Giro russo com peso (pernas elevadas),weighted russian twist (legs up),waist,abs,obliques|hip flexors,weighted,0
+0846,Giro russo com peso,weighted russian twist,waist,abs,obliques|lower back,weighted,0
+0847,Rosca bíceps sentado com medicine ball (na bola suíça),weighted seated bicep curl (on stability ball),upper arms,biceps,forearms,medicine ball,0
+0849,Rotação de tronco sentado com peso (na bola suíça),weighted seated twist (on stability ball),waist,abs,obliques|lower back,weighted,0
+0850,Flexão lateral de tronco com peso (na bola suíça),weighted side bend (on stability ball),waist,abs,obliques|lower back,weighted,0
+0851,Agachamento sissy com peso,weighted sissy squat,upper legs,quads,glutes|hamstrings|calves,weighted,0
+0852,Agachamento com peso,weighted squat,upper legs,glutes,quadriceps|hamstrings|calves,weighted,0
+0853,Rosca em pé com peso,weighted standing curl,upper arms,biceps,forearms,weighted,0
+0854,Aperto de mão em pé com peso,weighted standing hand squeeze,lower arms,forearms,biceps|triceps,weighted,0
+0856,Svend press com anilha,weighted svend press,chest,pectorals,shoulders|triceps,weighted,0
+0857,Roda abdominal,wheel rollerout,waist,abs,lower back,wheel roller,0
+0858,Tiros de corrida,wind sprints,waist,abs,quadriceps|hamstrings|calves,body weight,0
+0859,Rolo de punho,wrist rollerer,lower arms,forearms,biceps|triceps,weighted,0
+0860,Tríceps coice na polia,cable kickback,upper arms,triceps,shoulders,cable,0
+0861,Remada sentada na polia,cable seated row,back,upper back,biceps|forearms,cable,0
+0862,Rotação de tronco na polia (de baixo para cima),cable twist (up-down),waist,abs,obliques|lower back,cable,0
+0863,Rotação externa de ombro deitado com halter,dumbbell lying external shoulder rotation,shoulders,delts,rotator cuff|triceps,dumbbell,0
+0864,Rotação externa de ombro em pé com halter,dumbbell upright shoulder external rotation,shoulders,delts,rotator cuff|trapezius,dumbbell,0
+0865,Elevação de pernas e quadril deitado,lying leg-hip raise,waist,abs,hip flexors,body weight,0
+0866,Elevação de pernas e quadril suspenso com peso,weighted hanging leg-hip raise,waist,abs,hip flexors|lower back,weighted,0
+0868,Rosca na polia,cable curl,upper arms,biceps,forearms,cable,0
+0869,Desenvolvimento na máquina v. 2,lever shoulder press v. 2,shoulders,delts,triceps|chest,leverage machine,0
+0870,Elevação de quadril em prancha (butt-ups),butt-ups,waist,abs,hip flexors|lower back,body weight,0
+0871,Abdominal grupado,tuck crunch,waist,abs,hip flexors,body weight,0
+0872,Abdominal infra,reverse crunch,waist,abs,hip flexors,body weight,1
+0873,Abdominal infra na polia,cable reverse crunch,waist,abs,hip flexors,cable,0
+0874,Abdominal em pé na polia com corda,cable standing crunch (with rope attachment),waist,abs,obliques,cable,0
+0968,Rosca alternada com elástico,band alternating biceps curl,upper arms,biceps,forearms,band,0
+0969,Abdominal V alternado com elástico,band alternating v-up,waist,abs,hip flexors,band,0
+0970,Barra fixa assistida com elástico,band assisted pull-up,back,lats,biceps|forearms,band,0
+0971,Roda abdominal assistida com elástico,band assisted wheel rollerout,waist,abs,lower back,band,0
+0972,Abdominal bicicleta com elástico,band bicycle crunch,waist,abs,hip flexors|obliques,band,0
+0974,Puxada com elástico pegada fechada,band close-grip pulldown,back,lats,biceps|forearms,band,0
+0975,Flexão de braço pegada fechada com elástico,band close-grip push-up,upper arms,triceps,chest|shoulders,band,0
+0976,Rosca concentrada com elástico,band concentration curl,upper arms,biceps,forearms,band,0
+0977,Elevação frontolateral com elástico,band front lateral raise,shoulders,delts,traps|upper back,band,0
+0978,Elevação frontal com elástico,band front raise,shoulders,delts,triceps|upper back,band,0
+0979,Pallof press horizontal com elástico,band horizontal pallof press,waist,abs,obliques|glutes,band,0
+0980,Extensão de quadril inclinado com elástico,band bent-over hip extension,upper legs,glutes,hamstrings|lower back,band,0
+0981,Abdominal canivete com elástico,band jack knife sit-up,waist,abs,hip flexors,band,0
+0983,Puxada unilateral ajoelhado com elástico,band kneeling one arm pulldown,back,lats,biceps|rhomboids,band,0
+0984,Rotação interna de quadril deitado com elástico,band lying hip internal rotation,upper legs,glutes,hamstrings|quadriceps,band,0
+0985,Abdominal com rotação ajoelhado com elástico,band kneeling twisting crunch,waist,abs,obliques,band,0
+0986,Rosca bíceps unilateral acima da cabeça com elástico,band one arm overhead biceps curl,upper arms,biceps,forearms|shoulders,band,0
+0987,Búlgaro unilateral com elástico,band one arm single leg split squat,upper legs,quads,glutes|hamstrings,band,0
+0988,Remada baixa unilateral em pé com elástico,band one arm standing low row,back,upper back,biceps|shoulders,band,0
+0989,Supino unilateral com rotação com elástico,band one arm twisting chest press,chest,pectorals,shoulders|triceps,band,0
+0990,Remada sentada unilateral com rotação com elástico,band one arm twisting seated row,back,upper back,biceps|shoulders,band,0
+0991,Pull through com elástico,band pull through,upper legs,glutes,hamstrings|lower back,band,0
+0992,Abdominal completo com empurrão com elástico,band push sit-up,waist,abs,shoulders|chest,band,0
+0993,Crucifixo inverso com elástico,band reverse fly,shoulders,delts,upper back|trapezius,band,0
+0994,Rosca de punho inversa com elástico,band reverse wrist curl,lower arms,forearms,forearms,band,0
+0996,Rotação interna de quadril sentado com elástico,band seated hip internal rotation,upper legs,glutes,hamstrings|quadriceps,band,0
+0997,Desenvolvimento com elástico,band shoulder press,shoulders,delts,triceps|upper back,band,0
+0998,Extensão de tríceps lateral com elástico,band side triceps extension,upper arms,triceps,shoulders,band,0
+0999,Panturrilha unilateral com elástico,band single leg calf raise,lower legs,calves,ankles|feet,band,0
+1000,Panturrilha invertida unilateral com elástico,band single leg reverse calf raise,lower legs,calves,hamstrings|glutes,band,0
+1001,Búlgaro com elástico,band single leg split squat,upper legs,quads,glutes|hamstrings,band,0
+1002,Elevação de pernas estendidas deitado com elástico,band lying straight leg raise,waist,abs,hip flexors,band,0
+1003,Agachamento com remada com elástico,band squat row,upper legs,glutes,hamstrings|quadriceps|back,band,0
+1004,Agachamento com elástico,band squat,upper legs,glutes,quadriceps|hamstrings|calves,band,0
+1005,Abdominal em pé com elástico,band standing crunch,waist,abs,obliques,band,0
+1007,Abdominal com rotação em pé com elástico,band standing twisting crunch,waist,abs,obliques,band,0
+1008,Subida no banco com elástico,band step-up,upper legs,glutes,quadriceps|hamstrings|calves,band,0
+1009,Stiff com elástico pernas estendidas,band stiff leg deadlift,upper legs,glutes,hamstrings|lower back,band,0
+1010,Stiff com elástico,band straight leg deadlift,back,spine,hamstrings|glutes,band,0
+1011,Rotação de tronco sentado com elástico,band seated twist,waist,abs,obliques,band,0
+1012,Desenvolvimento com rotação com elástico,band twisting overhead press,shoulders,delts,triceps|upper back,band,0
+1013,Puxada supinada com elástico,band underhand pulldown,back,lats,biceps|forearms,band,0
+1014,Abdominal V com elástico,band v-up,waist,abs,hip flexors,band,0
+1015,Pallof press vertical com elástico,band vertical pallof press,waist,abs,obliques|glutes,band,0
+1016,Rosca de punho com elástico,band wrist curl,lower arms,forearms,biceps|triceps,band,0
+1017,Elevação em Y com elástico,band y-raise,shoulders,delts,traps|rhomboids,band,0
+1018,Encolhimento de ombros com elástico,band shrug,back,traps,shoulders,band,0
+1022,Remada para deltoide posterior em pé com elástico,band standing rear delt row,shoulders,delts,trapezius|rhomboids|biceps,band,0
+1023,Stiff com elástico e tronco reto,band straight back stiff leg deadlift,upper legs,glutes,hamstrings|lower back,band,0
+1160,Burpee,burpee,cardio,cardiovascular system,quadriceps|hamstrings|calves|shoulders|chest,body weight,0
+1167,Alongamento dinâmico de peito,dynamic chest stretch (male),chest,pectorals,shoulders|triceps,body weight,0
+1201,Burpee com halteres,dumbbell burpee,cardio,cardiovascular system,quadriceps|hamstrings|calves|shoulders|triceps|core,dumbbell,0
+1253,Panturrilha burrinho na máquina,lever donkey calf raise,lower legs,calves,hamstrings|glutes,leverage machine,0
+1254,Supino com elástico,band bench press,chest,pectorals,triceps|shoulders,band,0
+1255,Pullover declinado com barra,barbell decline pullover,chest,pectorals,triceps|shoulders,barbell,0
+1256,Supino declinado com barra pegada invertida,barbell reverse grip decline bench press,chest,pectorals,triceps|shoulders,barbell,0
+1257,Supino inclinado com barra pegada invertida,barbell reverse grip incline bench press,chest,pectorals,triceps|shoulders,barbell,0
+1258,Supino reto com barra pegada invertida aberta,barbell wide reverse grip bench press,chest,pectorals,triceps|shoulders,barbell,0
+1259,Alongamento de peito com mãos atrás da cabeça,behind head chest stretch,chest,pectorals,shoulders|triceps,assisted,0
+1260,Supino declinado unilateral na polia,cable decline one arm press,chest,pectorals,triceps|shoulders,cable,0
+1261,Supino declinado na polia,cable decline press,chest,pectorals,triceps|shoulders,cable,0
+1262,Crucifixo declinado unilateral na polia,cable one arm decline chest fly,chest,pectorals,shoulders|triceps,cable,0
+1263,Crucifixo unilateral na polia na bola suíça,cable one arm fly on exercise ball,chest,pectorals,deltoids|triceps,cable,0
+1264,Crucifixo inclinado unilateral na polia na bola suíça,cable one arm incline fly on exercise ball,chest,pectorals,deltoids|triceps,cable,0
+1265,Supino inclinado unilateral na polia,cable one arm incline press,chest,pectorals,deltoids|triceps,cable,0
+1266,Supino inclinado unilateral na polia na bola suíça,cable one arm incline press on exercise ball,chest,pectorals,shoulders|triceps,cable,0
+1267,Supino unilateral na polia na bola suíça,cable one arm press on exercise ball,chest,pectorals,shoulders|triceps,cable,0
+1268,Supino na polia na bola suíça,cable press on exercise ball,chest,pectorals,shoulders|triceps,cable,0
+1269,Crossover na polia em pé com tronco reto,cable standing up straight crossovers,chest,pectorals,deltoids|triceps,cable,0
+1270,Crossover na polia para peitoral superior,cable upper chest crossovers,chest,pectorals,deltoids|triceps,cable,0
+1271,Alongamento de peito e frente do ombro,chest and front of shoulder stretch,chest,pectorals,deltoids,body weight,0
+1272,Alongamento de peito na bola suíça,chest stretch with exercise ball,chest,pectorals,shoulders|triceps,stability ball,0
+1273,Flexão de braço com palma,clap push up,chest,pectorals,triceps|shoulders,body weight,0
+1274,Flexão de braço profunda com halteres,deep push up,chest,pectorals,triceps|shoulders,dumbbell,0
+1275,Flexão de braço com queda,drop push up,chest,pectorals,triceps|shoulders,body weight,0
+1276,Crucifixo declinado unilateral com halter,dumbbell decline one arm fly,chest,pectorals,shoulders,dumbbell,0
+1277,Crucifixo com halteres na bola suíça,dumbbell fly on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1278,Crucifixo inclinado com halteres na bola suíça,dumbbell incline fly on exercise ball,chest,pectorals,shoulders,dumbbell,0
+1279,Crucifixo inclinado unilateral com halter,dumbbell incline one arm fly,chest,pectorals,deltoids|triceps,dumbbell,0
+1280,Crucifixo inclinado unilateral com halter na bola suíça,dumbbell incline one arm fly on exercise ball,chest,pectorals,shoulders,dumbbell,0
+1281,Supino inclinado unilateral com halter,dumbbell incline one arm press,chest,pectorals,shoulders|triceps,dumbbell,0
+1282,Supino inclinado unilateral com halter na bola suíça,dumbbell incline one arm press on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1283,Supino inclinado com halteres na bola suíça,dumbbell incline press on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1284,Pullover deitado com halter na bola suíça,dumbbell lying pullover on exercise ball,chest,pectorals,triceps|shoulders|back,dumbbell,0
+1285,Crucifixo unilateral com halter no banco,dumbbell one arm bench fly,chest,pectorals,shoulders,dumbbell,0
+1286,Crucifixo unilateral com halter para peito na bola suíça,dumbbell one arm chest fly on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1287,Supino declinado unilateral com halter para peito,dumbbell one arm decline chest press,chest,pectorals,triceps|shoulders,dumbbell,0
+1288,Crucifixo unilateral com halter na bola suíça,dumbbell one arm fly on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1289,Supino inclinado unilateral com halter para peito,dumbbell one arm incline chest press,chest,pectorals,shoulders|triceps,dumbbell,0
+1290,Supino unilateral com halter na bola suíça,dumbbell one arm press on exercise ball,chest,pectorals,shoulders|triceps|core,dumbbell,0
+1291,Pullover unilateral com halter na bola suíça,dumbbell one arm pullover on exercise ball,chest,pectorals,triceps|latissimus dorsi|rhomboids,dumbbell,0
+1292,Crucifixo com halteres em uma perna na bola suíça,dumbbell one leg fly on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1293,Supino com halteres na bola suíça,dumbbell press on exercise ball,chest,pectorals,shoulders|triceps,dumbbell,0
+1294,Pullover com extensão de quadril com halter na bola suíça,dumbbell pullover hip extension on exercise ball,chest,pectorals,triceps|shoulders|core,dumbbell,0
+1295,Pullover com halter na bola suíça,dumbbell pullover on exercise ball,chest,pectorals,triceps|latissimus dorsi,dumbbell,0
+1296,Flexão pike na bola suíça,exercise ball pike push up,chest,pectorals,shoulders|triceps|core,stability ball,0
+1297,Contração isométrica de peito,isometric chest squeeze,chest,pectorals,triceps|shoulders,body weight,0
+1298,Supino unilateral no chão com kettlebell,kettlebell one arm floor press,chest,pectorals,triceps|shoulders,kettlebell,0
+1299,Supino inclinado na máquina,lever incline chest press,chest,pectorals,shoulders|triceps,leverage machine,0
+1300,Supino declinado na máquina,lever decline chest press,chest,pectorals,triceps|shoulders,leverage machine,0
+1301,Supino na máquina para peitoral interno,machine inner chest press,chest,pectorals,triceps|shoulders,leverage machine,0
+1302,Passe de peito com medicine ball,medicine ball chest pass,chest,pectorals,shoulders|triceps,medicine ball,0
+1303,Arremesso de peito com medicine ball em três apoios,medicine ball chest push from 3 point stance,chest,pectorals,shoulders|triceps,medicine ball,0
+1304,Arremesso de peito com medicine ball em série,medicine ball chest push multiple response,chest,pectorals,triceps|shoulders,medicine ball,0
+1305,Arremesso de peito com medicine ball único,medicine ball chest push single response,chest,pectorals,triceps|shoulders,medicine ball,0
+1306,Flexão de braço pliométrica,plyo push up,chest,pectorals,triceps|shoulders|core,body weight,0
+1307,Flexão de braço sobre o bosu,push up on bosu ball,chest,pectorals,triceps|shoulders|core,bosu ball,0
+1308,Supino reto no Smith pegada aberta,smith wide grip bench press,chest,pectorals,triceps|shoulders,smith machine,0
+1309,Supino declinado no Smith pegada aberta,smith wide grip decline bench press,chest,pectorals,triceps|shoulders,smith machine,0
+1310,Flexão de braço com queda com peso,weighted drop push up,chest,pectorals,triceps|shoulders,weighted,0
+1311,Flexão de braço com mãos afastadas,wide hand push up,chest,pectorals,triceps|shoulders,body weight,0
+1312,Arremesso de peito com medicine ball com corrida,medicine ball chest push with run release,chest,pectorals,triceps|shoulders|core,medicine ball,0
+1313,Remada unilateral na máquina,lever unilateral row,back,upper back,biceps|forearms,leverage machine,0
+1314,Extensão lombar na bola suíça,back extension on exercise ball,back,spine,glutes|hamstrings,stability ball,0
+1316,Pullover com barra de braços flexionados,barbell bent arm pullover,back,lats,triceps|chest,barbell,0
+1317,Remada no banco inclinado com barra pegada supinada,barbell reverse grip incline bench row,back,upper back,biceps|forearms,barbell,0
+1318,Remada no banco inclinado na polia,cable incline bench row,back,upper back,biceps|rear deltoids,cable,0
+1319,Remada com rotação de palma na polia,cable palm rotational row,back,upper back,biceps|forearms,cable,0
+1320,Remada sentada cruzada na polia com corda,cable rope crossover seated row,back,upper back,biceps|forearms,cable,0
+1321,Remada sentada elevada na polia com corda,cable rope elevated seated row,back,upper back,biceps|forearms,cable,0
+1322,Remada com extensão no banco inclinado na polia com corda,cable rope extension incline bench row,back,upper back,biceps|shoulders,cable,0
+1323,Remada sentada na polia com corda,cable rope seated row,back,upper back,biceps|forearms,cable,0
+1324,Remada para parte superior das costas na polia,cable upper row,back,upper back,biceps|shoulders,cable,0
+1325,Puxada atrás da nuca na polia pegada aberta,cable wide grip rear pulldown behind neck,back,lats,biceps|rhomboids|rear deltoids,cable,0
+1326,Barra fixa supinada,chin-up,back,lats,biceps|forearms,body weight,0
+1327,Barra fixa supinada pegada fechada,close grip chin-up,back,lats,biceps|forearms,body weight,0
+1328,Remada deitada para deltoide posterior com halteres,dumbbell lying rear delt row,back,upper back,shoulders|biceps,dumbbell,0
+1329,Remada curvada com rotação de palma com halteres,dumbbell palm rotational bent over row,back,upper back,biceps|forearms,dumbbell,0
+1330,Remada unilateral no banco inclinado com halter pegada supinada,dumbbell reverse grip incline bench one arm row,back,upper back,biceps|shoulders,dumbbell,0
+1331,Remada no banco inclinado com halteres pegada supinada,dumbbell reverse grip incline bench two arm row,back,upper back,biceps|forearms,dumbbell,0
+1332,Elevação alternada de braços na bola suíça,exercise ball alternating arm ups,back,lats,shoulders|core,stability ball,0
+1333,Extensão lombar na bola suíça com braços estendidos,exercise ball back extension with arms extended,back,spine,glutes|hamstrings,stability ball,0
+1334,Extensão lombar na bola suíça com mãos atrás da cabeça,exercise ball back extension with hands behind head,back,spine,glutes|hamstrings,stability ball,0
+1335,Extensão lombar na bola suíça com joelhos fora do chão,exercise ball back extension with knees off ground,back,spine,glutes|hamstrings,stability ball,0
+1336,Extensão lombar na bola suíça com rotação,exercise ball back extension with rotation,back,spine,glutes|hamstrings,stability ball,0
+1338,Abraço na bola suíça,exercise ball hug,back,spine,shoulders|chest,stability ball,0
+1339,Alongamento de dorsal na bola suíça,exercise ball lat stretch,back,lats,shoulders|triceps,stability ball,0
+1341,Alongamento de lombar na bola suíça (pirâmide),exercise ball lower back stretch (pyramid),back,lats,glutes|hamstrings,stability ball,0
+1342,Alongamento lateral de dorsal deitado na bola suíça,exercise ball lying side lat stretch,back,lats,shoulders|triceps,stability ball,0
+1343,Elevação de pernas de bruços na bola suíça,exercise ball prone leg raise,back,spine,abdominals|glutes,stability ball,0
+1344,Remada curvada com barra W pegada supinada,ez bar reverse grip bent over row,back,upper back,biceps|forearms,ez barbell,0
+1345,Remada com kettlebell com os dois braços,kettlebell two arm row,back,upper back,biceps|forearms,kettlebell,0
+1346,Alongamento de dorsal ajoelhado,kneeling lat stretch,back,lats,shoulders|triceps,body weight,0
+1347,Puxada unilateral na máquina pegada aberta,lever one arm lateral wide pulldown,back,lats,biceps|rhomboids|rear deltoids,leverage machine,0
+1348,Remada vertical na máquina pegada supinada,lever reverse grip vertical row,back,upper back,biceps|forearms,leverage machine,0
+1349,Remada cavalinho invertida na máquina,lever reverse t-bar row,back,upper back,biceps|forearms,leverage machine,0
+1350,Remada sentada na máquina,lever seated row,back,upper back,biceps|forearms,leverage machine,0
+1351,Remada cavalinho na máquina pegada supinada,lever t-bar reverse grip row,back,upper back,biceps|forearms,leverage machine,0
+1352,Flexão lombar,lower back curl,back,spine,glutes|hamstrings,body weight,0
+1353,Recepção e arremesso acima da cabeça com medicine ball,medicine ball catch and overhead throw,back,lats,shoulders|core,medicine ball,0
+1354,Arremesso no chão com medicine ball (slam),medicine ball overhead slam,back,upper back,shoulders|core,medicine ball,0
+1355,Alongamento unilateral na parede,one arm against wall,back,lats,shoulders|triceps,body weight,0
+1356,Remada alta unilateral na máquina,lever one arm lateral high row,back,upper back,biceps|shoulders,leverage machine,0
+1358,Alongamento deitado de lado no chão,side lying floor stretch,back,lats,obliques|glutes,body weight,0
+1359,Remada curvada no Smith,smith bent over row,back,upper back,biceps|forearms,smith machine,0
+1360,Remada unilateral no Smith,smith one arm row,back,upper back,biceps|forearms,smith machine,0
+1361,Remada curvada no Smith pegada supinada,smith reverse grip bent over row,back,upper back,biceps|forearms,smith machine,0
+1362,Esfinge,sphinx,back,spine,glutes|hamstrings,body weight,0
+1363,Alongamento de coluna,spine stretch,back,spine,hamstrings|glutes,body weight,0
+1364,Inclinação pélvica em pé,standing pelvic tilt,back,spine,abdominals,body weight,0
+1365,Alongamento da parte superior das costas,upper back stretch,back,upper back,shoulders,body weight,0
+1366,Cachorro olhando para cima,upward facing dog,back,spine,shoulders|chest,body weight,0
+1367,Barra fixa atrás da nuca pegada aberta,wide grip rear pull-up,back,lats,biceps|forearms,body weight,0
+1368,Círculos com os tornozelos,ankle circles,lower legs,calves,ankle stabilizers,body weight,0
+1369,Panturrilha com elástico sob os dois pés v. 2,band two legs calf raise - (band under both legs) v. 2,lower legs,calves,ankles|feet,band,0
+1370,Panturrilha no chão com barra,barbell floor calf raise,lower legs,calves,hamstrings,barbell,0
+1372,Panturrilha em pé com barra v. 2,barbell standing calf raise,lower legs,calves,hamstrings|glutes,barbell,0
+1373,Panturrilha em pé com peso do corpo,bodyweight standing calf raise,lower legs,calves,ankles|feet,body weight,0
+1374,Salto do caixote com estabilização em uma perna,box jump down with one leg stabilization,lower legs,calves,quadriceps|hamstrings|glutes,body weight,0
+1375,Panturrilha em pé na polia,cable standing calf raise,lower legs,calves,hamstrings|glutes,cable,0
+1376,Panturrilha unilateral em pé na polia,cable standing one leg calf raise,lower legs,calves,ankles|feet,cable,0
+1377,Alongamento de panturrilha com mãos na parede,calf stretch with hands against wall,lower legs,calves,hamstrings,body weight,0
+1378,Alongamento de panturrilha com corda,calf stretch with rope,lower legs,calves,hamstrings,rope,0
+1379,Panturrilha sentado com halteres,dumbbell seated calf raise,lower legs,calves,hamstrings,dumbbell,0
+1380,Panturrilha unilateral sentado com halter pegada neutra,dumbbell seated one leg calf raise - hammer grip,lower legs,calves,hamstrings|glutes,dumbbell,0
+1381,Panturrilha unilateral sentado com halter palma para cima,dumbbell seated one leg calf raise - palm up,lower legs,calves,hamstrings|glutes,dumbbell,0
+1382,Panturrilha com bola suíça na parede,exercise ball on the wall calf raise,lower legs,calves,hamstrings|quadriceps,dumbbell,0
+1383,Panturrilha no hack,hack calf raise,lower legs,calves,hamstrings|glutes,sled machine,0
+1384,Panturrilha unilateral no hack,hack one leg calf raise,lower legs,calves,hamstrings|glutes,sled machine,0
+1385,Panturrilha no leg press sentado,lever seated squat calf raise on leg press machine,lower legs,calves,quadriceps|hamstrings|glutes,leverage machine,0
+1386,Panturrilha burrinho unilateral,one leg donkey calf raise,lower legs,calves,hamstrings|glutes,body weight,0
+1387,Panturrilha unilateral no chão,one leg floor calf raise,lower legs,calves,ankles|feet,body weight,0
+1388,Alongamento de fibulares,peroneals stretch,lower legs,calves,ankles|feet,rope,0
+1389,Alongamento de tibial posterior,posterior tibialis stretch,lower legs,calves,hamstrings|quadriceps,rope,0
+1390,Alongamento de panturrilha sentado,seated calf stretch (male),lower legs,calves,hamstrings,body weight,0
+1391,Panturrilha no leg press,sled calf press on leg press,lower legs,calves,hamstrings|quadriceps,sled machine,0
+1392,Panturrilha unilateral no leg press,sled one leg calf press on leg press,lower legs,calves,hamstrings|glutes,sled machine,0
+1393,Panturrilha unilateral no chão no Smith,smith one leg floor calf raise,lower legs,calves,hamstrings|glutes,smith machine,0
+1395,Panturrilha unilateral sentado no Smith,smith seated one leg calf raise,lower legs,calves,hamstrings,smith machine,0
+1396,Elevação de pontas dos pés no Smith,smith toe raise,lower legs,calves,ankles|shins,smith machine,0
+1397,Panturrilha em pé livre,standing calves,lower legs,calves,hamstrings|glutes,body weight,0
+1398,Alongamento de panturrilha em pé,standing calves calf stretch,lower legs,calves,hamstrings|glutes,body weight,0
+1399,Mergulho no chão,bench dip on floor,upper arms,triceps,chest|shoulders,body weight,0
+1401,Muscle up (na barra vertical),muscle-up (on vertical bar),back,lats,biceps|triceps|forearms,body weight,0
+1403,Alongamento lateral de pescoço,neck side stretch,neck,levator scapulae,trapezius|sternocleidomastoid,body weight,0
+1405,Alongamento de costas e peitoral,back pec stretch,back,lats,shoulders|chest,body weight,0
+1407,Alongamento de panturrilha empurrando a parede,calf push stretch with hands against wall,lower legs,calves,hamstrings,body weight,0
+1408,Elevação de quadril com elástico,band hip lift,upper legs,glutes,hamstrings|quadriceps,band,0
+1409,Elevação pélvica,barbell glute bridge,upper legs,glutes,hamstrings|lower back,barbell,1
+1410,Afundo lateral com barra,barbell lateral lunge,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+1411,Rosca de punho sobre o banco com barra palmas para baixo,barbell palms down wrist curl over a bench,lower arms,forearms,biceps|brachialis,barbell,0
+1412,Rosca de punho sobre o banco com barra palmas para cima,barbell palms up wrist curl over a bench,lower arms,forearms,biceps|shoulders,barbell,0
+1413,Rosca inversa unilateral na polia,cable reverse one arm curl,upper arms,biceps,forearms,cable,0
+1414,Rosca scott inversa unilateral com halter,dumbbell one arm reverse preacher curl,upper arms,biceps,forearms,dumbbell,0
+1415,Rosca de punho neutra unilateral sentado com halter,dumbbell one arm seated neutral wrist curl,lower arms,forearms,biceps|brachialis,dumbbell,0
+1416,Rotação de quadril de bruços com uma perna na bola suíça,exercise ball one leg prone lower body rotation,upper legs,glutes,hamstrings|quadriceps|core,stability ball,0
+1417,Flexão de joelho com chute diagonal com uma perna na bola suíça,exercise ball one legged diagonal kick hamstring curl,upper legs,glutes,hamstrings|calves,stability ball,0
+1418,Abraçar os joelhos no peito,hug keens to chest,upper legs,glutes,hamstrings|quadriceps,body weight,0
+1419,Alongamento cruz de ferro,iron cross stretch,upper legs,glutes,hamstrings|quadriceps,body weight,0
+1420,Agachamento com salto a partir dos joelhos com barra,kneeling jump squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+1421,Flexão modificada até os antebraços,modified push up to lower arms,lower arms,forearms,triceps|chest|shoulders,body weight,0
+1422,Inclinação pélvica até a ponte,pelvic tilt into bridge,upper legs,glutes,hamstrings|core,body weight,0
+1423,Hiperextensão reversa no banco reto,reverse hyper on flat bench,upper legs,glutes,hamstrings|lower back,body weight,0
+1424,Alongamento de glúteo sentado,seated glute stretch,upper legs,glutes,hamstrings,body weight,0
+1425,Leg press 45 unilateral,sled 45 degrees one leg press,upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+1426,Rosca de punho sentado no Smith,smith seated wrist curl,lower arms,forearms,biceps|brachialis,smith machine,0
+1427,Abdução de quadril com perna estendida,straight leg outer hip abductor,upper legs,abductors,glutes|hamstrings,body weight,0
+1428,Círculos com os punhos,wrist circles,lower arms,forearms,hands|wrists,body weight,0
+1429,Barra fixa pegada aberta,wide grip pull-up,back,lats,biceps|forearms,body weight,0
+1430,Mergulho nas paralelas para peito (na gaiola),chest dip (on dip-pull-up cage),chest,pectorals,triceps|shoulders,body weight,0
+1431,Barra fixa supinada assistida em pé,assisted standing chin-up,back,lats,biceps|forearms,leverage machine,0
+1432,Barra fixa assistida em pé,assisted standing pull-up,back,lats,biceps|forearms,leverage machine,0
+1433,Agachamento frontal no Smith (pegada de clean),smith front squat (clean grip),upper legs,glutes,quadriceps|hamstrings|calves|core,smith machine,0
+1434,Agachamento com barra baixa no Smith,smith low bar squat,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,0
+1435,Agachamento com barra baixa,barbell low bar squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+1436,Agachamento com barra alta,barbell high bar squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+1437,Rosca de dedos com halteres,dumbbell finger curls,lower arms,forearms,wrist flexors|wrist extensors,dumbbell,0
+1438,Desenvolvimento militar sentado com kettlebells,kettlebell seated two arm military press,shoulders,delts,triceps|upper back,kettlebell,0
+1439,Encolhimento de ombros na máquina sem pegada v. 2,lever gripless shrug v. 2,back,traps,shoulders|forearms,leverage machine,0
+1441,Rosca de punho inversa unilateral sobre o banco com halter,dumbbell over bench one arm reverse wrist curl,lower arms,forearms,biceps|brachialis,dumbbell,0
+1451,Mergulho sentado na máquina,lever seated dip,upper arms,triceps,chest|shoulders,leverage machine,0
+1452,Abdominal sentado na máquina,lever seated crunch,waist,abs,obliques,leverage machine,0
+1456,Desenvolvimento militar em pé com barra pegada fechada,barbell standing close grip military press,shoulders,delts,triceps|upper back,barbell,0
+1457,Desenvolvimento militar em pé com barra pegada aberta,barbell standing wide military press,shoulders,delts,triceps|upper back,barbell,0
+1458,Rosca sentado com barra W,ez barbell seated curls,upper arms,biceps,forearms,ez barbell,0
+1459,Levantamento terra romeno com halteres,dumbbell romanian deadlift,upper legs,glutes,hamstrings|lower back,dumbbell,0
+1460,Afundo caminhando,walking lunge,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+1461,Agachamento livre (vista de costas),barbell full squat (back pov),upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+1462,Agachamento livre (vista lateral),barbell full squat (side pov),upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+1463,Leg press 45 (vista lateral),sled 45° leg press (side pov),upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+1464,Leg press 45 (vista de costas),sled 45° leg press (back pov),upper legs,glutes,quadriceps|hamstrings|calves,sled machine,0
+1466,Elevação de quadril com rotação,twist hip lift,upper legs,glutes,obliques|hamstrings,body weight,0
+1467,Flexão de braço apoiada nos antebraços,push-up on lower arms,upper arms,triceps,chest|shoulders,body weight,0
+1468,Toque nos pés com rotação na posição de caranguejo,crab twist toe touch,waist,abs,obliques|hip flexors,body weight,0
+1471,Lagarta (inchworm),inchworm,waist,abs,shoulders|hamstrings,body weight,0
+1472,Salto para frente,forward jump,upper legs,quads,calves|hamstrings|glutes,body weight,0
+1473,Salto para trás,backward jump,upper legs,quads,hamstrings|glutes|calves,body weight,0
+1476,Agachamento unilateral,one leg squat,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+1479,Supino inclinado na máquina v. 2,lever incline chest press v. 2,chest,pectorals,triceps|shoulders,leverage machine,0
+1489,Agachamento sissy,sissy squat,upper legs,quads,calves|glutes,body weight,0
+1490,Panturrilha em pé (no degrau),standing calf raise (on a staircase),lower legs,calves,ankles|feet,body weight,0
+1494,Postura da borboleta (ioga),butterfly yoga pose,upper legs,adductors,hamstrings|groin,body weight,0
+1495,Abdominal oblíquo v. 2,oblique crunch v. 2,waist,abs,obliques,body weight,0
+1496,Marreta no pneu,sledge hammer,waist,abs,forearms|shoulders,hammer,0
+1511,Alongamento de posterior,hamstring stretch,upper legs,hamstrings,glutes,body weight,1
+1512,Alongamento de quadríceps em quatro apoios,all fours squad stretch,upper legs,quads,hamstrings|glutes,body weight,0
+1545,Agachamento Zercher completo com barra,barbell full zercher squat,upper legs,glutes,quadriceps|hamstrings|calves|core,barbell,0
+1548,Alongamento com perna estendida na cadeira,chair leg extended stretch,upper legs,quads,hamstrings|calves,body weight,0
+1559,Alongamento de flexor do quadril na bola suíça,exercise ball hip flexor stretch,upper legs,glutes,quadriceps|hamstrings,stability ball,0
+1560,Alongamento de posterior sentado na bola suíça,exercise ball seated hamstring stretch,upper legs,hamstrings,glutes|lower back,stability ball,0
+1564,Alongamento de flexor do quadril e quadríceps intermediário,intermediate hip flexor and quad stretch,upper legs,quads,hamstrings|glutes,rope,0
+1576,Alongamento de posterior com perna elevada,leg up hamstring stretch,upper legs,hamstrings,glutes,body weight,0
+1582,Postura do dedão reclinada com corda,reclining big toe pose with rope,upper legs,hamstrings,calves|glutes,rope,0
+1585,Alongamento do corredor,runners stretch,upper legs,hamstrings,calves|quadriceps,body weight,0
+1587,Sequência de postura sentada com pernas afastadas,seated wide angle pose sequence,upper legs,hamstrings,quadriceps|calves,body weight,0
+1599,Alongamento de posterior e panturrilha em pé com faixa,standing hamstring and calf stretch with strap,upper legs,hamstrings,calves,rope,0
+1604,Melhor alongamento do mundo,world greatest stretch,upper legs,hamstrings,glutes|quadriceps|calves,body weight,0
+1614,Rosca scott na máquina v. 2,lever preacher curl v. 2,upper arms,biceps,forearms,leverage machine,0
+1615,Rosca scott na máquina pegada neutra,lever hammer grip preacher curl,upper arms,biceps,forearms,leverage machine,0
+1616,Rosca scott na máquina pegada pronada,lever reverse grip preacher curl,upper arms,biceps,forearms,leverage machine,0
+1617,Supino declinado unilateral com halter pegada neutra,dumbbell decline one arm hammer press,upper arms,triceps,chest|shoulders,dumbbell,0
+1618,Supino inclinado com halteres pegada neutra na bola suíça,dumbbell incline hammer press on exercise ball,upper arms,triceps,chest|shoulders,dumbbell,0
+1619,Supino inclinado unilateral com halter pegada neutra,dumbbell incline one arm hammer press,upper arms,triceps,shoulders|chest,dumbbell,0
+1620,Supino inclinado unilateral com halter pegada neutra na bola suíça,dumbbell incline one arm hammer press on exercise ball,upper arms,triceps,shoulders|chest,dumbbell,0
+1621,Supino unilateral com halter pegada neutra na bola suíça,dumbbell one arm hammer press on exercise ball,upper arms,triceps,shoulders|chest,dumbbell,0
+1622,Supino unilateral com halter pegada invertida,dumbbell one arm reverse grip press,chest,pectorals,triceps|shoulders,dumbbell,0
+1623,Supino inclinado com halteres palmas para dentro v. 2,dumbbell palms in incline bench press,upper arms,triceps,chest|shoulders,dumbbell,0
+1624,Supino reto com halteres pegada invertida,dumbbell reverse bench press,chest,pectorals,triceps|shoulders,dumbbell,0
+1625,Supino declinado no Smith pegada fechada,smith machine decline close grip bench press,upper arms,triceps,chest|shoulders,smith machine,0
+1626,Supino declinado no Smith pegada fechada invertida,smith machine reverse decline close grip bench press,chest,pectorals,triceps|shoulders,smith machine,0
+1627,Rosca scott com barra W pegada fechada,ez barbell close grip preacher curl,upper arms,biceps,forearms,ez barbell,0
+1629,Rosca bíceps em pé com barra pegada aberta,barbell standing wide grip biceps curl,upper arms,biceps,forearms,barbell,0
+1630,Rosca na polia pegada fechada,cable close grip curl,upper arms,biceps,forearms,cable,0
+1631,Rosca concentrada na polia,cable concentration curl,upper arms,biceps,forearms,cable,0
+1632,Rosca drag na polia,cable drag curl,upper arms,biceps,forearms,cable,0
+1633,Rosca scott unilateral na polia,cable one arm preacher curl,upper arms,biceps,forearms,cable,0
+1634,Rosca bíceps deitado na polia,cable lying bicep curl,upper arms,biceps,forearms,cable,0
+1635,Rosca scott inversa unilateral na polia,cable one arm reverse preacher curl,upper arms,biceps,forearms,cable,0
+1636,Rosca acima da cabeça na polia,cable overhead curl,upper arms,biceps,forearms|shoulders,cable,0
+1637,Rosca acima da cabeça na polia na bola suíça,cable overhead curl on exercise ball,upper arms,biceps,forearms|shoulders,cable,0
+1638,Rosca bíceps na polia alta,cable pulldown bicep curl,upper arms,biceps,forearms,cable,0
+1639,Rosca martelo no banco scott na polia com corda,cable rope hammer preacher curl,upper arms,biceps,forearms,cable,0
+1640,Rosca martelo unilateral no banco scott na polia com corda,cable rope one arm hammer preacher curl,upper arms,biceps,forearms,cable,0
+1641,Rosca sentado na polia,cable seated curl,upper arms,biceps,forearms,cable,0
+1642,Rosca concentrada unilateral sentado na polia,cable seated one arm concentration curl,upper arms,biceps,forearms,cable,0
+1643,Rosca acima da cabeça sentado na polia,cable seated overhead curl,upper arms,biceps,forearms|shoulders,cable,0
+1644,Rosca agachado na polia,cable squatting curl,upper arms,biceps,forearms,cable,0
+1645,Rosca no banco inclinado na polia,cable two arm curl on incline bench,upper arms,biceps,forearms,cable,0
+1646,Rosca martelo alternada no banco scott com halteres,dumbbell alternate hammer preacher curl,upper arms,biceps,forearms,dumbbell,0
+1647,Rosca scott alternada com halteres,dumbbell alternate preacher curl,upper arms,biceps,forearms,dumbbell,0
+1648,Rosca martelo alternada sentado com halteres,dumbbell alternate seated hammer curl,upper arms,biceps,forearms,dumbbell,0
+1649,Rosca bíceps alternada com perna elevada na bola suíça,dumbbell alternating bicep curl with leg raised on exercise ball,upper arms,biceps,forearms|shoulders,dumbbell,0
+1650,Rosca bíceps alternada sentado na bola suíça,dumbbell alternating seated bicep curl on exercise ball,upper arms,biceps,forearms,dumbbell,0
+1651,Rosca bíceps com afundo e movimento de boliche com halteres,dumbbell bicep curl lunge with bowling motion,upper arms,biceps,forearms|shoulders,dumbbell,0
+1652,Rosca bíceps na bola suíça com perna elevada,dumbbell bicep curl on exercise ball with leg raised,upper arms,biceps,forearms|shoulders,dumbbell,0
+1653,Rosca bíceps com halteres em uma perna,dumbbell bicep curl with stork stance,upper arms,biceps,forearms,dumbbell,0
+1654,Rosca bíceps inversa com halteres,dumbbell biceps curl reverse,upper arms,biceps,forearms,dumbbell,0
+1655,Rosca bíceps com agachamento com halteres,dumbbell biceps curl squat,upper arms,biceps,forearms,dumbbell,0
+1656,Rosca bíceps sentado em V no bosu com halteres,dumbbell biceps curl v sit on bosu ball,upper arms,biceps,forearms|shoulders,dumbbell,0
+1657,Rosca martelo cruzada com halteres v. 2,dumbbell cross body hammer curl v. 2,upper arms,biceps,forearms,dumbbell,0
+1658,Afundo com rosca bíceps com halteres,dumbbell lunge with bicep curl,upper arms,biceps,quadriceps|hamstrings,dumbbell,0
+1659,Rosca martelo com halteres na bola suíça,dumbbell hammer curl on exercise ball,upper arms,biceps,forearms,dumbbell,0
+1660,Rosca bíceps ajoelhado na bola suíça com halteres,dumbbell kneeling bicep curl exercise ball,upper arms,biceps,forearms,dumbbell,0
+1661,Rosca bíceps deitado com halteres pegada supinada,dumbbell lying supine biceps curl,upper arms,biceps,forearms,dumbbell,0
+1662,Rosca deitado com halteres pegada aberta,dumbbell lying wide curl,upper arms,biceps,forearms,dumbbell,0
+1663,Rosca martelo unilateral no banco scott com halter,dumbbell one arm hammer preacher curl,upper arms,biceps,forearms,dumbbell,0
+1664,Rosca alta com halteres,dumbbell high curl,upper arms,biceps,forearms,dumbbell,0
+1665,Rosca de bruços unilateral com halter,dumbbell one arm prone curl,upper arms,biceps,forearms,dumbbell,0
+1666,Rosca martelo de bruços unilateral com halter,dumbbell one arm prone hammer curl,upper arms,biceps,forearms,dumbbell,0
+1667,Rosca spider inversa unilateral com halter,dumbbell one arm reverse spider curl,upper arms,biceps,forearms,dumbbell,0
+1668,Rosca bíceps unilateral sentado na bola suíça com halter,dumbbell one arm seated bicep curl on exercise ball,upper arms,biceps,forearms,dumbbell,0
+1669,Rosca martelo unilateral sentado com halter,dumbbell one arm seated hammer curl,upper arms,biceps,forearms,dumbbell,0
+1670,Rosca unilateral em pé com halter,dumbbell one arm standing curl,upper arms,biceps,forearms,dumbbell,0
+1671,Rosca martelo unilateral em pé com halter,dumbbell one arm standing hammer curl,upper arms,biceps,forearms,dumbbell,0
+1672,Rosca Zottman unilateral no banco scott com halter,dumbbell one arm zottman preacher curl,upper arms,biceps,forearms,dumbbell,0
+1673,Rosca scott sobre a bola suíça com halter,dumbbell preacher curl over exercise ball,upper arms,biceps,forearms,dumbbell,0
+1674,Rosca martelo de bruços no banco inclinado com halteres,dumbbell prone incline hammer curl,upper arms,biceps,forearms,dumbbell,0
+1675,Rosca spider inversa com halteres,dumbbell reverse spider curl,upper arms,biceps,forearms,dumbbell,0
+1676,Rosca martelo alternada sentado na bola suíça com halteres,dumbbell seated alternate hammer curl on exercise ball,upper arms,biceps,forearms,dumbbell,0
+1677,Rosca bíceps sentado com halteres,dumbbell seated bicep curl,upper arms,biceps,forearms,dumbbell,0
+1678,Rosca martelo sentado com halteres,dumbbell seated hammer curl,upper arms,biceps,forearms,dumbbell,0
+1679,Rosca bíceps unilateral sentado na bola suíça com perna elevada,dumbbell seated one arm bicep curl on exercise ball with leg raised,upper arms,biceps,forearms|shoulders,dumbbell,0
+1680,Rosca unilateral em pé com halter sobre o banco inclinado,dumbbell standing one arm curl over incline bench,upper arms,biceps,forearms,dumbbell,0
+1682,Rosca concentrada sentado com barra W pegada fechada,ez bar seated close grip concentration curl,upper arms,biceps,forearms,ez barbell,0
+1683,Rosca bíceps no Smith,smith machine bicep curl,upper arms,biceps,forearms,smith machine,0
+1684,Subida no banco com equilíbrio em uma perna e rosca bíceps com halteres,dumbbell step up single leg balance with bicep curl,upper arms,biceps,quadriceps|glutes|hamstrings,dumbbell,0
+1685,Agachamento com alcance acima da cabeça,squat to overhead reach,upper legs,quads,glutes|hamstrings|core,body weight,0
+1686,Agachamento com alcance acima da cabeça e rotação,squat to overhead reach with twist,upper legs,quads,glutes|hamstrings|core,body weight,0
+1687,Passo para trás com alcance acima da cabeça,posterior step to overhead reach,waist,abs,glutes|hamstrings|quadriceps|shoulders,body weight,0
+1688,Afundo com rotação,lunge with twist,waist,abs,quadriceps|glutes|hamstrings,body weight,0
+1689,Empurrar e puxar com peso do corpo,push and pull bodyweight,chest,pectorals,triceps|deltoids,body weight,0
+1700,Push press com halteres,dumbbell push press,shoulders,delts,triceps|core,dumbbell,0
+1701,Flexão de braço pegada fechada na medicine ball,medicine ball close grip push up,upper arms,triceps,chest|shoulders,medicine ball,0
+1705,Agachamento no bosu,squat on bosu ball,upper legs,quads,glutes|hamstrings|calves,bosu ball,0
+1707,Rotação de bruços na bola suíça,prone twist on stability ball,waist,abs,obliques|lower back,stability ball,0
+1708,Alongamento assistido de panturrilhas deitado,assisted lying calves stretch,lower legs,calves,hamstrings,assisted,0
+1709,Alongamento assistido de glúteos deitado,assisted lying glutes stretch,upper legs,glutes,hamstrings,assisted,0
+1710,Alongamento assistido de glúteo e piriforme deitado,assisted lying gluteus and piriformis stretch,upper legs,glutes,hamstrings,assisted,0
+1712,Alongamento assistido de adutores deitado de lado,assisted side lying adductor stretch,upper legs,adductors,hamstrings|glutes,assisted,0
+1713,Alongamento assistido de quadríceps de bruços,assisted prone lying quads stretch,upper legs,quads,hamstrings|glutes,assisted,0
+1714,Alongamento assistido de reto femoral de bruços,assisted prone rectus femoris stretch,waist,abs,quadriceps,assisted,0
+1716,Alongamento assistido de peitoral maior sentado na bola suíça,assisted seated pectoralis major stretch with stability ball,chest,pectorals,shoulders|triceps,assisted,0
+1717,Remada agachado na polia com corda,cable squat row (with rope attachment),back,lats,biceps|rhomboids|rear deltoids,cable,0
+1718,Tríceps francês sentado atrás da nuca com barra pegada fechada,barbell seated close grip behind neck triceps extension,upper arms,triceps,shoulders,barbell,0
+1719,Supino inclinado com barra pegada fechada,barbell incline close grip bench press,upper arms,triceps,chest|shoulders,barbell,0
+1720,Tríceps testa atrás da cabeça com barra,barbell lying back of the head tricep extension,upper arms,triceps,shoulders,barbell,0
+1721,Tríceps testa com barra pegada supinada,barbell reverse grip skullcrusher,upper arms,triceps,forearms,barbell,0
+1722,Tríceps francês na polia alta,cable high pulley overhead tricep extension,upper arms,triceps,shoulders,cable,0
+1723,Tríceps unilateral na polia,cable one arm tricep pushdown,upper arms,triceps,forearms,cable,0
+1724,Tríceps francês na polia alta com corda,cable rope high pulley overhead tricep extension,upper arms,triceps,shoulders,cable,0
+1725,Extensão de tríceps no banco inclinado na polia com corda,cable rope incline tricep extension,upper arms,triceps,shoulders,cable,0
+1726,Extensão de tríceps deitado no chão na polia com corda,cable rope lying on floor tricep extension,upper arms,triceps,shoulders,cable,0
+1727,Tríceps francês unilateral em pé na polia pegada supinada,cable standing reverse grip one arm overhead tricep extension,upper arms,triceps,shoulders,cable,0
+1728,Tríceps coice na polia com os dois braços,cable two arm tricep kickback,upper arms,triceps,shoulders,cable,0
+1729,Tríceps testa alternado com halteres,dumbbell lying alternate extension,upper arms,triceps,shoulders,dumbbell,0
+1730,Tríceps coice alternado sentado inclinado com halteres,dumbbell seated bent over alternate kickback,upper arms,triceps,shoulders|back,dumbbell,0
+1731,Supino com halteres pegada fechada v. 2,dumbbell close grip press,upper arms,triceps,chest|shoulders,dumbbell,0
+1732,Afundo à frente com extensão de tríceps com halter,dumbbell forward lunge triceps extension,upper arms,triceps,shoulders|core,dumbbell,0
+1733,Extensão de tríceps no banco inclinado com dois halteres,dumbbell incline two arm extension,upper arms,triceps,shoulders,dumbbell,0
+1734,Tríceps coice com halteres na bola suíça,dumbbell kickbacks on exercise ball,upper arms,triceps,shoulders|back,dumbbell,0
+1735,Tríceps testa unilateral com halter,dumbbell lying single extension,upper arms,triceps,shoulders,dumbbell,0
+1736,Tríceps francês unilateral com halter na bola suíça,dumbbell one arm french press on exercise ball,upper arms,triceps,shoulders,dumbbell,0
+1737,Extensão de tríceps sentado inclinado com halteres,dumbbell seated bent over triceps extension,upper arms,triceps,shoulders|back,dumbbell,0
+1738,Tríceps francês unilateral sentado com halter pegada supinada,dumbbell seated reverse grip one arm overhead tricep extension,upper arms,triceps,shoulders,dumbbell,0
+1739,Tríceps coice alternado em pé com halteres,dumbbell standing alternating tricep kickback,upper arms,triceps,shoulders,dumbbell,0
+1740,Extensão de tríceps unilateral em pé inclinado com halter,dumbbell standing bent over one arm triceps extension,upper arms,triceps,shoulders|back,dumbbell,0
+1741,Extensão de tríceps em pé inclinado com halteres,dumbbell standing bent over two arm triceps extension,upper arms,triceps,shoulders|back,dumbbell,0
+1742,Tríceps coice com halteres em uma perna,dumbbell tricep kickback with stork stance,upper arms,triceps,shoulders,dumbbell,0
+1743,Supino com rotação com halteres,dumbbell twisting bench press,upper arms,triceps,chest|shoulders,dumbbell,0
+1744,Mergulho na bola suíça,exercise ball dip,upper arms,triceps,chest|shoulders,stability ball,0
+1745,Alongamento de tríceps sentado na bola suíça,exercise ball seated triceps stretch,upper arms,triceps,shoulders,stability ball,0
+1746,Tríceps testa deitado na bola suíça com halteres,exercise ball supine triceps extension,upper arms,triceps,shoulders,dumbbell,0
+1747,Tríceps francês com barra W na bola suíça,ez bar french press on exercise ball,upper arms,triceps,shoulders,ez barbell,0
+1748,Tríceps testa atrás da cabeça com barra W pegada fechada,ez bar lying close grip triceps extension behind head,upper arms,triceps,shoulders,ez barbell,0
+1749,Tríceps francês em pé com barra W,ez bar standing french press,upper arms,triceps,shoulders,ez barbell,0
+1750,Arremesso de peito deitado com medicine ball,medicine ball supine chest throw,upper arms,triceps,chest|shoulders,medicine ball,0
+1751,Supino parcial no rack com barra (pin press),barbell pin presses,upper arms,triceps,shoulders,barbell,0
+1752,Extensão de tríceps no banco inclinado no Smith,smith machine incline tricep extension,upper arms,triceps,shoulders,smith machine,0
+1753,Mergulho entre três bancos,three bench dip,upper arms,triceps,chest|shoulders,body weight,0
+1754,Mergulho entre três bancos com peso,weighted three bench dips,upper arms,triceps,chest|shoulders,weighted,0
+1755,Mergulho de tríceps com peso,weighted tricep dips,upper arms,triceps,chest|shoulders,weighted,0
+1756,Levantamento terra unilateral com barra,barbell single leg deadlift,upper legs,glutes,hamstrings|lower back,barbell,0
+1757,Levantamento terra unilateral com halteres,dumbbell single leg deadlift,upper legs,glutes,hamstrings|lower back,dumbbell,0
+1758,Abdominal completo assistido,assisted sit-up,waist,abs,hip flexors,assisted,0
+1759,Agachamento pistol,single leg squat (pistol) male,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+1760,Agachamento goblet com halter,dumbbell goblet squat,upper legs,quads,glutes|hamstrings|calves,dumbbell,0
+1761,Elevação de joelhos oblíqua suspenso,hanging oblique knee raise,waist,abs,obliques,body weight,0
+1763,Barra fixa com pegada na largura dos ombros,shoulder grip pull-up,back,lats,biceps|forearms,body weight,0
+1764,Elevação de pernas e quadril suspenso,hanging leg hip raise,waist,abs,hip flexors|lower back,body weight,0
+1765,Remada alta com halteres (vista de costas),dumbbell upright row (back pov),shoulders,delts,traps|biceps,dumbbell,0
+1767,Mergulho de tríceps com peso nas paralelas altas,weighted triceps dip on high parallel bars,upper arms,triceps,chest|shoulders,weighted,0
+1769,Rosca bíceps deitado de lado com peso do corpo,bodyweight side lying biceps curl,upper arms,biceps,forearms,body weight,0
+1770,Rosca concentrada com a perna,biceps leg concentration curl,upper arms,biceps,forearms,body weight,0
+1771,Extensão de tríceps ajoelhado com peso do corpo,bodyweight kneeling triceps extension,upper arms,triceps,shoulders|chest,body weight,0
+1772,Elevação de cotovelos (flexão invertida),elbow lift - reverse push-up,back,upper back,triceps|shoulders,body weight,0
+1773,Remada unilateral com toalha,one arm towel row,back,upper back,biceps|forearms,body weight,0
+1774,Abdução de quadril em ponte lateral,side bridge hip abduction,upper legs,abductors,glutes|obliques,body weight,0
+1775,Adução de quadril em prancha lateral,side plank hip adduction,upper legs,adductors,obliques|glutes,body weight,0
+2133,Caminhada do fazendeiro,farmers walk,upper legs,quads,calves|forearms|core,dumbbell,0
+2135,Prancha frontal com peso,weighted front plank,waist,abs,shoulders|lower back,weighted,0
+2136,Desenvolvimento cubano com halteres v. 2,dumbbell cuban press v. 2,shoulders,delts,triceps|upper back,dumbbell,0
+2137,Desenvolvimento Arnold com halteres,dumbbell arnold press,shoulders,delts,triceps|upper chest,dumbbell,0
+2138,Bicicleta ergométrica,stationary bike run v. 3,cardio,cardiovascular system,quadriceps|hamstrings|calves,stationary bike,1
+2139,Bicicleta de braço,hands bike,chest,pectorals,triceps|shoulders,upper body ergometer,0
+2141,Elíptico,walk elliptical cross trainer,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,elliptical machine,1
+2142,Simulador de esqui (SkiErg),ski ergometer,upper arms,triceps,shoulders|forearms,skierg machine,0
+2143,Volta ao mundo em pé com halter,dumbbell standing around world,shoulders,delts,triceps|forearms,dumbbell,0
+2144,Supino sentado na polia,cable seated chest press,chest,pectorals,shoulders|triceps,cable,0
+2186,Extensão de tríceps declinado com barra W,ez barbell decline triceps extension,upper arms,triceps,shoulders,ez barbell,0
+2187,Supino com barra pegada fechada supinada,barbell reverse close-grip bench press,upper arms,triceps,chest|shoulders,barbell,0
+2188,Extensão de tríceps sentado com halter,dumbbell seated triceps extension,upper arms,triceps,shoulders,dumbbell,0
+2189,Extensão de tríceps sentado com halteres,dumbbells seated triceps extension,upper arms,triceps,shoulders,dumbbell,0
+2202,Alongamento de quadril com rolo,roller hip stretch,upper legs,glutes,hamstrings|quadriceps,roller,0
+2203,Liberação de ombro sentado com rolo,roller seated shoulder flexor depresor retractor,chest,pectorals,deltoids|triceps,roller,0
+2204,Serrote com rolo (body saw),roller body saw,waist,abs,shoulders|triceps|core,roller,0
+2205,Alongamento de quadril e dorsal com rolo,roller hip lat stretch,upper legs,glutes,hamstrings|quadriceps,roller,0
+2206,Abdominal infra com rolo,roller reverse crunch,waist,abs,hip flexors,roller,0
+2207,Alongamento lateral de dorsal com rolo,roller side lat stretch,back,lats,shoulders|triceps,roller,0
+2208,Alongamento de costas com rolo,roller back stretch,back,spine,hamstrings|glutes,roller,0
+2209,Liberação de ombro sentado com rolo em uma perna,roller seated single leg shoulder flexor depresor retractor,chest,pectorals,deltoids|triceps,roller,0
+2271,Gancho de esquerda (boxe),left hook. boxing,shoulders,delts,biceps|triceps|forearms,body weight,0
+2285,Pullover na máquina,lever pullover,back,lats,triceps|shoulders,leverage machine,0
+2286,Extensão de quadril na máquina v. 2,lever hip extension v. 2,upper legs,glutes,hamstrings,leverage machine,0
+2287,Leg press alternado na máquina,lever alternate leg press,upper legs,quads,hamstrings|glutes,leverage machine,0
+2288,Hand grip na máquina,lever gripper hands,lower arms,forearms,biceps|triceps,leverage machine,0
+2289,Panturrilha na máquina,lever calf press,lower legs,calves,hamstrings,leverage machine,0
+2292,Elevação para deltoide posterior com halteres,dumbbell rear delt raise,shoulders,delts,trapezius|rhomboids,dumbbell,0
+2293,Rosca Zottman em pé no banco scott com halter,dumbbell standing zottman preacher curl,upper arms,biceps,forearms,dumbbell,0
+2294,Rosca Zottman no banco scott com halter,dumbbell zottman preacher curl,upper arms,biceps,forearms,dumbbell,0
+2297,"Abdominal na bola suíça (amplitude completa, mãos atrás da cabeça)",stability ball crunch (full range hands behind head),waist,abs,hip flexors,stability ball,0
+2298,Remada invertida no banco,inverted row on bench,back,upper back,biceps|forearms,body weight,0
+2300,Remada invertida com joelhos flexionados,inverted row bent knees,back,upper back,biceps|forearms,body weight,0
+2311,Escada,walking on stepmill,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,stepmill machine,1
+2312,Cotovelo no joelho deitado,lying elbow to knee,waist,abs,hip flexors|lower back,body weight,0
+2315,Panturrilha rotativa na máquina,lever rotary calf,lower legs,calves,soleus|ankle stabilizers,leverage machine,0
+2317,Elevação lateral sentado com halteres de braços flexionados,dumbbell seated bent arm lateral raise,shoulders,delts,trapezius|rhomboids,dumbbell,0
+2318,Desenvolvimento na máquina v. 3,lever shoulder press v. 3,shoulders,delts,triceps|chest,leverage machine,0
+2321,Rosca bíceps interna em pé com halteres v. 2,dumbbell standing inner biceps curl v. 2,upper arms,biceps,forearms,dumbbell,0
+2327,Remada com halteres pegada supinada,dumbbell reverse grip row (female),back,upper back,biceps|forearms,dumbbell,0
+2328,Flexão de braço pegada fechada na bola suíça,narrow push-up on exercise ball,upper arms,triceps,chest|shoulders,stability ball,0
+2329,Rotação de coluna,spine twist,waist,abs,obliques|lower back,body weight,0
+2330,Puxada na polia amplitude completa,cable lat pulldown full range of motion,back,lats,biceps|rhomboids|rear deltoids,cable,0
+2331,Bicicleta elíptica,cycle cross trainer,cardio,cardiovascular system,quadriceps|hamstrings|glutes,leverage machine,0
+2333,Balanço de braços suspenso com pernas estendidas,arm slingers hanging straight legs,waist,abs,shoulders|back,body weight,0
+2334,Panturrilha deitado no trenó,sled lying calf press,lower legs,calves,hamstrings|glutes,sled machine,0
+2335,Panturrilha sentado na máquina,lever seated calf press,lower legs,calves,soleus|hamstrings,leverage machine,0
+2355,Balanço de braços suspenso com joelhos flexionados,arm slingers hanging bent knee legs,waist,abs,shoulders|back,body weight,0
+2363,Mergulho pegada aberta nas paralelas altas,wide-grip chest dip on high parallel bars,chest,pectorals,triceps|shoulders,body weight,0
+2364,Mergulho assistido pegada aberta (ajoelhado),assisted wide-grip chest dip (kneeling),chest,pectorals,triceps|shoulders,leverage machine,0
+2368,Agachamento split,split squats,upper legs,quads,glutes|hamstrings|calves,body weight,0
+2371,Giro russo com peso v. 2,weighted russian twist v. 2,waist,abs,obliques|lower back,weighted,0
+2397,Desenvolvimento Scott com halteres,dumbbell scott press,shoulders,delts,triceps|chest,dumbbell,0
+2398,Flexão de braço pegada fechada (de joelhos),close-grip push-up (on knees),upper arms,triceps,chest|shoulders,body weight,0
+2399,Rotação de tronco sentado na polia,cable seated twist,waist,abs,obliques,cable,0
+2400,Flexão de joelhos invertida (na polia da barra fixa),inverse leg curl (on pull-up cable machine),upper legs,hamstrings,glutes|calves,body weight,0
+2401,Rosca bíceps com halteres (com arm blaster),dumbbell biceps curl (with arm blaster),upper arms,biceps,forearms,dumbbell,0
+2402,Rosca martelo com halteres (com arm blaster),dumbbell hammer curls (with arm blaster),upper arms,biceps,forearms,dumbbell,0
+2403,Rosca alternada com halteres (com arm blaster),dumbbell alternate biceps curl (with arm blaster),upper arms,biceps,forearms,dumbbell,0
+2404,Rosca bíceps com barra W (com arm blaster),ez-bar biceps curl (with arm blaster),upper arms,biceps,forearms,ez barbell,0
+2405,Tríceps na polia com triângulo (com arm blaster),cable triceps pushdown (v-bar) (with arm blaster),upper arms,triceps,forearms,cable,0
+2406,Tríceps na polia com barra W pegada supinada (com arm blaster),cable reverse grip triceps pushdown (sz-bar) (with arm blaster),upper arms,triceps,forearms,cable,0
+2407,Rosca bíceps com barra (com arm blaster),barbell biceps curl (with arm blaster),upper arms,biceps,forearms,barbell,0
+2414,Rosca concentrada em pé com barra,barbell standing concentration curl,upper arms,biceps,forearms,barbell,0
+2429,Abdominal sapo,frog crunch,waist,abs,hip flexors,body weight,0
+2432,Supino com barra W pegada fechada,ez-bar close-grip bench press,upper arms,triceps,chest|shoulders,ez barbell,0
+2459,Virada de pneu,tire flip,upper legs,glutes,hamstrings|quadriceps|core,tire,0
+2462,Mergulho na barra reta,chest dip on straight bar,chest,pectorals,triceps|shoulders,body weight,0
+2464,Remada caiaque na polia (Thibaudeau),cable thibaudeau kayak row,back,lats,biceps|rhomboids|rear deltoids,cable,0
+2466,Ponte com escalador (cruzado),bridge - mountain climber (cross body),waist,abs,glutes|quadriceps|hamstrings|shoulders|triceps,body weight,0
+2470,Elevação para deltoide posterior deitado no chão com halteres,dumbbell lying on floor rear delt raise,shoulders,delts,trapezius|rhomboids,dumbbell,0
+2567,Alongamento de piriforme sentado,seated piriformis stretch,upper legs,glutes,hamstrings,body weight,0
+2571,Alongamento do sapo com balanço,rocking frog stretch,upper legs,glutes,hamstrings|quadriceps,body weight,0
+2611,Leg press horizontal unilateral na máquina,lever horizontal one leg press,upper legs,glutes,quadriceps|hamstrings|calves,leverage machine,0
+2612,Pular corda,jump rope,cardio,cardiovascular system,calves|quadriceps|hamstrings|glutes,rope,0
+2616,Puxada na polia com triângulo,cable lateral pulldown with v-bar,back,lats,biceps|forearms,cable,0
+2705,Pronação deitado no chão com halter,dumbbell lying pronation on floor,lower arms,forearms,biceps|triceps,dumbbell,0
+2706,Supinação deitado no chão com halter,dumbbell lying supination on floor,lower arms,forearms,biceps|shoulders,dumbbell,0
+2736,Puxada supinada na máquina articulada,lever reverse grip lateral pulldown,back,lats,biceps|rhomboids|rear deltoids,leverage machine,0
+2741,Rosca bíceps em pé com barra W pegada aberta,ez-barbell standing wide grip biceps curl,upper arms,biceps,forearms,ez barbell,0
+2796,Subida no banco com afundo com halteres,dumbbell step-up lunge,upper legs,quads,glutes|hamstrings|calves,dumbbell,0
+2798,Agachamento com salto e afundo para trás com barra,barbell squat jump step rear lunge,upper legs,quads,glutes|hamstrings|calves,barbell,0
+2799,Elevação alternada de pernas sentado com barra,barbell sitted alternate leg raise,waist,abs,hip flexors,barbell,0
+2800,Elevação alternada de pernas sentado com barra v. 2,barbell sitted alternate leg raise (female),waist,abs,hip flexors|quadriceps,barbell,0
+2801,Elevação de pernas com rotação v. 2,twisted leg raise (female),waist,abs,obliques|hip flexors,body weight,0
+2802,Elevação de pernas com rotação,twisted leg raise,waist,abs,obliques|hip flexors,body weight,0
+2803,Agachamento com apoio com halter,dumbbell supported squat,upper legs,quads,glutes|hamstrings|calves,dumbbell,0
+2805,Levantamento terra unilateral com halter com apoio no caixote,dumbbell single leg deadlift with stepbox support,upper legs,glutes,hamstrings|lower back,dumbbell,0
+2808,Pull through sumô com halter,dumbbell sumo pull through,upper legs,glutes,hamstrings|quadriceps|core,dumbbell,0
+2810,Agachamento split com barra v. 2,barbell split squat v. 2,upper legs,quads,glutes|hamstrings|calves,barbell,0
+2812,Subida no banco com agachamento split com halteres,dumbbell step-up split squat,upper legs,quads,glutes|hamstrings|calves,dumbbell,0
+2963,Elevação de pernas estendidas na cadeira do capitão,captains chair straight leg raise,waist,abs,hip flexors,body weight,0
+2987,Barra fixa supinada pegada fechada com peso na gaiola,weighted close grip chin-up on dip cage,back,lats,biceps|forearms,weighted,0
+3006,Abdução de quadril sentado com elástico,resistance band seated hip abduction,upper legs,abductors,glutes|hamstrings,resistance band,0
+3007,Extensão de joelhos com elástico,resistance band leg extension,upper legs,quads,hamstrings,resistance band,0
+3010,Pullover deitado com barra W de braços flexionados,ez bar lying bent arms pullover,back,lats,triceps|chest,ez barbell,0
+3011,Flexão escapular inclinada,incline scapula push up,chest,serratus anterior,triceps|shoulders,body weight,0
+3012,Mergulho escapular,scapula dips,back,traps,rhomboids|deltoids,body weight,0
+3013,Ponte de glúteo baixa no chão,low glute bridge on floor,upper legs,glutes,hamstrings|core,body weight,0
+3016,Abdominal curto (curl-up),curl-up,waist,abs,hip flexors,body weight,0
+3017,Remada Pendlay com barra,barbell pendlay row,back,upper back,biceps|forearms,barbell,0
+3019,Barra fixa no banco,bench pull-ups,back,lats,biceps|forearms,body weight,0
+3021,Flexão escapular,scapula push-up,chest,serratus anterior,triceps|shoulders,body weight,0
+3116,Puxada supinada com elástico fixo atrás,band fixed back underhand pulldown,back,lats,biceps|rhomboids|rear deltoids,band,0
+3117,Puxada pegada fechada com elástico fixo atrás,band fixed back close grip pulldown,back,lats,biceps|forearms,band,0
+3119,Agachamento profundo,potty squat,waist,abs,quadriceps|glutes,body weight,0
+3122,Desenvolvimento sentado com elástico,resistance band seated shoulder press,shoulders,delts,triceps|upper back,resistance band,0
+3123,Rosca bíceps sentado com elástico,resistance band seated biceps curl,upper arms,biceps,forearms,resistance band,0
+3124,Supino sentado com elástico,resistance band seated chest press,chest,pectorals,shoulders|triceps,resistance band,0
+3132,Agachamento profundo com apoio,potty squat with support,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+3142,Agachamento sumô no Smith,smith sumo squat,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,0
+3144,Remada sentada com tronco reto com elástico,resistance band seated straight back row,back,upper back,biceps|shoulders,resistance band,0
+3145,Flexão de braço plus,push-up plus,chest,pectorals,triceps|shoulders,body weight,0
+3147,Inclinação pélvica,pelvic tilt,waist,abs,lower back,body weight,0
+3156,Remada unilateral em pé com peso do corpo pegada fechada,bodyweight standing close-grip one arm row,back,upper back,biceps|forearms,body weight,0
+3158,Remada em pé com peso do corpo pegada fechada,bodyweight standing close-grip row,back,upper back,biceps|forearms,body weight,0
+3161,Remada unilateral em pé com peso do corpo (com toalha),bodyweight standing one arm row (with towel),back,upper back,biceps|forearms,body weight,0
+3162,Remada unilateral em pé com peso do corpo,bodyweight standing one arm row,back,upper back,biceps|forearms,body weight,0
+3165,Remada em pé com peso do corpo (com toalha),bodyweight standing row (with towel),back,upper back,biceps|shoulders,body weight,0
+3166,Remada em pé com peso do corpo,bodyweight standing row,back,upper back,biceps|shoulders,body weight,0
+3167,Remada agachado com peso do corpo (com toalha),bodyweight squatting row (with towel),back,upper back,biceps|shoulders,body weight,0
+3168,Remada agachado com peso do corpo,bodyweight squatting row,back,upper back,biceps|shoulders,body weight,0
+3193,Glute-ham raise,glute-ham raise,upper legs,hamstrings,glutes|lower back,body weight,0
+3194,Agachamento Frankenstein,frankenstein squat,upper legs,glutes,quadriceps|hamstrings|calves,barbell,0
+3195,"Mesa flexora 2-1 na máquina (sobe com as duas, desce com uma)",lever lying two-one leg curl,upper legs,hamstrings,glutes,leverage machine,0
+3200,Remada curvada na máquina com triângulo,lever bent-over row with v-bar,back,upper back,biceps|forearms,leverage machine,0
+3201,Abdominal 1/4,quarter sit-up,waist,abs,hip flexors,body weight,0
+3202,Abdominal 1/2,half sit-up (male),waist,abs,hip flexors,body weight,0
+3203,Abdominal 1/2 com mãos na nuca,prisoner half sit-up (male),waist,abs,hip flexors,body weight,0
+3204,Abdominal completo com braços acima da cabeça,arms overhead full sit-up (male),waist,abs,hip flexors|lower back,body weight,0
+3211,Flexão de braço ajoelhado,kneeling push-up (male),chest,pectorals,triceps|shoulders,body weight,0
+3212,Toque nos pés básico,basic toe touch (male),upper legs,glutes,hamstrings|calves,body weight,0
+3213,Toque nos pés de um lado ao outro,side-to-side toe touch (male),waist,abs,obliques|hip flexors,body weight,0
+3214,Toque nos pés circular com braços afastados,arms apart circular toe touch (male),upper legs,glutes,hamstrings|quadriceps|calves,body weight,0
+3215,Toque nos pés circular com mãos entrelaçadas invertidas,hands reversed clasped circular toe touch (male),upper legs,glutes,hamstrings|quadriceps|calves,body weight,0
+3216,Flexão de braço com toque no peito,chest tap push-up (male),chest,pectorals,triceps|shoulders,body weight,0
+3217,Flexão hindu modificada,modified hindu push-up (male),chest,pectorals,triceps|shoulders|core,body weight,0
+3218,Toque nos pés circular com mãos entrelaçadas,hands clasped circular toe touch (male),upper legs,glutes,hamstrings|quadriceps|calves,body weight,0
+3219,Salto tesoura,scissor jumps (male),cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3220,Salto com pernas afastadas,astride jumps (male),cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3221,Meio agachamento,half knee bends (male),cardio,cardiovascular system,quadriceps|hamstrings|glutes,body weight,0
+3222,Semiagachamento com salto,semi squat jump (male),cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3223,Salto estrela,star jump (male),cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3224,Polichinelo,jack jump (male),cardio,cardiovascular system,quadriceps|calves,body weight,0
+3231,Toque nos pés com as duas mãos,two toe touch (male),back,spine,hamstrings|glutes,body weight,0
+3234,Crucifixo com halteres hyght,hyght dumbbell fly,chest,pectorals,shoulders,dumbbell,0
+3235,Flexão de joelhos invertida assistida na polia,cable assisted inverse leg curl,upper legs,hamstrings,glutes|calves,cable,0
+3236,Elevação pélvica de joelhos com elástico,resistance band hip thrusts on knees (female),upper legs,glutes,hamstrings|quadriceps,resistance band,0
+3237,Elevação lateral com barra landmine,landmine lateral raise,shoulders,delts,traps|upper back,barbell,0
+3239,Prancha ajoelhado com toque no ombro,kneeling plank tap shoulder (male),waist,abs,shoulders|triceps,body weight,0
+3240,Panturrilha com bola suíça na parede (bolinha entre os joelhos),exercise ball on the wall calf raise (tennis ball between knees),lower legs,calves,quadriceps|hamstrings,dumbbell,0
+3241,Panturrilha com bola suíça na parede (bolinha entre os tornozelos),exercise ball on the wall calf raise (tennis ball between ankles),lower legs,calves,hamstrings|quadriceps,dumbbell,0
+3281,Agachamento completo no Smith,smith full squat,upper legs,glutes,quadriceps|hamstrings|calves,smith machine,0
+3286,Muscle up com peso,weighted muscle up,back,lats,biceps|triceps|shoulders|chest,weighted,0
+3287,Mergulho de cotovelos,elbow dips,upper arms,triceps,chest|shoulders,body weight,0
+3288,Mergulho coreano,korean dips,chest,pectorals,triceps|shoulders,body weight,0
+3289,Mergulho impossível,impossible dips,upper arms,triceps,chest|shoulders,body weight,0
+3290,Barra fixa com um braço com peso,weighted one hand pull up,back,lats,biceps|forearms,weighted,0
+3291,Stalder press,stalder press,upper arms,triceps,shoulders|core,body weight,0
+3292,Elevador,elevator,back,upper back,shoulders|trapezius,body weight,0
+3293,Barra fixa arqueiro,archer pull up,back,lats,biceps|forearms,body weight,0
+3294,Flexão arqueiro,archer push up,chest,pectorals,triceps|shoulders|core,body weight,0
+3295,Front lever (repetições),front lever reps,back,upper back,core|shoulders,body weight,0
+3296,Front lever,front lever,waist,abs,lats|shoulders|forearms,body weight,0
+3297,Back lever,back lever,back,upper back,biceps|forearms|core,body weight,0
+3298,Planche afastada,straddle planche,waist,abs,shoulders|triceps|chest,body weight,0
+3299,Planche completa,full planche,waist,abs,shoulders|chest|triceps,body weight,0
+3300,Planche inclinada (lean),lean planche,waist,abs,shoulders|chest|triceps,body weight,0
+3301,Planche sapo,frog planche,waist,abs,shoulders|chest|triceps,body weight,0
+3302,Parada de mão,handstand,upper arms,triceps,shoulders|core,body weight,0
+3303,Bandeira humana,flag,waist,abs,obliques|shoulders,body weight,0
+3304,Skin the cat,skin the cat,back,upper back,shoulders|core,body weight,0
+3305,Thruster com barra,barbell thruster,shoulders,delts,quadriceps|glutes|hamstrings|core,barbell,0
+3312,Muscle up com peso (na barra),weighted muscle up (on bar),back,lats,biceps|triceps|shoulders|forearms,weighted,0
+3313,Mergulho na barra reta com peso,weighted straight bar dip,chest,pectorals,triceps|shoulders,weighted,0
+3314,Maltese afastado,straddle maltese,waist,abs,shoulders|chest,body weight,0
+3315,Maltese completo,full maltese,waist,abs,shoulders|chest,body weight,0
+3318,Giro 360,swing 360,cardio,cardiovascular system,shoulders|core,body weight,0
+3327,Flexão em prancha completa (planche),full planche push-up,chest,pectorals,shoulders|triceps|core,body weight,0
+3360,Caminhada do urso,bear crawl,cardio,cardiovascular system,core|shoulders|triceps,body weight,0
+3361,Salto do patinador,skater hops,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,body weight,0
+3418,Barra fixa em L,l-pull-up,back,lats,biceps|forearms,body weight,0
+3419,L-sit no chão,l-sit on floor,waist,abs,hip flexors,body weight,0
+3420,V-sit no chão,v-sit on floor,waist,abs,hip flexors,body weight,0
+3433,Batida de pernas de nadador v. 2,swimmer kicks v. 2 (male),upper legs,glutes,hamstrings|quadriceps|calves,body weight,0
+3470,Afundo à frente,forward lunge (male),upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+3523,Ponte de glúteo com as duas pernas no banco,glute bridge two legs on bench (male),upper legs,glutes,hamstrings|core,body weight,0
+3533,Ativação de quadríceps,quads,upper legs,quads,hamstrings|glutes,body weight,0
+3541,Elevação em Y no banco inclinado com halteres,dumbbell incline y-raise,back,upper back,shoulders|rear deltoids,dumbbell,0
+3542,Elevação em T no banco inclinado com halteres,dumbbell incline t-raise,shoulders,delts,traps|rhomboids,dumbbell,0
+3543,Agachamento com salto em queda,bodyweight drop jump squat,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+3544,Prancha lateral inclinada,bodyweight incline side plank,waist,abs,obliques|shoulders,body weight,0
+3545,Supino inclinado alternado com halteres,dumbbell incline alternate press,chest,pectorals,shoulders|triceps,dumbbell,0
+3546,Elevação alternada de ombros sentado com halteres,dumbbell seated alternate shoulder,shoulders,delts,triceps|upper back,dumbbell,0
+3547,Rosca bíceps sentado com desenvolvimento com halteres,dumbbell seated biceps curl to shoulder press,upper arms,biceps,shoulders,dumbbell,0
+3548,Caminhada unilateral com halter acima da cabeça,dumbbell single arm overhead carry,shoulders,delts,traps|core,dumbbell,0
+3552,Pés rápidos v. 2,quick feet v. 2,upper legs,quads,calves|hamstrings,body weight,0
+3560,Rosca martelo alternada com desenvolvimento em pé com halteres,dumbbell standing alternate hammer curl and press,upper arms,biceps,forearms|shoulders,dumbbell,0
+3561,Ponte de glúteo com marcha,glute bridge march,upper legs,glutes,hamstrings|quadriceps,body weight,0
+3562,Ponte de glúteo com barra com as duas pernas no banco,barbell glute bridge two legs on bench (male),upper legs,glutes,hamstrings|core,barbell,0
+3563,Puxada unilateral na polia,cable one arm pulldown,back,lats,biceps|forearms,cable,0
+3582,Afundo com salto,lunge with jump,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+3635,Afundo à frente contralateral com halter,dumbbell contralateral forward lunge,upper legs,glutes,quadriceps|hamstrings|calves,dumbbell,0
+3636,Joelho alto na parede,high knee against wall,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,body weight,0
+3637,Corrida na roda,wheel run,cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3638,Empurrar e correr,push to run,cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3639,Rotação deitado com joelhos flexionados,bent knee lying twist (male),upper legs,glutes,obliques|hip flexors,body weight,0
+3640,Abdominal com toque nos joelhos,knee touch crunch,waist,abs,hip flexors,body weight,0
+3641,Passada ajoelhado com balanço com peso,weighted kneeling step with swing,shoulders,delts,triceps|core,weighted,0
+3642,Afundo com alongamento com peso,weighted stretch lunge,upper legs,glutes,quadriceps|hamstrings|calves,weighted,0
+3643,Agachamento cossaco com peso,weighted cossack squats (male),upper legs,glutes,quadriceps|hamstrings|calves,weighted,0
+3644,Afundo com balanço com peso,weighted lunge with swing,upper legs,glutes,quadriceps|hamstrings|calves,weighted,0
+3645,Ponte unilateral com perna estendida,single leg bridge with outstretched leg,upper legs,glutes,hamstrings|quadriceps,body weight,0
+3655,Afundo caminhando com joelho alto,walking high knees lunge,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,body weight,0
+3656,Corrida de passada curta,short stride run,cardio,cardiovascular system,quadriceps|hamstrings|calves,body weight,0
+3662,Flexão pike para cobra,pike-to-cobra push-up,upper legs,glutes,core|shoulders|triceps,body weight,0
+3663,Prancha invertida com elevação de perna,reverse plank with leg lift,waist,abs,glutes|hamstrings|shoulders,body weight,0
+3664,Prancha lateral com crucifixo inverso com halter,dumbbell side plank with rear fly,back,upper back,shoulders|core,dumbbell,0
+3665,Prancha com pontos de apoio (power point),power point plank,waist,abs,shoulders|triceps|glutes,body weight,0
+3666,Caminhada na esteira inclinada,walking on incline treadmill,cardio,cardiovascular system,quadriceps|hamstrings|calves,leverage machine,0
+3667,Adução de quadril deitado de lado,side lying hip adduction (male),upper legs,adductors,glutes|hamstrings,body weight,0
+3669,Arqueiro em pé,standing archer,back,upper back,shoulders|biceps|forearms,body weight,0
+3670,Abdominal completo declinado com peso,weighted decline sit-up,waist,abs,hip flexors|lower back,weighted,0
+3671,Passo de esqui,ski step,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,body weight,0
+3672,Passo para frente e para trás,back and forth step,cardio,cardiovascular system,quadriceps|hamstrings|glutes|calves,body weight,0
+3679,Abdominal completo com braços cruzados no peito,sit-up with arms on chest,waist,abs,hip flexors,body weight,0
+3697,Face pull ajoelhado na polia,cable kneeling rear delt row (with rope) (male),shoulders,delts,trapezius|rhomboids|biceps,cable,0
+3698,Lagarta (inchworm) v. 2,inchworm v. 2,waist,abs,shoulders|hamstrings,body weight,0
+3699,Toque no ombro,shoulder tap,waist,abs,shoulders|triceps,body weight,0
+3758,Supino em pé na máquina,lever standing chest press,chest,pectorals,shoulders|triceps,leverage machine,0
+3759,Good morning sentado na máquina,lever seated good morning,upper legs,glutes,hamstrings|lower back,leverage machine,0
+3760,Abdominal sentado na máquina v. 2,lever seated crunch v. 2,waist,abs,obliques|hip flexors,leverage machine,0
+3769,Agachamento cruzado (curtsy),curtsey squat,upper legs,glutes,quadriceps|hamstrings|calves,body weight,0
+3785,Flexão de braço inclinada (no caixote),incline push-up (on box),chest,pectorals,triceps|shoulders,body weight,0
+3888,Arranco unilateral com halter,dumbbell one arm snatch,upper legs,glutes,hamstrings|quadriceps|core,dumbbell,0
+5201,Rosca garçom com halter,dumbbell waiter biceps curl,upper arms,biceps,forearms|shoulders,dumbbell,0

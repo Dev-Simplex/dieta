@@ -15,6 +15,7 @@ cd api
 uv sync                              # Python 3.11 + dependências
 uv run python -m app.migrate         # schema, RLS, grupos de substituição
 uv run python ../etl/seed_taco.py    # 597 alimentos da TACO (camada global)
+uv run python ../etl/seed_exercises.py   # 1.322 exercícios (ExerciseDB + complemento)
 uv run pytest -q                     # motor + paridade com a planilha
 uv run uvicorn app.main:app --reload --port 8042   # API em http://127.0.0.1:8042/docs
 ```

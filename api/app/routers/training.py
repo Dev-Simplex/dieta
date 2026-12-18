@@ -178,19 +178,43 @@ def _motor_sets(sets: list[dict[str, Any]]) -> list[WorkoutSet]:
 # ---------------------------------------------------------------- exercícios
 
 
+# Onde a busca de exercício procura: nome (português e inglês), grupo e músculos.
+_ONDE_BUSCAR = (
+    "norm_text(concat_ws(' ', name, name_en, muscle_group, primary_muscle,"
+    " array_to_string(secondary_muscles, ' ')))"
+)
+# A base tem ~1.300 exercícios: a lista não manda todos a cada letra digitada.
+LIMITE_EXERCICIOS = 100
+
+
+def busca_exercicios_sql(q: str | None) -> tuple[str, list[str]]:
+    """Cada palavra precisa aparecer no nome ou num músculo do exercício.
+
+    "rosca halter" acha a rosca alternada com halteres; "peito" e "glúteo" acham os
+    exercícios desses músculos mesmo sem a palavra no nome. Ordem: os meus, depois os
+    comuns de academia, depois os que têm a busca inteira no nome.
+    """
+    palavras = (q or "").split()[:6]
+    sql = "SELECT * FROM exercises WHERE archived_at IS NULL"
+    for i in range(1, len(palavras) + 1):
+        sql += f" AND {_ONDE_BUSCAR} LIKE '%' || norm_text(${i}) || '%'"
+    ordem = ["scope DESC", "is_common DESC"]
+    args = list(palavras)
+    if palavras:
+        args.append(" ".join(palavras))
+        ordem.append(f"name_norm LIKE '%' || norm_text(${len(args)}) || '%' DESC")
+    sql += " ORDER BY " + ", ".join([*ordem, "muscle_group", "name"]) + f" LIMIT {LIMITE_EXERCICIOS}"
+    return sql, args
+
+
 @router.get("/exercises")
 async def list_exercises(
     q: str | None = Query(default=None),
     ctx: Ctx = Depends(get_user_ctx),
 ) -> list[dict[str, Any]]:
     """Os meus primeiro, depois a base — a mesma ordem de camadas dos alimentos."""
+    sql, args = busca_exercicios_sql(q)
     async with user_conn(ctx.user_id, ctx.actor) as conn:
-        sql = "SELECT * FROM exercises WHERE archived_at IS NULL"
-        args: list[Any] = []
-        if q:
-            sql += " AND name_norm LIKE '%' || norm_text($1) || '%'"
-            args.append(q)
-        sql += " ORDER BY scope DESC, muscle_group, name"
         return [exercise_out(r) for r in rows(await conn.fetch(sql, *args))]
 
 
