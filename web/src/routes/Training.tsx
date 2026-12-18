@@ -21,7 +21,9 @@ import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
+import { PainelDescanso } from "../components/Descanso";
 import { Segmented } from "../components/Segmented";
+import { DESCANSO_PADRAO_S, useDescanso } from "../lib/descanso";
 import { IconCheck, IconMinus, IconPlus, IconPlusCircle, IconUndo } from "../lib/icons";
 
 export default function Training() {
@@ -48,6 +50,16 @@ export default function Training() {
     }
   };
 
+  const descanso = useDescanso(abertaId);
+  // o tempo é o do exercício na rotina da sessão; sessão livre ou alvo vazio fica no padrão,
+  // e alvo zero quer dizer "sem descanso"
+  const segundosDeDescanso = (exerciseId: string) => {
+    const rotina = lista.data?.find((r) => r.id === aberta.data?.routine_id);
+    const alvo = rotina?.exercises.find((e) => e.exercise_id === exerciseId)?.target_rest_s;
+    return alvo ?? DESCANSO_PADRAO_S;
+  };
+  const emSessao = !!aberta.data && !aberta.data.ended_at;
+
   const comecar = useMutation({
     mutationFn: (routine_id: string | null) => post<Workout>("/training/workouts", { routine_id }),
     onSuccess: () => {
@@ -60,9 +72,18 @@ export default function Training() {
     <>
       <ScreenHeader title="Treino" sub={aberta.data && !aberta.data.ended_at ? "sessão em andamento" : "rotinas, sessão e recordes"} />
 
-      <main className="mx-auto px-4 pb-36" style={{ maxWidth: 560, marginTop: -14 }}>
+      {/* com o painel de descanso no encaixe, o fim da lista ganha a altura dele (pb-60 = pb-36 + ~96 px) */}
+      <main
+        className={`mx-auto px-4 ${emSessao && descanso.ativo ? "pb-60" : "pb-36"}`}
+        style={{ maxWidth: 560, marginTop: -14 }}
+      >
         {aberta.data && !aberta.data.ended_at ? (
-          <SessaoAoVivo sessao={aberta.data} onMudou={recarrega} />
+          <SessaoAoVivo
+            sessao={aberta.data}
+            onMudou={recarrega}
+            onSerieFeita={(setId, exerciseId) => descanso.iniciar(setId, segundosDeDescanso(exerciseId))}
+            onSerieDesfeita={descanso.cancelarDa}
+          />
         ) : (
           <>
             <section className="card card-pad enter" aria-label="esta semana">
@@ -196,7 +217,16 @@ export default function Training() {
       {actionSlot &&
         createPortal(
           aberta.data && !aberta.data.ended_at ? (
-            <TerminarBotao sessao={aberta.data} onPronto={recarrega} />
+            <div className="grid gap-2">
+              <PainelDescanso d={descanso} />
+              <TerminarBotao
+                sessao={aberta.data}
+                onPronto={() => {
+                  descanso.fechar();
+                  recarrega();
+                }}
+              />
+            </div>
           ) : (
             <button
               className="btn btn-primary"
@@ -267,8 +297,19 @@ function TerminarBotao({ sessao, onPronto }: { sessao: Workout; onPronto: () => 
   );
 }
 
+/** O que a série avisa ao ser marcada ou desmarcada: é daí que nasce o descanso. */
+type AvisosDeSerie = {
+  onSerieFeita: (setId: string, exerciseId: string) => void;
+  onSerieDesfeita: (setId: string) => void;
+};
+
 /** A sessão em andamento: um cartão por exercício, a série de hoje e a da última vez. */
-function SessaoAoVivo({ sessao, onMudou }: { sessao: Workout; onMudou: () => void }) {
+function SessaoAoVivo({
+  sessao,
+  onMudou,
+  onSerieFeita,
+  onSerieDesfeita,
+}: { sessao: Workout; onMudou: () => void } & AvisosDeSerie) {
   const [incluir, setIncluir] = useState(false);
 
   return (
@@ -291,7 +332,14 @@ function SessaoAoVivo({ sessao, onMudou }: { sessao: Workout; onMudou: () => voi
       </section>
 
       {sessao.exercises.map((e) => (
-        <ExercicioCard key={e.exercise_id} workoutId={sessao.id} bloco={e} onMudou={onMudou} />
+        <ExercicioCard
+          key={e.exercise_id}
+          workoutId={sessao.id}
+          bloco={e}
+          onMudou={onMudou}
+          onSerieFeita={onSerieFeita}
+          onSerieDesfeita={onSerieDesfeita}
+        />
       ))}
 
       <button className="btn mt-4" style={{ width: "100%", minHeight: 48 }} onClick={() => setIncluir(true)}>
@@ -317,11 +365,13 @@ function ExercicioCard({
   workoutId,
   bloco,
   onMudou,
+  onSerieFeita,
+  onSerieDesfeita,
 }: {
   workoutId: string;
   bloco: WorkoutExercise;
   onMudou: () => void;
-}) {
+} & AvisosDeSerie) {
   // série nova nasce com o que a última tinha: na academia se repete a carga e se
   // muda uma coisa de cada vez
   const ultima = bloco.sets[bloco.sets.length - 1];
@@ -380,6 +430,8 @@ function ExercicioCard({
             serie={s}
             anterior={bloco.previous?.sets[i] ?? null}
             onMudou={onMudou}
+            onFeita={() => onSerieFeita(s.id, bloco.exercise_id)}
+            onDesfeita={() => onSerieDesfeita(s.id)}
           />
         ))}
       </div>
@@ -404,10 +456,14 @@ function SerieLinha({
   serie,
   anterior,
   onMudou,
+  onFeita,
+  onDesfeita,
 }: {
   serie: WorkoutSet;
   anterior: WorkoutSet | null;
   onMudou: () => void;
+  onFeita: () => void;
+  onDesfeita: () => void;
 }) {
   const [reps, setReps] = useState(serie.reps ?? 0);
   const [carga, setCarga] = useState(serie.load_kg ?? 0);
@@ -426,7 +482,21 @@ function SerieLinha({
   });
 
   const recordes = serie.records ?? [];
-  const marcar = () => salvar.mutate({ done: !serie.done, reps, load_kg: carga });
+  // o descanso começa no toque, não na resposta do servidor: com sinal ruim na academia, esperar
+  // a resposta comeria segundos do descanso; se o servidor recusar, o descanso é desfeito
+  const marcar = () => {
+    const feita = !serie.done;
+    if (feita) onFeita();
+    else onDesfeita();
+    salvar.mutate(
+      { done: feita, reps, load_kg: carga },
+      {
+        onError: () => {
+          if (feita) onDesfeita();
+        },
+      },
+    );
+  };
 
   return (
     <div
@@ -466,7 +536,11 @@ function SerieLinha({
         aria-label={serie.done ? `desfazer série ${serie.set_no}` : `marcar série ${serie.set_no} como feita`}
         disabled={salvar.isPending}
         onClick={marcar}
-        onDoubleClick={() => remover.mutate()}
+        onDoubleClick={() => {
+          // série apagada não deixa descanso órfão
+          onDesfeita();
+          remover.mutate();
+        }}
         style={{
           width: 40,
           height: 40,

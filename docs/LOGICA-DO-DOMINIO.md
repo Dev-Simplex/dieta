@@ -112,6 +112,9 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 - Busca de exercício: cada palavra precisa aparecer no nome (português ou inglês), no grupo ou num músculo, sem
   acento e sem caixa. Ordem: os da pessoa, os comuns, os que têm a busca inteira no nome. Quando o assistente
   registra "supino 4x8 60", vale o exercício da pessoa, depois o comum, depois o de nome mais curto.
+- Descanso entre séries: começa ao marcar a série; o tempo é o `target_rest_s` do exercício na rotina da sessão, 90 s
+  sem rotina ou sem alvo, e alvo 0 é sem descanso. +15 s soma ao que falta. O relógio é do app
+  (`web/src/lib/descanso.ts`), não do motor.
 
 ## 4. O que a IA (Hermes) pode e não pode
 
