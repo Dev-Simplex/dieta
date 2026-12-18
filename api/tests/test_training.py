@@ -6,7 +6,9 @@ from app.motor import (
     ProgressionRule,
     WorkoutSet,
     best_sets,
+    brzycki_1rm,
     epley_1rm,
+    session_records,
     session_volume,
     suggest_progression,
     volume_by_muscle,
@@ -24,6 +26,16 @@ def test_epley():
     assert epley_1rm(D("60"), 8) == D("76")
     with pytest.raises(ValueError):
         epley_1rm(D("60"), 0)
+
+
+def test_brzycki():
+    assert brzycki_1rm(D("100"), 10).quantize(D("0.1")) == D("133.3")  # 100 × 36 ÷ 27
+    assert brzycki_1rm(D("100"), 1) == D("100")
+    assert brzycki_1rm(D("100"), 36) == D("3600")  # 37 − 36 = 1: ainda dentro do domínio
+    assert brzycki_1rm(D("100"), 37) is None
+    assert brzycki_1rm(D("100"), 50) is None
+    with pytest.raises(ValueError):
+        brzycki_1rm(D("100"), 0)
 
 
 def test_volume_ignores_warmup_and_undone():
@@ -98,3 +110,89 @@ def test_progression_ignores_warmup_and_undone_sets():
     sets = [s("supino", 1, 10, 20, is_warmup=True), *feitas(2, 10, 60), s("supino", 4, 3, 90, done=False)]
     sug = suggest_progression(regra, sets)
     assert (sug.action, sug.load_kg) == ("add_load", D("62.5"))
+
+
+# ---- recordes por série (issue #2) -------------------------------------------------------------
+
+
+def test_records_beats_everything():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 1, 8, "82.5")]
+    assert session_records(antes, agora) == [("load", "one_rm", "volume")]
+
+
+def test_records_only_volume():
+    # antes 80×8: 640 de volume, 1RM 101,3; agora 70×10: 700 de volume, 1RM 93,3
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 1, 10, 70)]
+    assert session_records(antes, agora) == [("volume",)]
+
+
+def test_records_tie_is_not_a_record():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 1, 8, 80)]
+    assert session_records(antes, agora) == [()]
+
+
+def test_records_first_time_has_no_badge():
+    assert session_records([], [s("supino", 1, 8, 80)]) == [()]
+    # histórico só de outro exercício também não conta
+    assert session_records([s("remada", 1, 8, 60)], [s("supino", 1, 8, 80)]) == [()]
+
+
+def test_records_two_beat_only_the_best_gets_the_badge():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 1, 8, "82.5"), s("supino", 2, 8, 85)]
+    assert session_records(antes, agora) == [(), ("load", "one_rm", "volume")]
+
+
+def test_records_badge_migrates_to_the_better_later_set():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 1, 8, 85), s("supino", 2, 8, 90)]
+    assert session_records(antes, agora) == [(), ("load", "one_rm", "volume")]
+
+
+def test_records_tie_inside_session_keeps_lowest_set_no():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 2, 8, 85), s("supino", 1, 8, 85)]
+    assert session_records(antes, agora) == [(), ("load", "one_rm", "volume")]
+    agora = [s("supino", 1, 8, 85), s("supino", 2, 8, 85)]
+    assert session_records(antes, agora) == [("load", "one_rm", "volume"), ()]
+
+
+def test_records_types_can_go_to_different_sets():
+    # série 1: mais carga (90×5: volume 450, 1RM 105); série 2: mais volume (70×12: 840, 1RM 98)
+    antes = [s("supino", 1, 8, 80)]  # carga 80, 1RM 101,3, volume 640
+    agora = [s("supino", 1, 5, 90), s("supino", 2, 12, 70)]
+    assert session_records(antes, agora) == [("load", "one_rm"), ("volume",)]
+
+
+def test_records_ignore_warmup_and_undone_sets():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [
+        s("supino", 1, 8, 100, is_warmup=True),
+        s("supino", 2, 8, 100, done=False),
+        s("supino", 3, 8, 82),
+    ]
+    assert session_records(antes, agora) == [(), (), ("load", "one_rm", "volume")]
+
+
+def test_records_previous_warmup_and_undone_do_not_set_the_mark():
+    antes = [s("supino", 1, 8, 200, is_warmup=True), s("supino", 2, 8, 200, done=False), s("supino", 3, 8, 80)]
+    assert session_records(antes, [s("supino", 1, 8, 82)]) == [("load", "one_rm", "volume")]
+    # sem nenhuma série válida antes, é a primeira vez
+    assert session_records(antes[:2], [s("supino", 1, 8, 82)]) == [()]
+
+
+def test_records_zero_load_or_reps_do_not_count():
+    antes = [s("supino", 1, 8, 80)]
+    agora = [s("supino", 1, 0, 100), s("supino", 2, 8, 0), WorkoutSet("supino", 3, reps=8, load_kg=None)]
+    assert session_records(antes, agora) == [(), (), ()]
+    # carga 0 no histórico não cria marca: a primeira série com carga é a primeira vez
+    assert session_records([s("barra", 1, 10, 0)], [s("barra", 1, 10, 5)]) == [()]
+
+
+def test_records_are_per_exercise():
+    antes = [s("supino", 1, 8, 80), s("remada", 1, 8, 60)]
+    agora = [s("supino", 1, 8, 80), s("remada", 1, 8, 62)]
+    assert session_records(antes, agora) == [(), ("load", "one_rm", "volume")]
