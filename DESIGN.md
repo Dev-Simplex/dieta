@@ -659,7 +659,9 @@ visto em `--ok` para presença, X em `--over` para falta, círculo contornado pa
 e vazio para descanso. Cor nunca é a única pista; o nome do estado entra no rótulo acessível
 e no detalhe da data. Um anel coral indica hoje; o contorno de foco continua visível.
 
-O detalhe do dia abre dentro do mesmo cartão, sem folha sobre folha: permite marcar presença
+O detalhe do dia abre dentro do mesmo cartão, sem folha sobre folha. Legenda e detalhe mostram
+ícone e texto para cada estado: "fui" em verde, "não fui" em vermelho, planejado e descanso
+neutros; ajustes pontuais avisam que não alteram a semana. O detalhe permite marcar presença
 manualmente, ajustar um dia futuro do plano e voltar ao plano semanal. Os dias habituais
 aparecem em sete botões de seleção no próprio cartão. A primeira ação da tela continua sendo
 começar o treino, por isso o calendário vem depois das rotinas.

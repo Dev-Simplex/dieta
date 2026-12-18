@@ -7,7 +7,19 @@ import { IconCheck, IconChevronLeft, IconChevronRight, IconClose } from "../lib/
 
 const weekdays = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 const weekdaysLong = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
-const statusLabel = { done: "foi", missed: "faltou", pending: "planejado", rest: "descanso" };
+const statusLabel = { done: "fui", missed: "não fui", pending: "planejado", rest: "descanso" };
+
+function StatusBadge({ status }: { status: TrainingCalendarDay["status"] }) {
+  return (
+    <span className={`training-calendar-status is-${status}`}>
+      {status === "done" && <IconCheck size={15} />}
+      {status === "missed" && <IconClose size={15} />}
+      {status === "pending" && <span className="training-calendar-pending-mark" aria-hidden="true" />}
+      {status === "rest" && <span aria-hidden="true">–</span>}
+      {statusLabel[status]}
+    </span>
+  );
+}
 
 function dateLabel(value: string) {
   return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(new Date(`${value}T12:00:00`));
@@ -45,7 +57,11 @@ export function TrainingCalendar() {
   };
   const saveSchedule = useMutation({
     mutationFn: () => put<TrainingSchedule>("/training/calendar/schedule", { weekdays: draftWeekdays }),
-    onSuccess: () => { refresh(); setEditingSchedule(false); },
+    onSuccess: (saved) => {
+      qc.setQueryData(["training-calendar-schedule"], saved);
+      refresh();
+      setEditingSchedule(false);
+    },
   });
   const markAttendance = useMutation({
     mutationFn: ({ day, attended }: { day: string; attended: boolean }) =>
@@ -81,7 +97,7 @@ export function TrainingCalendar() {
       <div className="card-pad">
         <div className="flex items-center justify-between gap-3">
           <h2 style={{ fontSize: 17, fontWeight: 800 }}>Calendário de treinos</h2>
-          <button className="btn btn-sm" type="button" onClick={() => {
+          <button className="btn btn-sm" type="button" disabled={schedule.isPending} onClick={() => {
             if (!editingSchedule) setDraftWeekdays(schedule.data?.weekdays ?? []);
             setEditingSchedule(!editingSchedule);
           }}>
@@ -182,15 +198,26 @@ export function TrainingCalendar() {
                 </button>
               ))}
             </div>
-            <p className="training-calendar-legend">✓ Foi · × Faltou · círculo: planejado · vazio: descanso</p>
+            <div className="training-calendar-legend" aria-label="legenda do calendário">
+              <StatusBadge status="done" />
+              <StatusBadge status="missed" />
+              <StatusBadge status="pending" />
+              <StatusBadge status="rest" />
+            </div>
             {selected && (
               <div className="training-calendar-detail">
-                <strong>{dateLabel(selected.date)} · {statusLabel[selected.status]}</strong>
+                <div className="training-calendar-detail-header">
+                  <strong>{dateLabel(selected.date)}</strong>
+                  <StatusBadge status={selected.status} />
+                </div>
                 {selected.workout && <p>Treino concluído registrado neste dia.</p>}
+                {selected.overridden && (
+                  <p>{selected.planned ? "Planejado só para este dia" : "Descanso só para este dia"}; seus dias da semana não mudam.</p>
+                )}
                 {selected.date <= calendar.data.today && !selected.workout && (
                   <button type="button" className="btn btn-sm" disabled={busy}
                     onClick={() => markAttendance.mutate({ day: selected.date, attended: !selected.manual })}>
-                    {selected.manual ? "Desfazer presença" : "Marcar que fui"}
+                    {selected.manual ? "Desfazer presença" : "✓ Marcar que fui"}
                   </button>
                 )}
                 {selected.date >= calendar.data.today && (

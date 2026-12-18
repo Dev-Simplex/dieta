@@ -453,6 +453,36 @@ h3 {
   font-weight: 600;
   color: var(--ink-2);
 }
+.training-calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.training-calendar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.training-calendar-status.is-done {
+  background: color-mix(in srgb, var(--ok) 14%, var(--card));
+  color: var(--ok);
+}
+.training-calendar-status.is-missed {
+  background: var(--over-wash);
+  color: var(--over);
+}
+.training-calendar-status svg {
+  flex: 0 0 auto;
+}
 .training-calendar-schedule {
   display: grid;
   gap: 10px;
@@ -572,6 +602,12 @@ h3 {
 .training-calendar-detail p {
   margin: 0;
   color: var(--ink-2);
+}
+.training-calendar-detail-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .training-calendar-detail-actions {
   display: flex;
