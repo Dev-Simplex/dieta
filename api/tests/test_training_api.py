@@ -454,3 +454,23 @@ async def test_busca_de_exercicio_acha_por_nome_e_por_musculo(client):
     # pelo nome original em inglês
     assert "Supino reto com barra" in await busca("barbell bench press")
     assert len(await busca("")) <= 100
+
+
+async def test_exercicio_leva_a_chave_do_catalogo_ate_o_desenho(client):
+    """A tela liga o desenho do movimento pelo `external_id`: ele vem na lista e no bloco da sessão
+    para o exercício do catálogo, e vem nulo para o exercício que a pessoa criou."""
+    _email, _tok, auth = await nova_conta(client)
+    supino = (await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)).json()[0]
+    assert supino["name"] == "Supino reto com barra"
+    assert supino["external_id"] == "0025"
+
+    r = await client.post("/training/exercises", headers=auth, json={"name": "Supino caseiro no banco de madeira"})
+    assert r.status_code == 201, r.text
+    meu = r.json()
+    assert meu["external_id"] is None
+    na_lista = (await client.get("/training/exercises", params={"q": "supino caseiro"}, headers=auth)).json()
+    assert [(e["id"], e["external_id"]) for e in na_lista if e["id"] == meu["id"]] == [(meu["id"], None)]
+
+    w = await _sessao(client, auth, datetime.date.today(), [(supino["id"], 8, 60), (meu["id"], 10, 20)])
+    chaves = {b["exercise_id"]: b["external_id"] for b in w["exercises"]}
+    assert chaves == {supino["id"]: "0025", meu["id"]: None}

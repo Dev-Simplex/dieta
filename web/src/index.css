@@ -946,6 +946,60 @@ h3 {
   }
 }
 
+/* movimento do exercício: dois desenhos (começo e fim) em máscara, pintados com a tinta do tema.
+   A troca é por opacidade, nunca por tamanho (a regra do que não se anima). Toca 3 vezes (~4 s) quando
+   aparece e para no 1º desenho (WCAG 2.2.2); volta a tocar enquanto o ponteiro ou o foco está na linha
+   da lista ou no cartão da sessão (a contagem vira infinita sem reiniciar a animação). */
+.movimento {
+  position: relative;
+  display: block;
+  flex: none;
+}
+.movimento-fase {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  animation: movimento-a 1.4s steps(1, end) 3;
+}
+.movimento-fase-2 {
+  opacity: 0;
+  animation-name: movimento-b;
+}
+.food-row:is(:hover, :focus-visible, :focus-within) .movimento-fase,
+.movimento-alvo:hover .movimento-fase {
+  animation-iteration-count: infinite;
+}
+@keyframes movimento-a {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes movimento-b {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .movimento-fase {
+    animation: none;
+  }
+  .movimento-fase-2 {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

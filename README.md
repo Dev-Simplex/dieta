@@ -20,6 +20,10 @@ uv run pytest -q                     # motor + paridade com a planilha
 uv run uvicorn app.main:app --reload --port 8042   # API em http://127.0.0.1:8042/docs
 ```
 
+Os desenhos de movimento dos exercícios (`web/public/exercicios/`, Everkinetic, CC BY-SA 4.0) já vêm no
+repositório. Para gerá-los de novo a partir de `etl/everkinetic/mapa.csv`: `python3 etl/build_everkinetic.py`
+(precisa de rede; ver o docstring do script e o `NOTICE.md`).
+
 Web (PWA mobile-first) em outra aba do terminal, com a API no ar:
 
 ```bash

@@ -238,6 +238,8 @@ export type Exercise = {
   muscle_group: string | null;
   equipment: string | null;
   kind: "strength" | "cardio" | "mobility";
+  /** chave do catálogo; os exercícios da pessoa não têm */
+  external_id: string | null;
 };
 export type ProgressionKind = "none" | "linear" | "double" | "triple";
 export type ProgressionSuggestion = {
@@ -292,6 +294,7 @@ export type WorkoutExercise = {
   name: string;
   muscle_group: string | null;
   kind: Exercise["kind"];
+  external_id: string | null;
   sets: WorkoutSet[];
   previous: { date: string; sets: WorkoutSet[] } | null;
   progression: ProgressionSuggestion | null;

@@ -120,6 +120,8 @@ def exercise_out(r: dict[str, Any]) -> dict[str, Any]:
         "muscle_group": r["muscle_group"],
         "equipment": r["equipment"],
         "kind": r["kind"],
+        # a chave do catálogo, que a tela liga ao desenho do movimento; a da pessoa não tem
+        "external_id": r.get("external_id"),
     }
 
 
@@ -371,8 +373,8 @@ async def archive_routine(routine_id: str, ctx: Ctx = Depends(get_user_ctx)) -> 
 async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> dict[str, Any]:
     sets = rows(
         await conn.fetch(
-            "SELECT s.*, e.name, e.muscle_group, e.kind FROM workout_sets s"
-            " JOIN exercises e ON e.id = s.exercise_id"
+            "SELECT s.*, e.name, e.muscle_group, e.kind, e.external_id AS exercise_external_id"
+            " FROM workout_sets s JOIN exercises e ON e.id = s.exercise_id"
             " WHERE s.workout_id = $1 ORDER BY e.name, s.set_no",
             w["id"],
         )
@@ -414,6 +416,7 @@ async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> d
                 "name": s["name"],
                 "muscle_group": s["muscle_group"],
                 "kind": s["kind"],
+                "external_id": s["exercise_external_id"],
                 "sets": [],
                 "previous": None,
                 "progression": None,

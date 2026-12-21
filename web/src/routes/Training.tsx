@@ -24,6 +24,8 @@ import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
 import { PainelDescanso } from "../components/Descanso";
 import { Segmented } from "../components/Segmented";
+import { Movimento } from "../components/Movimento";
+import { temDesenho } from "../lib/movimento";
 import { DESCANSO_PADRAO_S, useDescanso } from "../lib/descanso";
 import { IconCheck, IconMinus, IconPlus, IconPlusCircle, IconUndo } from "../lib/icons";
 
@@ -393,24 +395,29 @@ function ExercicioCard({
   });
 
   return (
-    <section className="card mt-4 enter" aria-label={bloco.name}>
+    <section className="card mt-4 enter movimento-alvo" aria-label={bloco.name}>
       <div className="card-pad" style={{ paddingBottom: 6 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 800 }}>{bloco.name}</h2>
-        <p className="food-sub" style={{ paddingTop: 2 }}>
-          {bloco.previous ? (
-            <>
-              última vez em <span className="num">{dayMonth(bloco.previous.date)}</span>:{" "}
-              <span className="num">
-                {bloco.previous.sets
-                  .filter((s) => s.done)
-                  .map((s) => `${s.reps ?? "—"}×${fmtNum(s.load_kg, 1)}`)
-                  .join(" · ") || "—"}
-              </span>
-            </>
-          ) : (
-            "primeira vez com este exercício"
-          )}
-        </p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 style={{ fontSize: 17, fontWeight: 800 }}>{bloco.name}</h2>
+            <p className="food-sub" style={{ paddingTop: 2 }}>
+              {bloco.previous ? (
+                <>
+                  última vez em <span className="num">{dayMonth(bloco.previous.date)}</span>:{" "}
+                  <span className="num">
+                    {bloco.previous.sets
+                      .filter((s) => s.done)
+                      .map((s) => `${s.reps ?? "—"}×${fmtNum(s.load_kg, 1)}`)
+                      .join(" · ") || "—"}
+                  </span>
+                </>
+              ) : (
+                "primeira vez com este exercício"
+              )}
+            </p>
+          </div>
+          <Movimento externalId={bloco.external_id} tamanho={72} />
+        </div>
         {bloco.progression && bloco.progression.kind !== "none" && (
           <div className="mt-2" style={{ background: "var(--brand-wash)", borderRadius: 12, padding: "8px 11px" }}>
             <div className="flex items-baseline justify-between gap-2">
@@ -614,8 +621,22 @@ function EscolherExercicio({
                 {[e.muscle_group, e.equipment].filter(Boolean).join(" · ")}
               </span>
             </span>
+            <Movimento externalId={e.external_id} />
           </button>
         ))}
+        {lista.data?.some((e) => temDesenho(e.external_id)) && (
+          <p className="food-sub" style={{ paddingTop: 12, textAlign: "center" }}>
+            Desenhos: Everkinetic (Greg Priday) ·{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--brand-on-card)", textDecoration: "underline" }}
+            >
+              CC BY-SA 4.0
+            </a>
+          </p>
+        )}
       </div>
     </Sheet>
   );
