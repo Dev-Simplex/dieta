@@ -52,16 +52,17 @@ def so_o_traco(svg: str) -> str:
     """Tira o fundo branco e deixa só o traço, em preto, pronto para máscara CSS.
 
     O desenho original tem dois grupos: o branco (o fundo e o miolo da figura) e um escuro, que é o
-    traço (`#333` em uns, `#2e2e2c` em outros). O branco sai; o escuro vira preto.
+    traço (`#333` em uns, `#2e2e2c` em outros, às vezes em dois grupos). O branco sai; o escuro vira preto.
     """
     vb = _VIEWBOX.search(svg)
     grupos = [g for g in _GRUPO.finditer(svg) if g.group(1).lower() not in _BRANCOS]
-    if not vb or len(grupos) != 1:
-        raise ValueError("SVG fora do formato esperado (viewBox e um só grupo de traço)")
+    if not vb or not grupos:
+        raise ValueError("SVG fora do formato esperado (viewBox e ao menos um grupo de traço)")
     w, h = vb.group(1), vb.group(2)
+    traco = "".join(g.group(2) for g in grupos)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-        f'<g fill="#000">{grupos[0].group(2)}</g></svg>\n'
+        f'<g fill="#000">{traco}</g></svg>\n'
     )
 
 

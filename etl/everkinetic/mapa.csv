@@ -1,61 +1,209 @@
 external_id,everkinetic_id,titulo
 0003,0284,Air Bike
+0024,0139,Front Squat to Bench with Barbells
 0025,0042,Bench Press: Barbell
+0026,0133,Squats: Barbell (to Bench)
 0030,0049,Bench Press: Barbell (Close Grip)
 0031,0211,Biceps Curl: Barbell
 0032,0099,Dead Lifts: Barbell
 0033,0051,Bench Press: Barbell (Decline)
+0035,0168,Decline Close Grip Bench to Skull Crusher
+0036,0083,"Bench Press: Barbell (Decline, Wide Grip)"
+0037,0064,Wide Grip Decline Barbell Pullover
+0038,0222,Drag Curl with Barbell
 0040,0058,Barbell Front Raise and Pullover
+0042,0138,Front Squat with Barbell
 0043,0122,Barbell Squat
+0044,0101,Good Mornings: Barbell
 0046,0125,Hack Squat: Barbell
 0047,0043,Bench Press: Barbell (Incline)
+0051,0141,Jefferson Squats: Barbell
+0052,0175,JM Press
+0054,0114,Lunges: Barbell
 0060,0183,Lying Triceps Press with Barbell
+0063,0146,Narrow Stance Squat with Barbell
+0065,0070,One Arm Barbell Floor Press
+0066,0150,Dead Lift: Barbell (One Arm Side)
+0067,0148,One Arm Snatch with Barbell
+0068,0132,Single Leg Squat with Barbell
+0069,0151,Overhead Squat with Barbell
 0070,0239,Preacher Curl: Barbell
+0072,0215,Lying Incline Curl with Barbell
+0076,0028,Rear Deltoid Row Barbell
+0077,0128,Lunges: Barbell (Rear)
+0078,0128,Lunges: Barbell (Rear)
+0088,0272,Seated Calf Raise with Barbell
+0089,0242,Seated Close Grip Concentration Curls with Barbell
 0091,0004,Seated Military Press
 0092,0193,"Triceps Extension: Barbell (Seated, Overhead)"
+0095,0030,Barbell Shrugs
+0101,0154,Speed Squats: Barbell
+0103,0285,Ab Rollout with Barbell
+0106,0219,Close Grip Standing Biceps Curls with Barbell
+0108,0281,Standing Barbell Calf Raise
 0109,0201,"Triceps Extension: Barbell (Standing, Overhead)"
+0111,0278,Rocking Standing Calf Raise with Barbell
+0113,0250,Wide Grip Standing Biceps Curl with Barbell
+0114,0134,Step Ups: Barbell
 0116,0118,Romanian Dead Lift
+0118,0026,Reverse Grips Bent Over Barbell Rows
+0119,0014,Upright Barbell Rows
+0120,0014,Upright Barbell Rows
+0121,0014,Upright Barbell Rows
+0122,0082,Bench Press: Barbell (Wide Grip)
+0124,0160,Wide Stance Squat with Barbell
+0152,0176,Kneeling Triceps Concentration Extension with Cable
+0162,0008,Front Cable Raises
+0165,0216,Hammer Curls with Rope and Cable
+0168,0135,Hip Adduction
+0171,0060,Incline Cable Fly's
+0172,0163,Incline Pushdown with Cable
 0173,0164,Triceps Extension: Cable (Incline)
 0176,0177,Triceps Extension: Cable (Kneeling)
 0180,0025,Seated Cable Rows
+0182,0233,Lying Close Grip Biceps Curls with Cable
+0185,0057,Flat Bench Cable Flys
+0190,0247,Standing One Arm Bicep Curl with Cable
 0195,0217,Preacher Curl: Cable
 0200,0206,Triceps Pushdown: Cable (Rope)
 0201,0205,Triceps Pushdown: Cable
+0207,0189,Reverse Grip Triceps Pushdown
+0212,0288,Seated Ab Crunch with Cable
+0215,0035,Seated Rear Lateral Cable Raise
+0220,0009,Shoulder Shrugs: Cable
 0227,0048,Cable Crossover
 0238,0092,Straight Arm Push Down
+0241,0207,Triceps Pushdown: Cable (V-Bar)
 0245,0093,Pull Down: Underhand
+0246,0015,Upright Cable Row
+0251,0054,Chest Dips
+0253,0090,Narrow Parallel Grip Chin-ups
+0259,0188,Close Triceps Pushup
 0262,0289,Cross Body Crunch
+0271,0295,Stability Ball Abdominal Crunch
 0274,0291,Crunches
 0277,0292,Decline Crunch
+0279,0075,Push Up: Bench (Feet Elevated)
+0284,0275,Donkey Calf Raises
 0285,0223,Alternating Bicep Curl with Dumbbell
 0289,0055,Bench Press: Dumbbell
+0291,0136,Squats: Dumbbells (to Bench)
 0294,0224,Biceps Curl: Dumbbell
+0297,0220,Concentration Curls with Dumbbell
+0298,0221,Cross Body Hammer Curl with Dumbbell
+0300,0107,Dead Lifts: Dumbbell
 0301,0052,Bench Press: Dumbbell (Decline)
+0302,0053,Decline Dumbbell Fly's
 0306,0169,Triceps Extension: Dumbbell (Decline)
 0308,0056,Dumbbell Flys
 0310,0033,Front Dumbbell Raise
 0313,0227,Biceps Curl: Dumbbell (Hammer)
 0314,0061,Bench Press: Dumbbell (Incline)
+0319,0062,Incline Dumbbell Fly's
+0321,0059,"Bench Press: Dumbbell (Incline, Hammer Grip)"
+0322,0231,Incline Inner Biceps Curl with Dumbbell
 0330,0209,Triceps Extension: Dumbbell (Incline)
 0334,0018,Lateral Dumbbell Raises
 0336,0115,Lunges: Dumbbell
+0337,0182,"Triceps Extension: Dumbbell (Lying, Across Face)"
+0342,0068,Bench Press: Dumbbell (One Arm)
+0343,0068,Bench Press: Dumbbell (One Arm)
+0344,0186,"Triceps Extension: Dumbbell (Single Arm, Pronated)"
+0345,0037,Lying One Arm Rear Lateral Raise
+0346,0187,"Triceps Extension: Dumbbell (Single Arm, Supinated)"
+0348,0023,Lying Rear Lateral Raise
+0350,0235,Lying Supine Biceps Curl with Dumbbell
 0351,0181,Triceps Extension: Dumbbell (Lying)
+0353,0258,One Arm Bicep Concentration on Stability Ball with Dumbbell
+0354,0204,Triceps Kickback with Dumbbell
+0360,0038,One Arm Dumbbell Shoulder Press
+0361,0038,One Arm Dumbbell Shoulder Press
 0363,0039,Upright Row: Dumbbell (One Arm)
+0370,0240,Preacher Curl: Dumbbell (Hammer)
+0374,0225,Prone Incline Biceps Curl with Dumbbell
+0379,0032,Bent Over Rear Deltoid Raise With Head On Bench
+0381,0129,Lunges: Dumbbell (Rear)
+0390,0255,Biceps Curl: Stability Ball with Dumbbell (seated)
+0400,0276,Seated One Leg Calf Raise with Dumbbell
 0406,0005,Shoulder Shrugs: Dumbbell
+0407,0294,Side Bend with Dumbbell
+0413,0130,Squats: Dumbbells
+0422,0248,Standing One Arm Curl Over Incline Bench with Dumbbell
 0430,0198,Triceps Extension: Dumbbell (Standing)
+0431,0137,Step Ups: Dumbbell
+0433,0079,Straight Arm Dumbbell Pullover
+0436,0203,Tate Press with Dumbbell
 0437,0016,Upright Row: Dumbbell
+0439,0251,Zottman Curl with Dumbbells
+0446,0218,Close Grip EZ Bar Curl with Barbell
+0447,0226,EZ Bar Curl with Barbell
+0484,0287,Bent Knee Hip Raise
+0488,0103,Hyperextensions
+0499,0086,Body Row
+0575,0253,Biceps Curl: Machine
 0585,0142,Leg Extensions
 0586,0117,Lying Leg Curl Machine
+0591,0171,Triceps Dips: Machine
+0592,0236,Preacher Curl: Machine
 0594,0279,Seated Calf Raise using Machine
 0597,0156,Thigh Abductor
 0598,0157,Thigh Adductor
 0599,0119,Seated Leg Curl
 0605,0282,Standing Calf Raises using Machine
 0606,0029,T-Bar Rows
+0607,0210,Triceps Extension: Machine
+0620,0021,Flat Bench Leg Raises
+0650,0296,Exercise Ball Pull In
 0652,0087,Pull Ups
 0653,0069,Push Up: Bosu Ball
 0662,0077,Push Up: Body Weight
+0705,0113,Side Plank
 0739,0127,Leg Press
+0743,0123,Hack Squat: Machine
+0744,0144,Lying Squat
+0748,0078,Bench Press: Smith Machine
+0751,0195,Bench Press: Smith Machine (Close Grip)
+0752,0100,Dead Lifts: Smith Machine
+0755,0126,Smith Machine Hack Squat
+0757,0081,Bench Press: Smith Machine (Incline)
+0762,0022,Smith Machine Rear Deltoid Row
+0763,0280,Smith Machine Reverse Calf Raises
+0767,0041,Shoulder Shrugs: Smith Machine
 0770,0124,Squats: Smith Machine
+0775,0013,Upright Row: Smith Machine
+0812,0162,Bench Dips
+0847,0267,Medicine Ball Biceps Curl on Stability Ball
+0850,0208,Weighted Ball Side Bend
+0851,0158,Weighted Sissy Squat with Weight Plate
+0868,0212,Standing Biceps Curl with Cable
+0872,0287,Bent Knee Hip Raise
+0968,0261,Quick Alternating Biceps Curls with Band
+0993,0020,Back Fly's with Exercise Band
+1004,0155,Squats: Exercise Bands
+1285,0071,One Arm Flat Bench Fly’s
+1300,0085,Decline Chest Press
+1314,0104,Back Extension on Stability Ball
+1316,0045,Bent Arm Pullover
 1368,0270,Ankle Circles
+1372,0281,Standing Barbell Calf Raise
+1391,0273,Calves Press on Leg Machine
+1629,0250,Wide Grip Standing Biceps Curl with Barbell
+1634,0232,Lying Bicep Cable Curl
+1636,0238,Overhead Curl with Cable
+1652,0263,Biceps Curl: Stability Ball with Dumbbell (leg raised)
+1653,0268,Stork Stance Bicep Curl with Dumbbells
+1654,0257,Biceps Curl: Dumbbell (Reverse)
+1655,0256,Biceps Curl: Squat with Dumbbell
+1656,0269,Biceps Curl: V-Sit on Dome with Dumbbells
+1657,0221,Cross Body Hammer Curl with Dumbbell
+1658,0265,Forward Lunge with Bicep Curl using Dumbbell
+1661,0235,Lying Supine Biceps Curl with Dumbbell
+1677,0243,Seated Bicep Curl with Dumbbell
+1680,0248,Standing One Arm Curl Over Incline Bench with Dumbbell
+1684,0266,"Step Up: Dumbbell (Bicep Curl, Single Leg Balance)"
+1740,0196,"Triceps Extension: Dumbbell (Bent-Over, One Arm)"
+1741,0197,"Triceps Extension: Dumbbell (Bent-Over, Two Arm)"
+2186,0170,Triceps Extension: EZ Bar Barbell (Decline)
 2294,0252,Preacher Curl: Dumbbell (Zottman)
+2616,0096,Pull Down: V Bar
+3013,0109,Bridging
