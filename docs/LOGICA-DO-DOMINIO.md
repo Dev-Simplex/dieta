@@ -109,6 +109,7 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 - Frequência da semana, do mês e do ano conta datas distintas com presença já encerradas. A aderência compara dias
   planejados já encerrados com os cumpridos. Treinos repetidos na mesma data contam como uma ida.
   O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
+  O registro rápido pelo agente ("supino 4x8 60", `POST /agent/workout`) também data a sessão no dia da pessoa.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
 - 1RM estimado (Brzycki): `carga × 36 ÷ (37 − reps)`; com 1 rep é a própria carga e, com 37 reps ou mais, não há estimativa. Vai junto como dado; o recorde de 1RM usa o Epley.
 - Volume = Σ reps × carga das séries feitas, sem aquecimento. O cartão Recordes mostra o maior 1RM estimado (Epley) por exercício.

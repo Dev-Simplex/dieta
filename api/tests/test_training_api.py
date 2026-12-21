@@ -8,6 +8,7 @@ from __future__ import annotations
 import datetime
 import itertools
 import uuid
+from zoneinfo import ZoneInfo
 
 import httpx
 import pytest
@@ -403,6 +404,41 @@ async def test_fuso_do_calendario_pode_ser_ajustado_pela_pessoa(client):
     assert (await client.get("/auth/timezone", headers=other_auth)).json() == {"timezone": "America/Cuiaba"}
 
 
+async def test_atalho_do_agente_registra_a_sessao_no_dia_da_pessoa(client):
+    """O registro rápido ("supino 3x8 60") usa o fuso da pessoa, como o calendário de presença."""
+    _email, _token, auth = await nova_conta(client)
+    fuso = "Pacific/Kiritimati"  # UTC+14: o dia civil difere do de Cuiabá em 18 das 24 horas
+    assert (await client.patch("/auth/timezone", headers=auth, json={"timezone": fuso})).status_code == 200
+
+    r = await client.post("/agent/workout", headers=auth, json={"text": "Supino reto com barra 3x8 60"})
+    assert r.status_code == 201, r.text
+    assert r.json()["found"]
+    w = (await client.get(f"/training/workouts/{r.json()['workout_id']}", headers=auth)).json()
+    assert w["date"] == datetime.datetime.now(ZoneInfo(fuso)).date().isoformat()
+
+
+async def test_calendario_de_outra_conta_nao_ve_a_presenca_de_ontem(client):
+    """Isolamento com dado que conta: ontem já fechou, então a sessão encerrada vira "done"."""
+    _email, _token, auth = await nova_conta(client)
+    ontem = today_local() - datetime.timedelta(days=1)
+    w = await client.post("/training/workouts", headers=auth, json={"date": ontem.isoformat()})
+    assert w.status_code == 201, w.text
+    fim = await client.patch(f"/training/workouts/{w.json()['id']}", headers=auth, json={"ended": True})
+    assert fim.status_code == 200, fim.text
+
+    async def dia(cabecalho):
+        mes = {"year": ontem.year, "month": ontem.month}
+        cal = (await client.get("/training/calendar", headers=cabecalho, params=mes)).json()
+        return next(d for d in cal["days"] if d["date"] == ontem.isoformat())
+
+    meu = await dia(auth)
+    assert meu["status"] == "done" and meu["attended"]
+    _outro_email, _outro_token, outro_auth = await nova_conta(client)
+    do_outro = await dia(outro_auth)
+    assert do_outro["status"] != "done" and not do_outro["attended"]
+    assert (await client.get("/training/calendar/summary", headers=outro_auth)).json()["year"]["visits"] == 0
+
+
 async def test_semente_de_exercicios_roda_duas_vezes_sem_duplicar(monkeypatch, capsys):
     import asyncpg
 
@@ -460,11 +496,15 @@ async def test_exercicio_leva_a_chave_do_catalogo_ate_o_desenho(client):
     """A tela liga o desenho do movimento pelo `external_id`: ele vem na lista e no bloco da sessão
     para o exercício do catálogo, e vem nulo para o exercício que a pessoa criou."""
     _email, _tok, auth = await nova_conta(client)
-    supino = (await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)).json()[0]
+    supino = (
+        await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)
+    ).json()[0]
     assert supino["name"] == "Supino reto com barra"
     assert supino["external_id"] == "0025"
 
-    r = await client.post("/training/exercises", headers=auth, json={"name": "Supino caseiro no banco de madeira"})
+    r = await client.post(
+        "/training/exercises", headers=auth, json={"name": "Supino caseiro no banco de madeira"}
+    )
     assert r.status_code == 201, r.text
     meu = r.json()
     assert meu["external_id"] is None

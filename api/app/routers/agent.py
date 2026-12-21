@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from ..config import get_settings
 from ..db import row, rows, user_conn
-from ..deps import Ctx, get_agent_ctx, today_local
+from ..deps import Ctx, get_agent_ctx, today_for_user, today_local
 from ..motor import Entry, Nutrients, day_balance, entry_nutrients, equivalent_grams
 from ..motor.training import ProgressionKind, epley_1rm
 from ..security import sha256
@@ -922,8 +922,9 @@ async def workout(body: WorkoutIn, ctx: Ctx = Depends(get_agent_ctx)) -> dict[st
     if not nome or not sets or not reps:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Faltou exercício, séries ou repetições")
 
-    on = body.date or today_local()
     async with user_conn(ctx.user_id, ctx.actor) as conn:
+        # o dia da sessão é o da pessoa, como no calendário de presença (não o do servidor)
+        on = body.date or await today_for_user(conn, ctx.user_id)
         ex = row(
             await conn.fetchrow(
                 "SELECT id, name FROM exercises WHERE archived_at IS NULL"

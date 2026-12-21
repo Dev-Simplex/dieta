@@ -48,7 +48,7 @@ export default function Training() {
   });
 
   const recarrega = () => {
-    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar"]) {
+    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar", "training-calendar-frequency"]) {
       qc.invalidateQueries({ queryKey: [k] });
     }
   };
