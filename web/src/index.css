@@ -420,6 +420,278 @@ h3 {
   color: var(--ink-3);
 }
 
+/* Calendário de treino: presença, plano e descanso em uma leitura de um toque. */
+.training-calendar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+  padding: 10px 0;
+  border-radius: 12px;
+  background: var(--card-2);
+}
+.training-calendar-stat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.training-calendar-stat + .training-calendar-stat {
+  border-left: 1px solid var(--line);
+}
+.training-calendar-stat strong {
+  font-size: 19px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.training-calendar-adherence,
+.training-calendar-legend,
+.training-calendar-hint {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.training-calendar-legend {
+  margin-top: 8px;
+}
+.training-calendar-explanations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.training-calendar-explanation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 66px;
+  padding: 9px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  text-align: left;
+}
+.training-calendar-explanation.is-done {
+  background: color-mix(in srgb, var(--ok) 12%, var(--card));
+  color: var(--ok);
+}
+.training-calendar-explanation.is-missed {
+  background: var(--over-wash);
+  color: var(--over);
+}
+.training-calendar-explanation[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.training-calendar-explanation-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.training-calendar-explanation strong,
+.training-calendar-explanation small {
+  display: block;
+}
+.training-calendar-explanation strong {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.training-calendar-explanation small {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.training-calendar-explanation-text {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.training-calendar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.training-calendar-status.is-done {
+  background: color-mix(in srgb, var(--ok) 14%, var(--card));
+  color: var(--ok);
+}
+.training-calendar-status.is-missed {
+  background: var(--over-wash);
+  color: var(--over);
+}
+.training-calendar-status svg {
+  flex: 0 0 auto;
+}
+.training-calendar-schedule {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+}
+.training-calendar-schedule > p:first-child {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.training-calendar-weekday-picker,
+.training-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(44px, 1fr));
+  gap: 2px;
+  overflow-x: auto;
+}
+.training-calendar-weekday-picker button {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 11px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.training-calendar-weekday-picker button.selected {
+  background: var(--brand-wash);
+  color: var(--brand-strong);
+  box-shadow: inset 0 0 0 2px var(--brand-on-card);
+}
+.training-calendar-month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+.training-calendar-month-title {
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.training-calendar-nav {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--card-2);
+}
+.training-calendar-nav:hover,
+.training-calendar-weekday-picker button:hover {
+  background: var(--line);
+}
+.training-calendar-weekday {
+  padding: 5px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-3);
+}
+.training-calendar-day {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-width: 44px;
+  min-height: 52px;
+  border-radius: 11px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 800;
+}
+.training-calendar-day:hover {
+  background: var(--line);
+}
+.training-calendar-day.is-done {
+  background: color-mix(in srgb, var(--ok) 14%, var(--card));
+  color: var(--ok);
+}
+.training-calendar-day.is-missed {
+  background: var(--over-wash);
+  color: var(--over);
+}
+.training-calendar-day.is-pending {
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.training-calendar-day.is-rest {
+  background: transparent;
+  color: var(--ink-3);
+}
+.training-calendar-day.is-today {
+  box-shadow: inset 0 0 0 2px var(--brand-on-card);
+}
+.training-calendar-day.is-selected {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.training-calendar-pending-mark {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.training-calendar-detail {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.training-calendar-detail p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.training-calendar-detail-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.training-calendar-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.training-calendar-error {
+  margin: 10px 0 0;
+  color: var(--over);
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (max-width: 384px) {
+  .training-calendar {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+  .training-calendar > .card-pad {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .training-calendar-weekday-picker,
+  .training-calendar-grid {
+    gap: 0;
+    overflow-x: visible;
+  }
+}
+
 /* linha de alimento */
 .food-row {
   display: grid;

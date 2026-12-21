@@ -99,6 +99,17 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 
 ### 3.7 Treino
 
+- Calendário de presença: a pessoa escolhe os dias da semana em que pretende treinar. O primeiro plano vale hoje;
+  alterações seguintes começam amanhã, sem reescrever as datas passadas. Uma exceção pontual pode incluir ou tirar
+  do plano o dia atual ou futuro.
+- O resultado de hoje só aparece amanhã, no fuso da pessoa. Ao virar o dia, uma sessão concluída, uma série feita
+  ou uma presença manual de dia passado vira **foi**. A presença manual não cria
+  séries, volume nem recordes; desfazê-la não apaga a atividade. Dia planejado que terminou sem atividade ou presença
+  vira **faltou**; descanso não é falta, e o dia atual ou futuro ainda é **pendente** quando planejado.
+- Frequência da semana, do mês e do ano conta datas distintas com presença já encerradas. A aderência compara dias
+  planejados já encerrados com os cumpridos. Treinos repetidos na mesma data contam como uma ida.
+  O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
+  O registro rápido pelo agente ("supino 4x8 60", `POST /agent/workout`) também data a sessão no dia da pessoa.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
 - 1RM estimado (Brzycki): `carga × 36 ÷ (37 − reps)`; com 1 rep é a própria carga e, com 37 reps ou mais, não há estimativa. Vai junto como dado; o recorde de 1RM usa o Epley.
 - Volume = Σ reps × carga das séries feitas, sem aquecimento. O cartão Recordes mostra o maior 1RM estimado (Epley) por exercício.

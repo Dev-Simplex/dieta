@@ -322,6 +322,28 @@ export type TrainingSummary = {
   open_workout: { id: string; date: string } | null;
 };
 
+export type TrainingCalendarDay = {
+  date: string;
+  planned: boolean;
+  attended: boolean;
+  manual: boolean;
+  workout: boolean;
+  overridden: boolean;
+  status: "done" | "missed" | "pending" | "rest";
+};
+export type TrainingCalendarMonth = {
+  year: number;
+  month: number;
+  today: string;
+  days: TrainingCalendarDay[];
+};
+export type TrainingSchedule = { weekdays: number[]; effective_from: string | null };
+export type TrainingFrequency = {
+  week: { visits: number; planned_elapsed: number; planned_done: number };
+  month: { visits: number; planned_elapsed: number; planned_done: number };
+  year: { visits: number; planned_elapsed: number; planned_done: number };
+};
+
 /* Preparo e compras */
 export type PrepItem = {
   id: string;

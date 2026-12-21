@@ -7,12 +7,13 @@ import re
 import secrets
 from datetime import UTC, datetime
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import asyncpg
 import httpx
 from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Request, Response, status
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from ..config import get_settings
 from ..db import pool, user_conn
@@ -106,6 +107,19 @@ class UserOut(BaseModel):
     email: str
     name: str
     has_password: bool = True
+
+
+class TimezoneIn(BaseModel):
+    timezone: str = Field(min_length=1, max_length=100)
+
+    @field_validator("timezone")
+    @classmethod
+    def valid_timezone(cls, timezone: str) -> str:
+        try:
+            ZoneInfo(timezone)
+        except ZoneInfoNotFoundError as error:
+            raise ValueError("Escolha um fuso horário válido") from error
+        return timezone
 
 
 class TokenOut(BaseModel):
@@ -446,6 +460,28 @@ async def me(ctx: Ctx = Depends(get_user_ctx)) -> UserOut:
         name=row["name"],
         has_password=has_usable_password(row["password_hash"]),
     )
+
+
+@router.get("/timezone")
+async def get_timezone(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, str]:
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        timezone = await conn.fetchval("SELECT timezone FROM users WHERE id = $1", ctx.user_id)
+    if timezone is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Usuário não encontrado")
+    return {"timezone": timezone}
+
+
+@router.patch("/timezone")
+async def set_timezone(body: TimezoneIn, ctx: Ctx = Depends(get_user_ctx)) -> dict[str, str]:
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        updated = await conn.fetchval(
+            "UPDATE users SET timezone = $2, updated_at = now() WHERE id = $1 RETURNING timezone",
+            ctx.user_id,
+            body.timezone,
+        )
+    if updated is None:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Usuário não encontrado")
+    return {"timezone": updated}
 
 
 def now_utc() -> datetime:

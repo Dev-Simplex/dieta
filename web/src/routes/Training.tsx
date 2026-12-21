@@ -19,6 +19,7 @@ import type {
 } from "../lib/types";
 import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
 import { ScreenHeader } from "../components/ScreenHeader";
+import { TrainingCalendar } from "../components/TrainingCalendar";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
 import { PainelDescanso } from "../components/Descanso";
@@ -47,7 +48,7 @@ export default function Training() {
   });
 
   const recarrega = () => {
-    for (const k of ["training-summary", "workouts", "workout", "routines"]) {
+    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar", "training-calendar-frequency"]) {
       qc.invalidateQueries({ queryKey: [k] });
     }
   };
@@ -80,12 +81,15 @@ export default function Training() {
         style={{ maxWidth: 560, marginTop: -14 }}
       >
         {aberta.data && !aberta.data.ended_at ? (
-          <SessaoAoVivo
-            sessao={aberta.data}
-            onMudou={recarrega}
-            onSerieFeita={(setId, exerciseId) => descanso.iniciar(setId, segundosDeDescanso(exerciseId))}
-            onSerieDesfeita={descanso.cancelarDa}
-          />
+          <>
+            <SessaoAoVivo
+              sessao={aberta.data}
+              onMudou={recarrega}
+              onSerieFeita={(setId, exerciseId) => descanso.iniciar(setId, segundosDeDescanso(exerciseId))}
+              onSerieDesfeita={descanso.cancelarDa}
+            />
+            <TrainingCalendar />
+          </>
         ) : (
           <>
             <section className="card card-pad enter" aria-label="esta semana">
@@ -163,6 +167,8 @@ export default function Training() {
                 </p>
               )}
             </section>
+
+            <TrainingCalendar />
 
             {resumo.data && resumo.data.records.length > 0 && (
               <section className="card mt-4 enter" aria-label="recordes">

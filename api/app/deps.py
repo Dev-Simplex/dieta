@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import jwt
 from fastapi import Depends, Header, HTTPException, status
@@ -37,6 +37,15 @@ class Ctx:
 
 def today_local() -> date:
     return datetime.now(ZoneInfo(get_settings().timezone)).date()
+
+
+async def today_for_user(conn, user_id: str) -> date:
+    """Data civil da pessoa; usa o fuso padrão se um cadastro antigo tiver fuso inválido."""
+    timezone = await conn.fetchval("SELECT timezone FROM users WHERE id = $1", user_id)
+    try:
+        return datetime.now(ZoneInfo(timezone or get_settings().timezone)).date()
+    except ZoneInfoNotFoundError:
+        return today_local()
 
 
 async def get_ctx(
