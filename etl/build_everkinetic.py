@@ -12,6 +12,11 @@ Rode, a partir da raiz do repositório (só biblioteca padrão; precisa de rede)
 
     python3 etl/build_everkinetic.py
 
+Alguns desenhos não têm SVG em `dist/svg` neste commit, só PNG em `src/images-web/<name>-1.png` e `-2.png`.
+Esses ids foram traçados com o potrace (pacote `potracer`, ferramenta externa fora do repositório, porque o
+potrace é GPL) a partir dos PNGs do mesmo commit, e o resultado está em `etl/everkinetic/tracados/<id>-<fase>.svg`
+(`-1.png` é `relaxation`, `-2.png` é `tension`). Quando o arquivo existe, o script usa o local e não baixa.
+
 Saída:
 - `web/public/exercicios/<id>-1.svg` e `<id>-2.svg`: só o traço, em preto, sem o fundo
   branco, para o app pintar com a cor de tinta do tema por máscara CSS;
@@ -34,6 +39,7 @@ COMMIT = "446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6"
 URL = f"https://raw.githubusercontent.com/everkinetic/data/{COMMIT}/dist/svg/{{id}}-{{fase}}.svg"
 RAIZ = Path(__file__).resolve().parents[1]
 MAPA = Path(__file__).resolve().parent / "everkinetic" / "mapa.csv"
+TRACADOS = Path(__file__).resolve().parent / "everkinetic" / "tracados"
 SAIDA = RAIZ / "web" / "public" / "exercicios"
 JSON_PATH = RAIZ / "web" / "src" / "lib" / "animacoes.json"
 FASES = {"relaxation": "1", "tension": "2"}  # o começo e o fim do movimento
@@ -66,6 +72,12 @@ def so_o_traco(svg: str) -> str:
     )
 
 
+def desenho(everkinetic_id: str, fase: str) -> str:
+    """O SVG traçado à mão do PNG, quando existe; senão o `dist/svg` do commit fixo."""
+    local = TRACADOS / f"{everkinetic_id}-{fase}.svg"
+    return local.read_text(encoding="utf-8") if local.is_file() else baixa(everkinetic_id, fase)
+
+
 def baixa(everkinetic_id: str, fase: str) -> str:
     url = URL.format(id=everkinetic_id, fase=fase)
     with urllib.request.urlopen(url, timeout=30) as r:
@@ -79,7 +91,7 @@ def main() -> int:
     for linha in mapa:
         eid = linha["everkinetic_id"]
         for fase, n in FASES.items():
-            (SAIDA / f"{eid}-{n}.svg").write_text(so_o_traco(baixa(eid, fase)), encoding="utf-8")
+            (SAIDA / f"{eid}-{n}.svg").write_text(so_o_traco(desenho(eid, fase)), encoding="utf-8")
         ligacao[linha["external_id"]] = eid
     # desenho que saiu do mapa não fica órfão no app
     usados = {f"{eid}-{n}.svg" for eid in ligacao.values() for n in FASES.values()}

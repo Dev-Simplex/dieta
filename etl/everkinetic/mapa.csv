@@ -1,5 +1,6 @@
 external_id,everkinetic_id,titulo
 0003,0284,Air Bike
+0020,0271,Balance Board
 0024,0139,Front Squat to Bench with Barbells
 0025,0042,Bench Press: Barbell
 0026,0133,Squats: Barbell (to Bench)
@@ -12,6 +13,7 @@ external_id,everkinetic_id,titulo
 0037,0064,Wide Grip Decline Barbell Pullover
 0038,0222,Drag Curl with Barbell
 0040,0058,Barbell Front Raise and Pullover
+0041,0007,Front Barbell Raises
 0042,0138,Front Squat with Barbell
 0043,0122,Barbell Squat
 0044,0101,Good Mornings: Barbell
@@ -91,6 +93,7 @@ external_id,everkinetic_id,titulo
 0294,0224,Biceps Curl: Dumbbell
 0297,0220,Concentration Curls with Dumbbell
 0298,0221,Cross Body Hammer Curl with Dumbbell
+0299,0300,Cuban Dumbbell Press
 0300,0107,Dead Lifts: Dumbbell
 0301,0052,Bench Press: Dumbbell (Decline)
 0302,0053,Decline Dumbbell Fly's
@@ -124,11 +127,14 @@ external_id,everkinetic_id,titulo
 0379,0032,Bent Over Rear Deltoid Raise With Head On Bench
 0381,0129,Lunges: Dumbbell (Rear)
 0390,0255,Biceps Curl: Stability Ball with Dumbbell (seated)
+0393,0244,Seated Inner Biceps Curl with Dumbbell
 0400,0276,Seated One Leg Calf Raise with Dumbbell
+0405,0012,Dumbbell Shoulder Press
 0406,0005,Shoulder Shrugs: Dumbbell
 0407,0294,Side Bend with Dumbbell
 0413,0130,Squats: Dumbbells
 0422,0248,Standing One Arm Curl Over Incline Bench with Dumbbell
+0423,0200,"Triceps Extension: Dumbbell (Standing, One Arm)"
 0430,0198,Triceps Extension: Dumbbell (Standing)
 0431,0137,Step Ups: Dumbbell
 0433,0079,Straight Arm Dumbbell Pullover
@@ -137,6 +143,7 @@ external_id,everkinetic_id,titulo
 0439,0251,Zottman Curl with Dumbbells
 0446,0218,Close Grip EZ Bar Curl with Barbell
 0447,0226,EZ Bar Curl with Barbell
+0466,0088,Gironda Sternum Chins
 0484,0287,Bent Knee Hip Raise
 0488,0103,Hyperextensions
 0499,0086,Body Row
@@ -146,9 +153,11 @@ external_id,everkinetic_id,titulo
 0591,0171,Triceps Dips: Machine
 0592,0236,Preacher Curl: Machine
 0594,0279,Seated Calf Raise using Machine
+0596,0047,Butterfly Machine
 0597,0156,Thigh Abductor
 0598,0157,Thigh Adductor
 0599,0119,Seated Leg Curl
+0603,0003,Seated Shoulder Press Machine
 0605,0282,Standing Calf Raises using Machine
 0606,0029,T-Bar Rows
 0607,0210,Triceps Extension: Machine
@@ -181,9 +190,12 @@ external_id,everkinetic_id,titulo
 0993,0020,Back Fly's with Exercise Band
 1004,0155,Squats: Exercise Bands
 1285,0071,One Arm Flat Bench Fly’s
+1299,0084,Incline Chest Press
 1300,0085,Decline Chest Press
 1314,0104,Back Extension on Stability Ball
 1316,0045,Bent Arm Pullover
+1325,0097,Pull Down: Wide Bar (Wide Grip)
+1326,0089,Chin Ups
 1368,0270,Ankle Circles
 1372,0281,Standing Barbell Calf Raise
 1391,0273,Calves Press on Leg Machine
@@ -203,6 +215,7 @@ external_id,everkinetic_id,titulo
 1684,0266,"Step Up: Dumbbell (Bicep Curl, Single Leg Balance)"
 1740,0196,"Triceps Extension: Dumbbell (Bent-Over, One Arm)"
 1741,0197,"Triceps Extension: Dumbbell (Bent-Over, Two Arm)"
+2137,0006,Arnold Press
 2186,0170,Triceps Extension: EZ Bar Barbell (Decline)
 2294,0252,Preacher Curl: Dumbbell (Zottman)
 2616,0096,Pull Down: V Bar

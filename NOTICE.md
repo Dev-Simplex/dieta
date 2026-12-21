@@ -44,7 +44,8 @@ cujo texto está em https://github.com/everkinetic/data/blob/446bb9a3d0c3beb6b84
 
 **O que mudamos:** de cada desenho (`<id>-relaxation.svg` e `<id>-tension.svg`) o `etl/build_everkinetic.py` tira o
 fundo branco e deixa só o traço, em preto, para o app pintá-lo com a cor do tema. Cada exercício do catálogo é ligado
-a um desenho pela lista feita à mão em `etl/everkinetic/mapa.csv`. Os arquivos resultantes seguem a CC BY-SA 4.0.
+a um desenho pela lista feita à mão em `etl/everkinetic/mapa.csv`. Treze desenhos (os de `etl/everkinetic/tracados/`) não têm SVG no commit: foram traçados com o
+potrace (ferramenta externa; nenhum código dele está no repositório) a partir das imagens `src/images-web/*.png` do mesmo commit. Os arquivos resultantes seguem a CC BY-SA 4.0.
 
 **O código do Dieta continua sob a licença MIT** (`LICENSE`). A CC BY-SA 4.0 vale só para os desenhos e para os
 arquivos derivados deles, não para o restante do repositório.

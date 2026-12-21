@@ -69,3 +69,19 @@ def test_so_o_traco_tira_o_branco_nos_dois_formatos_de_cor():
         assert 'viewBox="0 0 10 20"' in saida
         assert 'd="M1 1h2v2z"' in saida
         assert 'd="M0 0h10v20H0z"' not in saida
+
+
+def test_tracados_do_png_so_para_ids_do_mapa_e_no_formato_do_traco():
+    usados = {m["everkinetic_id"] for m in _mapa()}
+    arquivos = sorted(build.TRACADOS.glob("*.svg"))
+    assert arquivos
+    for a in arquivos:
+        assert a.name.split("-")[0] in usados, a.name
+        assert a.stat().st_size < 30_000, a.name
+        svg = a.read_text(encoding="utf-8")
+        assert 'fill="#333"' in svg and "viewBox" in svg, a.name
+        assert build.so_o_traco(svg).count("<path") == 1, a.name
+    for i in usados:
+        pares = [f"{i}-{f}.svg" for f in build.FASES]
+        presentes = [(build.TRACADOS / p).is_file() for p in pares]
+        assert presentes in ([True, True], [False, False]), i
