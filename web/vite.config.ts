@@ -27,6 +27,20 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/(api|mcp|authorize|token|register|revoke|oauth|\.well-known)(\/|\?|$)/],
         // As faces do mundo (public/fonts, woff2) entram no precache: às 04h30 sem rede a letra é a mesma.
         globPatterns: ["**/*.{js,css,html,svg,woff2}"],
+        // Os desenhos de movimento (~120 arquivos) ficam fora do pré-cache: só baixa o que a pessoa
+        // chega a ver. O cache é feito na hora do uso e vale para as próximas vezes, até sem rede.
+        globIgnores: ["exercicios/**"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/exercicios/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "exercicios",
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],

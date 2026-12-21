@@ -33,3 +33,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Everkinetic — desenhos do movimento dos exercícios
+
+Os desenhos de `web/public/exercicios/` vêm do projeto
+[everkinetic/data](https://github.com/everkinetic/data) (commit `446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6`),
+baseado no [everkinetic.com](https://everkinetic.com), de **Greg Priday**. Estão sob a licença
+[Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/legalcode),
+cujo texto está em https://github.com/everkinetic/data/blob/446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6/LICENSE.md.
+
+**O que mudamos:** de cada desenho (`<id>-relaxation.svg` e `<id>-tension.svg`) o `etl/build_everkinetic.py` tira o
+fundo branco e deixa só o traço, em preto, para o app pintá-lo com a cor do tema. Cada exercício do catálogo é ligado
+a um desenho pela lista feita à mão em `etl/everkinetic/mapa.csv`. Os arquivos resultantes seguem a CC BY-SA 4.0.
+
+**O código do Dieta continua sob a licença MIT** (`LICENSE`). A CC BY-SA 4.0 vale só para os desenhos e para os
+arquivos derivados deles, não para o restante do repositório.

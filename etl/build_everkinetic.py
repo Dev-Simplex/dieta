@@ -1,0 +1,94 @@
+"""Gera os desenhos de movimento dos exercícios a partir da Everkinetic.
+
+Fonte: https://github.com/everkinetic/data, de Greg Priday (https://everkinetic.com),
+licença CC-BY-SA 4.0 (ver `NOTICE.md`). O commit é fixo. Cada exercício tem dois desenhos,
+`<id>-relaxation.svg` (começo) e `<id>-tension.svg` (fim do movimento).
+
+A ligação entre o catálogo do ExerciseDB e a Everkinetic é a lista feita à mão em
+`etl/everkinetic/mapa.csv` (colunas `external_id,everkinetic_id,titulo`). Cada linha é um par
+conferido: mesmo movimento e mesmo equipamento. Na dúvida, o exercício fica fora.
+
+Rode, a partir da raiz do repositório (só biblioteca padrão; precisa de rede):
+
+    python3 etl/build_everkinetic.py
+
+Saída:
+- `web/public/exercicios/<id>-1.svg` e `<id>-2.svg`: só o traço, em preto, sem o fundo
+  branco, para o app pintar com a cor de tinta do tema por máscara CSS;
+- `web/src/lib/animacoes.json`: `external_id` do ExerciseDB → id da Everkinetic.
+
+Os arquivos de saída são adaptações dos desenhos (fundo removido, cor do traço trocada) e
+seguem a mesma licença; o código do repositório continua MIT.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+COMMIT = "446bb9a3d0c3beb6b84f7c9d77dfc8af707a2ab6"
+URL = f"https://raw.githubusercontent.com/everkinetic/data/{COMMIT}/dist/svg/{{id}}-{{fase}}.svg"
+RAIZ = Path(__file__).resolve().parents[1]
+MAPA = Path(__file__).resolve().parent / "everkinetic" / "mapa.csv"
+SAIDA = RAIZ / "web" / "public" / "exercicios"
+JSON_PATH = RAIZ / "web" / "src" / "lib" / "animacoes.json"
+FASES = {"relaxation": "1", "tension": "2"}  # o começo e o fim do movimento
+
+_VIEWBOX = re.compile(r'viewBox="0 0 ([\d.]+) ([\d.]+)"')
+_GRUPO = re.compile(r'<g fill="(#[0-9a-fA-F]{3,6})">(.*?)</g>', re.DOTALL)
+_BRANCOS = {"#fff", "#ffffff"}
+
+
+def ler_mapa(path: Path = MAPA) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def so_o_traco(svg: str) -> str:
+    """Tira o fundo branco e deixa só o traço, em preto, pronto para máscara CSS.
+
+    O desenho original tem dois grupos: o branco (o fundo e o miolo da figura) e um escuro, que é o
+    traço (`#333` em uns, `#2e2e2c` em outros). O branco sai; o escuro vira preto.
+    """
+    vb = _VIEWBOX.search(svg)
+    grupos = [g for g in _GRUPO.finditer(svg) if g.group(1).lower() not in _BRANCOS]
+    if not vb or len(grupos) != 1:
+        raise ValueError("SVG fora do formato esperado (viewBox e um só grupo de traço)")
+    w, h = vb.group(1), vb.group(2)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
+        f'<g fill="#000">{grupos[0].group(2)}</g></svg>\n'
+    )
+
+
+def baixa(everkinetic_id: str, fase: str) -> str:
+    url = URL.format(id=everkinetic_id, fase=fase)
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return r.read().decode("utf-8")
+
+
+def main() -> int:
+    mapa = ler_mapa()
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    ligacao: dict[str, str] = {}
+    for linha in mapa:
+        eid = linha["everkinetic_id"]
+        for fase, n in FASES.items():
+            (SAIDA / f"{eid}-{n}.svg").write_text(so_o_traco(baixa(eid, fase)), encoding="utf-8")
+        ligacao[linha["external_id"]] = eid
+    # desenho que saiu do mapa não fica órfão no app
+    usados = {f"{eid}-{n}.svg" for eid in ligacao.values() for n in FASES.values()}
+    for velho in SAIDA.glob("*.svg"):
+        if velho.name not in usados:
+            velho.unlink()
+    JSON_PATH.write_text(json.dumps(dict(sorted(ligacao.items())), indent=2) + "\n", encoding="utf-8")
+    print(f"{len(ligacao)} exercícios, {len(usados)} desenhos em {SAIDA}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

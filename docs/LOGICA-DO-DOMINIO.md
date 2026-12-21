@@ -109,6 +109,7 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 - Calorias do treino **não** entram na meta (o fator de atividade já embute). Só informação.
 - Catálogo global: os exercícios do ExerciseDB v1 com nome em português (`db/seeds/README.md`), mais o que a pessoa
   cadastra na camada `user`. Os exercícios comuns de academia (`is_common`) vêm primeiro.
+- Desenho do movimento: o exercício do catálogo com par na lista curada (`etl/everkinetic/mapa.csv`, ligada pelo `external_id`) mostra, na lista e no cartão da sessão, dois desenhos da Everkinetic (CC BY-SA 4.0, ver `NOTICE.md`) que se alternam três vezes (~4 s) e param no primeiro, voltando a tocar com o ponteiro ou o foco na linha ou no cartão; o crédito aparece no fim da lista quando algum item tem desenho. O que não tem par, e o da pessoa, não mostra imagem. Os desenhos são servidos pelo app (`web/public/exercicios/`) e não entram no pré-cache do service worker.
 - Busca de exercício: cada palavra precisa aparecer no nome (português ou inglês), no grupo ou num músculo, sem
   acento e sem caixa. Ordem: os da pessoa, os comuns, os que têm a busca inteira no nome. Quando o assistente
   registra "supino 4x8 60", vale o exercício da pessoa, depois o comum, depois o de nome mais curto.
