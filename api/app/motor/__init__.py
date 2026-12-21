@@ -13,6 +13,7 @@ from .nutrients import (
 from .substitute import equivalent_grams
 from .targets import bmr_harris, bmr_katch, bmr_mifflin, compute_targets, macros_from_percent
 from .training import (
+    TETO_REPS_1RM,
     ExerciseMuscles,
     ProgressionRule,
     ProgressionSuggestion,
@@ -57,6 +58,7 @@ __all__ = [
     "Signal",
     "Substitution",
     "Targets",
+    "TETO_REPS_1RM",
     "WorkoutSet",
     "adherence",
     "best_sets",
