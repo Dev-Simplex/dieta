@@ -20,6 +20,7 @@ import type {
 import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { TrainingCalendar } from "../components/TrainingCalendar";
+import { MapaMuscular } from "../components/MapaMuscular";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
 import { PainelDescanso } from "../components/Descanso";
@@ -48,7 +49,7 @@ export default function Training() {
   });
 
   const recarrega = () => {
-    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar", "training-calendar-frequency"]) {
+    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar", "training-calendar-frequency", "training-muscle-map"]) {
       qc.invalidateQueries({ queryKey: [k] });
     }
   };
@@ -169,6 +170,8 @@ export default function Training() {
             </section>
 
             <TrainingCalendar />
+
+            <MapaMuscular />
 
             {resumo.data && resumo.data.records.length > 0 && (
               <section className="card mt-4 enter" aria-label="recordes">

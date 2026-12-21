@@ -64,6 +64,12 @@
   --over: #dc2626;
   --over-wash: #fdeaea;
 
+  /* mapa muscular: neutro, pouco, bom, muito */
+  --mm-0: var(--line);
+  --mm-1: color-mix(in srgb, var(--brand) 38%, var(--line));
+  --mm-2: var(--brand);
+  --mm-3: var(--brand-strong);
+
   --radius-card: 18px;
   --radius-btn: 14px;
   --radius-field: 12px;
@@ -114,6 +120,10 @@
     --over: #f87171;
     --over-wash: #3b1d1d;
 
+    --mm-1: #7d3f3c;
+    --mm-2: #e4574c;
+    --mm-3: #ffc4bd;
+
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.7);
     --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
     --shadow-sheet: 0 -10px 40px -12px rgba(0, 0, 0, 0.75);
@@ -147,6 +157,9 @@
   --ok: #4ade80;
   --over: #f87171;
   --over-wash: #3b1d1d;
+  --mm-1: #7d3f3c;
+  --mm-2: #e4574c;
+  --mm-3: #ffc4bd;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.7);
   --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
   --shadow-sheet: 0 -10px 40px -12px rgba(0, 0, 0, 0.75);
@@ -417,6 +430,130 @@ h3 {
 .pill-dashed {
   background: transparent;
   border: 1.5px dashed var(--line-strong);
+  color: var(--ink-3);
+}
+
+/* Mapa muscular: três intensidades da marca sobre o neutro do cartão. A cor nunca é a única pista
+   (legenda e lista em texto). Nada anima: o desenho troca de cor só quando os dados chegam.
+   A rampa (--mm-0..3) está nos temas, no topo do arquivo: no escuro cada faixa é mais clara que a anterior. */
+.mapa-bonecos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.mapa-boneco {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.mapa-boneco svg {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+}
+.mapa-boneco figcaption {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.mapa-muscular .mm path {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.mapa-muscular .mm-0 path,
+.mapa-muscular .mm-chip.mm-0 {
+  fill: var(--mm-0);
+  background: var(--mm-0);
+}
+.mapa-muscular .mm-1 path,
+.mapa-muscular .mm-chip.mm-1 {
+  fill: var(--mm-1);
+  background: var(--mm-1);
+}
+.mapa-muscular .mm-2 path,
+.mapa-muscular .mm-chip.mm-2 {
+  fill: var(--mm-2);
+  background: var(--mm-2);
+}
+.mapa-muscular .mm-3 path,
+.mapa-muscular .mm-chip.mm-3 {
+  fill: var(--mm-3);
+  background: var(--mm-3);
+}
+.mm-chip {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+}
+.mapa-legenda,
+.mapa-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mapa-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.mapa-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mapa-legenda strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.mapa-lista {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.mapa-lista li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.mapa-musculo {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.mapa-series {
+  font-weight: 800;
+  color: var(--ink);
+}
+.mapa-faixa {
+  min-width: 44px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.mapa-aviso,
+.mapa-fora {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.mapa-credito {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--ink-3);
 }
 

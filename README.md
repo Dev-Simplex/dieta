@@ -24,6 +24,10 @@ Os desenhos de movimento dos exercícios (`web/public/exercicios/`, Everkinetic,
 repositório. Para gerá-los de novo a partir de `etl/everkinetic/mapa.csv`: `python3 etl/build_everkinetic.py`
 (precisa de rede; ver o docstring do script e o `NOTICE.md`).
 
+Os desenhos do mapa muscular (`web/src/lib/musclemap/`, MuscleMap, MIT) também já vêm no repositório. Para gerá-los
+de novo: `python3 etl/build_musclemap.py` (precisa de rede; baixa os caminhos SVG do commit fixo, ver o docstring
+do script e o `NOTICE.md`).
+
 Web (PWA mobile-first) em outra aba do terminal, com a API no ar:
 
 ```bash
