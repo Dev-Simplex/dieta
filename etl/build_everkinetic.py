@@ -15,10 +15,13 @@ Rode, a partir da raiz do repositório (só biblioteca padrão; precisa de rede)
 
     python3 etl/build_everkinetic.py
 
-Alguns desenhos não têm SVG em `dist/svg` neste commit, só PNG em `src/images-web/<name>-1.png` e `-2.png`.
-Esses ids foram traçados com o potrace (pacote `potracer`, ferramenta externa fora do repositório, porque o
-potrace é GPL) a partir dos PNGs do mesmo commit, e o resultado está em `etl/everkinetic/tracados/<id>-<fase>.svg`
-(`-1.png` é `relaxation`, `-2.png` é `tension`). Quando o arquivo existe, o script usa o local e não baixa.
+Alguns desenhos não têm SVG em `dist/svg` neste commit, só PNG em `src/images-web/<name>-1.png`
+e `-2.png`. Esses ids foram traçados com o potrace (pacote `potracer`, ferramenta externa fora do
+repositório, porque o potrace é GPL) a partir dos PNGs do mesmo commit, e o resultado está em
+`etl/everkinetic/tracados/<id>-<fase>.svg` (`-1.png` é `relaxation`, `-2.png` é `tension`). Quando o
+arquivo existe, o script usa o local e não baixa. Parâmetros do traçado, para refazer: imagem reduzida
+à metade (LANCZOS), pixel escuro = cinza < 140, `turdsize=6`, `alphamax=1.0`, `opticurve=True`,
+`opttolerance=0.6`, e o traço gravado como `<g fill="#333">` no `viewBox` da imagem reduzida.
 
 Saída:
 - `web/public/exercicios/<id>-1.svg` e `<id>-2.svg`: só o traço, em preto, sem o fundo

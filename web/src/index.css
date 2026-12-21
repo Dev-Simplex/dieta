@@ -700,7 +700,7 @@ h3 {
   animation-name: movimento-b;
 }
 .food-row:is(:hover, :focus-visible, :focus-within) .movimento-fase,
-.movimento-alvo:is(:hover, :focus-within) .movimento-fase {
+.movimento-alvo:hover .movimento-fase {
   animation-iteration-count: infinite;
 }
 @keyframes movimento-a {
