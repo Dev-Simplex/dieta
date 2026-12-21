@@ -7,6 +7,9 @@ licença CC-BY-SA 4.0 (ver `NOTICE.md`). O commit é fixo. Cada exercício tem d
 A ligação entre o catálogo do ExerciseDB e a Everkinetic é a lista feita à mão em
 `etl/everkinetic/mapa.csv` (colunas `external_id,everkinetic_id,titulo`). Cada linha é um par
 conferido: mesmo movimento e mesmo equipamento. Na dúvida, o exercício fica fora.
+Exceção decidida em 21/12: cinco exercícios comuns usam o desenho do mesmo movimento com um
+detalhe diferente (0027 pegada invertida, 0129 pernas esticadas, 0175 sentado em vez de
+ajoelhado, 0383 cabeça apoiada no banco, 1409 sem a barra).
 
 Rode, a partir da raiz do repositório (só biblioteca padrão; precisa de rede):
 

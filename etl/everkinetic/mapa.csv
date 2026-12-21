@@ -4,6 +4,7 @@ external_id,everkinetic_id,titulo
 0024,0139,Front Squat to Bench with Barbells
 0025,0042,Bench Press: Barbell
 0026,0133,Squats: Barbell (to Bench)
+0027,0026,Reverse Grips Bent Over Barbell Rows
 0030,0049,Bench Press: Barbell (Close Grip)
 0031,0211,Biceps Curl: Barbell
 0032,0099,Dead Lifts: Barbell
@@ -54,6 +55,7 @@ external_id,everkinetic_id,titulo
 0121,0014,Upright Barbell Rows
 0122,0082,Bench Press: Barbell (Wide Grip)
 0124,0160,Wide Stance Squat with Barbell
+0129,0162,Bench Dips
 0152,0176,Kneeling Triceps Concentration Extension with Cable
 0162,0008,Front Cable Raises
 0165,0216,Hammer Curls with Rope and Cable
@@ -61,6 +63,7 @@ external_id,everkinetic_id,titulo
 0171,0060,Incline Cable Fly's
 0172,0163,Incline Pushdown with Cable
 0173,0164,Triceps Extension: Cable (Incline)
+0175,0288,Seated Ab Crunch with Cable
 0176,0177,Triceps Extension: Cable (Kneeling)
 0180,0025,Seated Cable Rows
 0182,0233,Lying Close Grip Biceps Curls with Cable
@@ -126,6 +129,7 @@ external_id,everkinetic_id,titulo
 0374,0225,Prone Incline Biceps Curl with Dumbbell
 0379,0032,Bent Over Rear Deltoid Raise With Head On Bench
 0381,0129,Lunges: Dumbbell (Rear)
+0383,0032,Bent Over Rear Deltoid Raise With Head On Bench
 0390,0255,Biceps Curl: Stability Ball with Dumbbell (seated)
 0393,0244,Seated Inner Biceps Curl with Dumbbell
 0400,0276,Seated One Leg Calf Raise with Dumbbell
@@ -199,6 +203,7 @@ external_id,everkinetic_id,titulo
 1368,0270,Ankle Circles
 1372,0281,Standing Barbell Calf Raise
 1391,0273,Calves Press on Leg Machine
+1409,0109,Bridging
 1629,0250,Wide Grip Standing Biceps Curl with Barbell
 1634,0232,Lying Bicep Cable Curl
 1636,0238,Overhead Curl with Cable
