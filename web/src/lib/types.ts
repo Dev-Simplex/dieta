@@ -322,6 +322,15 @@ export type TrainingSummary = {
   open_workout: { id: string; date: string } | null;
 };
 
+export type MuscleMap = {
+  from: string;
+  to: string;
+  sex: "male" | "female";
+  /** séries por região do boneco, só as com valor (slug do MuscleMap → séries, 1 casa) */
+  regions: Record<string, number>;
+  unmapped_sets: number;
+};
+
 export type TrainingCalendarDay = {
   date: string;
   planned: boolean;

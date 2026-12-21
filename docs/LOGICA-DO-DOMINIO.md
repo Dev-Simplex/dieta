@@ -124,6 +124,16 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 - Busca de exercício: cada palavra precisa aparecer no nome (português ou inglês), no grupo ou num músculo, sem
   acento e sem caixa. Ordem: os da pessoa, os comuns, os que têm a busca inteira no nome. Quando o assistente
   registra "supino 4x8 60", vale o exercício da pessoa, depois o comum, depois o de nome mais curto.
+- Mapa muscular (cartão "Músculos nos últimos 7 dias", logo depois do calendário): `GET /training/muscle-map` conta
+  as **séries feitas** da janela de hoje, no fuso da pessoa, até 6 dias antes (7 datas). Conta toda série feita e sem
+  aquecimento, com ou sem carga (não é volume em kg). Cada série vale **1** para o músculo principal e **0,4** para
+  cada secundário; numa mesma série, cada região recebe só o maior peso, nunca a soma (dorsal com costas é 1, não
+  1,4). O músculo do catálogo vira região do boneco por `REGIAO_POR_MUSCULO` (`api/app/motor/training.py`); o
+  exercício da pessoa, sem músculo principal, usa o grupo (`REGIAO_POR_GRUPO`). A série cujo principal não tem região
+  (cardio, tornozelo, pé, grupo ambíguo como "pernas") entra em `unmapped_sets`, "séries fora do boneco", e nenhuma
+  região é inventada; os secundários dela ainda pintam. Faixas: 0 neutro; menos de 10 "pouco"; 10 a 20 "bom"; mais
+  de 20 "muito". O boneco segue `profiles.sex` (sem perfil, o masculino) e nenhuma região é pintada sem série, nem
+  por herança do músculo "pai". A conta é do motor; a tela só pinta e lista em texto.
 - Descanso entre séries: começa ao marcar a série; o tempo é o `target_rest_s` do exercício na rotina da sessão, 90 s
   sem rotina ou sem alvo, e alvo 0 é sem descanso. +15 s soma ao que falta. O relógio é do app
   (`web/src/lib/descanso.ts`), não do motor.
@@ -163,3 +173,4 @@ Registrados para não reinterpretar as metas ao importar (plano, seção 9):
 - **TACO 4ª edição** (NEPA/UNICAMP) via [brolesi/taco](https://github.com/brolesi/taco), MIT. CSV em `db/seeds/taco/`. Ver `db/seeds/README.md`.
 - **POF/IBGE — medidas caseiras** (mesmo repositório). Ainda não ligada aos alimentos (códigos diferentes).
 - TBCA (USP) e Open Food Facts: previstas, não carregadas.
+- **MuscleMap** (Melih Colpan), MIT, os desenhos do mapa muscular em `web/src/lib/musclemap/`. Ver `NOTICE.md`.

@@ -13,11 +13,13 @@ from .nutrients import (
 from .substitute import equivalent_grams
 from .targets import bmr_harris, bmr_katch, bmr_mifflin, compute_targets, macros_from_percent
 from .training import (
+    ExerciseMuscles,
     ProgressionRule,
     ProgressionSuggestion,
     best_sets,
     brzycki_1rm,
     epley_1rm,
+    muscle_map_sets,
     session_records,
     session_volume,
     suggest_progression,
@@ -42,6 +44,7 @@ __all__ = [
     "DayBalance",
     "DictResolver",
     "Entry",
+    "ExerciseMuscles",
     "Food",
     "Goal",
     "Nutrients",
@@ -70,6 +73,7 @@ __all__ = [
     "equivalent_grams",
     "food_nutrients",
     "macros_from_percent",
+    "muscle_map_sets",
     "navy_body_fat",
     "recipe_nutrients",
     "recipe_per100",

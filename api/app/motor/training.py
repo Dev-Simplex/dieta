@@ -81,6 +81,134 @@ def volume_by_muscle(sets: Iterable[WorkoutSet], muscle_of: dict[str, str]) -> d
     return out
 
 
+# ---------------------------------------------------------------- mapa muscular (issue #4)
+
+# Músculo do catálogo (em português, como a semente grava) → regiões do boneco. A região é o `slug`
+# do MuscleMap. Tupla vazia é decisão explícita: o músculo não tem região no boneco. Todo valor de
+# `MUSCULO` da semente precisa estar aqui (o teste confere); termo novo na semente pede uma linha nova.
+REGIAO_POR_MUSCULO: dict[str, tuple[str, ...]] = {
+    # tronco
+    "abdômen": ("abs",),
+    "abdômen inferior": ("abs",),
+    "oblíquos": ("obliques",),
+    "core": ("abs", "obliques"),
+    "peitoral": ("chest",),
+    "peitoral superior": ("chest",),
+    "serrátil anterior": ("serratus",),
+    "dorsal": ("upper-back",),
+    "parte superior das costas": ("upper-back",),
+    "costas": ("upper-back",),
+    "romboides": ("rhomboids",),
+    "lombar": ("lower-back",),
+    # braços e ombros
+    "bíceps": ("biceps",),
+    "braquial": ("biceps",),
+    "tríceps": ("triceps",),
+    "antebraços": ("forearm",),
+    "flexores do punho": ("forearm",),
+    "extensores do punho": ("forearm",),
+    "punhos": ("forearm",),
+    "mãos": ("forearm",),
+    "pegada": ("forearm",),
+    "deltoides": ("deltoids",),
+    "ombros": ("deltoids",),
+    "deltoide posterior": ("deltoids",),
+    "manguito rotador": ("rotator-cuff",),
+    "trapézio": ("trapezius",),
+    "levantador da escápula": ("neck",),
+    "esternocleidomastoideo": ("neck",),
+    # pernas
+    "glúteos": ("gluteal",),
+    "abdutores": ("gluteal",),
+    "quadríceps": ("quadriceps",),
+    "flexores do quadril": ("quadriceps",),
+    "adutores": ("adductors",),
+    "virilha": ("adductors",),
+    "parte interna da coxa": ("adductors",),
+    "posteriores da coxa": ("hamstring",),
+    "panturrilhas": ("calves",),
+    "sóleo": ("calves",),
+    "canelas": ("tibialis",),
+    # sem região no boneco
+    "tornozelos": (),
+    "estabilizadores do tornozelo": (),
+    "pés": (),
+    "sistema cardiovascular": (),
+}
+
+# Reserva para o exercício sem `primary_muscle` (os da própria pessoa): o grupo largo. Grupo ambíguo
+# ou sem corpo para pintar fica sem região, e a série vai para "fora do boneco".
+REGIAO_POR_GRUPO: dict[str, tuple[str, ...]] = {
+    "peito": ("chest",),
+    "bíceps": ("biceps",),
+    "tríceps": ("triceps",),
+    "antebraço": ("forearm",),
+    "ombros": ("deltoids",),
+    "abdômen": ("abs",),
+    "costas": ("upper-back",),
+    "pescoço": ("neck",),
+    "pernas": (),
+    "cardio": (),
+    "mobilidade": (),
+}
+
+PESO_PRINCIPAL = Decimal(1)
+PESO_SECUNDARIO = Decimal("0.4")
+
+
+@dataclass(frozen=True)
+class ExerciseMuscles:
+    """Os músculos de um exercício, como o catálogo guarda."""
+
+    primary: str | None = None
+    secondary: tuple[str, ...] = ()
+    group: str | None = None
+
+
+def _norm(text: str | None) -> str:
+    return (text or "").strip().casefold()
+
+
+def _regions_of(m: ExerciseMuscles) -> tuple[dict[str, Decimal], bool]:
+    """Peso de cada região numa série do exercício, e se o músculo principal ficou sem região.
+
+    Cada região recebe só o maior peso da série, nunca a soma: dorsal (principal) com costas
+    (secundário) é 1 em `upper-back`, não 1,4.
+    """
+    weights: dict[str, Decimal] = {}
+    primary = _norm(m.primary)
+    regions = REGIAO_POR_MUSCULO.get(primary, ()) if primary else REGIAO_POR_GRUPO.get(_norm(m.group), ())
+    for region in regions:
+        weights[region] = PESO_PRINCIPAL
+    for muscle in m.secondary:
+        for region in REGIAO_POR_MUSCULO.get(_norm(muscle), ()):
+            if region not in weights:
+                weights[region] = PESO_SECUNDARIO
+    return weights, not regions
+
+
+def muscle_map_sets(
+    sets: Iterable[WorkoutSet], muscles_of: dict[str, ExerciseMuscles]
+) -> tuple[dict[str, Decimal], int]:
+    """Séries por região do boneco: `(região → séries, séries fora do boneco)`.
+
+    Conta toda série feita e sem aquecimento, com ou sem carga. O principal vale 1 e cada secundário
+    0,4. A série cujo músculo principal não tem região (cardio, tornozelo, grupo ambíguo) entra em
+    "fora do boneco"; os secundários dela ainda pintam, porque a série os treinou.
+    """
+    out: dict[str, Decimal] = {}
+    unmapped = 0
+    for s in sets:
+        if s.is_warmup or not s.done:
+            continue
+        weights, no_region = _regions_of(muscles_of.get(s.exercise_id, ExerciseMuscles()))
+        if no_region:
+            unmapped += 1
+        for region, w in weights.items():
+            out[region] = out.get(region, ZERO) + w
+    return out, unmapped
+
+
 def _is_work_set(s: WorkoutSet) -> bool:
     """Série que conta: feita, sem aquecimento, com reps e carga informadas."""
     return not s.is_warmup and s.done and bool(s.reps) and s.load_kg is not None

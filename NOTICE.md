@@ -49,3 +49,36 @@ potrace (ferramenta externa; nenhum código dele está no repositório) a partir
 
 **O código do Dieta continua sob a licença MIT** (`LICENSE`). A CC BY-SA 4.0 vale só para os desenhos e para os
 arquivos derivados deles, não para o restante do repositório.
+
+## MuscleMap — desenhos do mapa muscular
+
+Os contornos do corpo e dos músculos do cartão "Músculos nos últimos 7 dias" (`web/src/lib/musclemap/male.json` e
+`female.json`) vêm do projeto [MuscleMap](https://github.com/melihcolpan/MuscleMap), de **Melih Colpan** (commit
+`d53ddf4d480b65979f1008b203e6b6eda0e67e54`), sob a licença MIT abaixo.
+
+**O que mudamos:** o `etl/build_musclemap.py` lê só os caminhos SVG dos quatro arquivos `*Paths.swift` do commit e os
+grava em JSON, sem os sub-grupos que o modo padrão do MuscleMap esconde. Nenhum código Swift do projeto foi copiado.
+
+```text
+MIT License
+
+Copyright (c) 2026 Melih Colpan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

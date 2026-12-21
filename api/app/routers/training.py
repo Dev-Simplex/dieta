@@ -20,12 +20,14 @@ from pydantic import BaseModel, Field, model_validator
 from ..db import row, rows, user_conn
 from ..deps import Ctx, get_user_ctx, today_for_user
 from ..motor.training import (
+    ExerciseMuscles,
     ProgressionKind,
     ProgressionRule,
     ProgressionSuggestion,
     best_sets,
     brzycki_1rm,
     epley_1rm,
+    muscle_map_sets,
     session_records,
     session_volume,
     suggest_progression,
@@ -720,6 +722,47 @@ async def summary(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
         "week_workouts": sessoes_semana,
         "records": recordes[:12],
         "open_workout": None if em_andamento is None else {"id": str(em_andamento["id"]), "date": em_andamento["date"]},
+    }
+
+
+@router.get("/muscle-map")
+async def muscle_map(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
+    """Séries por região do boneco nos últimos 7 dias (hoje e os 6 dias antes, no fuso da pessoa).
+
+    Toda série feita e sem aquecimento conta, com ou sem carga: 1 para o músculo principal e 0,4 para
+    cada secundário. Só voltam as regiões com valor, com uma casa. `unmapped_sets` são as séries cujo
+    músculo principal não tem região no boneco. `sex` escolhe o desenho (sem perfil, o masculino).
+    """
+    async with user_conn(ctx.user_id, ctx.actor) as conn:
+        hoje = await today_for_user(conn, ctx.user_id)
+        inicio = hoje - datetime.timedelta(days=6)
+        sets = rows(
+            await conn.fetch(
+                "SELECT s.exercise_id, s.set_no, s.reps, s.load_kg, s.done, s.is_warmup,"
+                " e.primary_muscle, e.secondary_muscles, e.muscle_group FROM workout_sets s"
+                " JOIN workouts w ON w.id = s.workout_id JOIN exercises e ON e.id = s.exercise_id"
+                " WHERE w.user_id = $1 AND w.date BETWEEN $2 AND $3 AND s.done AND NOT s.is_warmup",
+                ctx.user_id,
+                inicio,
+                hoje,
+            )
+        )
+        perfil = row(await conn.fetchrow("SELECT sex FROM profiles WHERE user_id = $1", ctx.user_id))
+    musculos = {
+        str(s["exercise_id"]): ExerciseMuscles(
+            primary=s["primary_muscle"],
+            secondary=tuple(s["secondary_muscles"] or ()),
+            group=s["muscle_group"],
+        )
+        for s in sets
+    }
+    regioes, fora = muscle_map_sets(_motor_sets(sets), musculos)
+    return {
+        "from": inicio,
+        "to": hoje,
+        "sex": perfil["sex"] if perfil else "male",
+        "regions": {k: num(v) for k, v in sorted(regioes.items()) if v > 0},
+        "unmapped_sets": fora,
     }
 
 

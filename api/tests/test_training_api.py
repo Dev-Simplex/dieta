@@ -514,3 +514,82 @@ async def test_exercicio_leva_a_chave_do_catalogo_ate_o_desenho(client):
     w = await _sessao(client, auth, datetime.date.today(), [(supino["id"], 8, 60), (meu["id"], 10, 20)])
     chaves = {b["exercise_id"]: b["external_id"] for b in w["exercises"]}
     assert chaves == {supino["id"]: "0025", meu["id"]: None}
+
+
+async def _exercicio(client, auth, busca):
+    return (await client.get("/training/exercises", params={"q": busca}, headers=auth)).json()[0]["id"]
+
+
+async def test_mapa_muscular_conta_a_janela_de_7_dias_e_as_series_fora_do_boneco(client):
+    _email, _tok, auth = await nova_conta(client)
+    vazio = (await client.get("/training/muscle-map", headers=auth)).json()
+    assert vazio["regions"] == {} and vazio["unmapped_sets"] == 0  # semana vazia
+
+    supino = await _exercicio(client, auth, "Supino reto com barra")
+    meu = (
+        await client.post(
+            "/training/exercises",
+            headers=auth,
+            json={"name": "Treino de perna caseiro", "muscle_group": "pernas"},
+        )
+    ).json()["id"]
+    hoje = today_local()
+    # hoje−6 é o primeiro dia da janela; hoje−7 já ficou de fora
+    await _sessao(client, auth, hoje - datetime.timedelta(days=6), [(supino, 8, 60)])
+    await _sessao(client, auth, hoje - datetime.timedelta(days=7), [(supino, 8, 60), (supino, 8, 60)])
+    w = await _sessao(client, auth, hoje, [(meu, 10, 20)])
+    # aquecimento e série não feita não contam
+    for corpo in ({"is_warmup": True}, {"done": False}):
+        r = await client.post(
+            f"/training/workouts/{w['id']}/sets",
+            headers=auth,
+            json={"exercise_id": supino, "reps": 5} | corpo,
+        )
+        assert r.status_code == 201, r.text
+
+    r = await client.get("/training/muscle-map", headers=auth)
+    assert r.status_code == 200, r.text
+    mapa = r.json()
+    assert mapa["from"] == (hoje - datetime.timedelta(days=6)).isoformat()
+    assert mapa["to"] == hoje.isoformat()
+    assert mapa["regions"]["chest"] == 1.0
+    # o supino 0025 tem tríceps e ombros como secundários: 0,4 cada, vindos do JOIN com `exercises`
+    assert mapa["regions"]["triceps"] == 0.4
+    assert mapa["regions"]["deltoids"] == 0.4
+    assert all(v > 0 for v in mapa["regions"].values())
+    assert mapa["unmapped_sets"] == 1  # o exercício da pessoa, de pernas, sem músculo principal
+
+
+async def test_mapa_muscular_nao_mistura_contas(client):
+    _a, _ta, auth_a = await nova_conta(client)
+    _b, _tb, auth_b = await nova_conta(client)
+    supino = await _exercicio(client, auth_a, "Supino reto com barra")
+    await _sessao(client, auth_a, today_local(), [(supino, 8, 60), (supino, 8, 60)])
+
+    de_a = (await client.get("/training/muscle-map", headers=auth_a)).json()
+    de_b = (await client.get("/training/muscle-map", headers=auth_b)).json()
+    assert de_a["regions"]["chest"] == 2.0
+    assert de_a["regions"]["triceps"] == 0.8
+    assert de_b["regions"] == {} and de_b["unmapped_sets"] == 0
+
+
+async def test_mapa_muscular_escolhe_o_boneco_pelo_sexo_do_perfil(client):
+    _email, _tok, auth = await nova_conta(client)
+    assert (await client.get("/training/muscle-map", headers=auth)).json()["sex"] == "male"  # sem perfil
+    for sexo in ("female", "male"):
+        r = await client.put(
+            "/profile", headers=auth, json={"sex": sexo, "birth_date": "1990-01-01", "height_cm": 170}
+        )
+        assert r.status_code == 200, r.text
+        assert (await client.get("/training/muscle-map", headers=auth)).json()["sex"] == sexo
+
+
+async def test_mapa_muscular_usa_o_dia_e_o_fuso_da_pessoa(client):
+    _email, _tok, auth = await nova_conta(client)
+    fuso = "Pacific/Kiritimati"  # UTC+14: o dia civil difere do de Cuiabá em 18 das 24 horas
+    assert (await client.patch("/auth/timezone", headers=auth, json={"timezone": fuso})).status_code == 200
+
+    mapa = (await client.get("/training/muscle-map", headers=auth)).json()
+    hoje = datetime.datetime.now(ZoneInfo(fuso)).date()
+    assert mapa["to"] == hoje.isoformat()
+    assert mapa["from"] == (hoje - datetime.timedelta(days=6)).isoformat()
