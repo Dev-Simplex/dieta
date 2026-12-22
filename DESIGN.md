@@ -316,7 +316,9 @@ Os três macros. Cada um é um par: a cor **viva**, para barra, ponto e listra; 
 
 ### Tertiary
 
-- **Verde de conta fechada** (`ok`): pastilha de dia fechado e de "cabe hoje".
+- **Verde de confirmação** (`ok`): pastilha de dia fechado, de "cabe hoje" e da soma dos
+  macros em 100 %, aviso de fim do descanso ("Próxima série"), selo de recorde e presença no
+  calendário de treinos. Diz "isso está certo ou concluído".
 - **Vermelho de passou** (`over`) e **lavagem de passou** (`over-wash`): valor acima da meta,
   barra estourada, mensagem de erro, botão de apagar. É o único vermelho do app e não se usa
   decorativamente.
@@ -443,6 +445,11 @@ principal de tela é 48 px e os controles de um toque (marca de estado, contador
 conteúdo: ela é montada por portal dentro de `#action-slot`, logo acima da barra de abas, onde
 acompanha a mesma coluna e o mesmo recuo seguro. Uma tela, uma ação nesse encaixe.
 
+A exceção é a sessão de treino aberta: o painel de descanso divide o encaixe com "Terminar
+treino". Ele aparece ao marcar uma série com descanso e fica enquanto conta e durante o aviso
+de fim. Não é uma segunda ação, mostra o estado da sessão; fica acima de "Terminar treino",
+que continua como a ação principal.
+
 ## Elevation & Depth
 
 O app é de superfícies flutuantes, não de contornos. Não existe borda em volta de cartão: o
@@ -529,9 +536,12 @@ bloco de texto em cápsula promete interação que não existe.
 
 Pastilha em cápsula, 4×11 px de forro, 12,5 px em peso 700, com quatro leituras: neutra
 (`card-2` + tinta 2), da marca (`brand-wash` + coral fundo, usada em "agora" e em "cabe X
-kcal"), de conta fechada (`ok` a 14 % + verde) e de excesso (`over-wash` + vermelho). Botões
-de escolha rápida — porção, grupo, dia do plano, fator de atividade — usam `btn-sm btn-pill` e
-viram `btn-primary` quando escolhidos.
+kcal"), de confirmação (`ok` a 14 % + verde, usada em "dia fechado", "cabe hoje", na soma dos
+macros em 100 % e no selo de recorde) e de excesso (`over-wash` + vermelho). O verde também
+marca o fim do descanso ("Próxima série") e a presença no calendário de treinos: "isso está
+certo ou concluído".
+Botões de escolha rápida — porção, grupo, dia do plano, fator de atividade — usam
+`btn-sm btn-pill` e viram `btn-primary` quando escolhidos.
 
 ### Cards / Containers
 
