@@ -1126,14 +1126,13 @@ async def training_progress(
                 )
             )
             validas = [x for x in sets if not x["is_warmup"] and x["reps"] and x["load_kg"] is not None]
+            estimativas = [e for x in validas if (e := epley_1rm(x["load_kg"], x["reps"])) is not None]
             historico.append(
                 {
                     "date": sessao["date"],
                     "sets": [set_out(x) for x in sets],
                     "volume_kg": num(sum((Decimal(x["reps"]) * x["load_kg"] for x in validas), Decimal(0))),
-                    "one_rm_kg": num(
-                        max((epley_1rm(x["load_kg"], x["reps"]) for x in validas), default=None)
-                    ),
+                    "one_rm_kg": num(max(estimativas, default=None)),
                 }
             )
         item = row(

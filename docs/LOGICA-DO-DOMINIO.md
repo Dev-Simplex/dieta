@@ -111,12 +111,14 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
   O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
   O registro rápido pelo agente ("supino 4x8 60", `POST /agent/workout`) também data a sessão no dia da pessoa.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.
-- 1RM estimado (Brzycki): `carga × 36 ÷ (37 − reps)`; com 1 rep é a própria carga e, com 37 reps ou mais, não há estimativa. Vai junto como dado; o recorde de 1RM usa o Epley.
-- Volume = Σ reps × carga das séries feitas, sem aquecimento. O cartão Recordes mostra o maior 1RM estimado (Epley) por exercício.
+- **Teto do 1RM:** só há estimativa até 12 repetições (`TETO_REPS_1RM`). Com 13 ou mais, o 1RM sai vazio (`null`) nos dois métodos, na API e no MCP (`one_rm_kg`, `one_rm_brzycki_kg`): a estimativa de muitas repetições não é confiável (100 kg × 36 daria 3.600 kg pelo Brzycki).
+- 1RM estimado (Brzycki): `carga × 36 ÷ (37 − reps)`; com 1 rep é a própria carga. Vai junto como dado; o recorde de 1RM usa o Epley.
+- Volume = Σ reps × carga das séries feitas, sem aquecimento. O cartão Recordes mostra o maior 1RM estimado (Epley) por exercício e só considera séries com 1RM, isto é, até 12 repetições; exercício que só tem séries acima do teto fica fora da lista.
 - Recorde na sessão: uma série bate o recorde de **carga**, de **1RM** (Epley) ou de **volume** (reps × carga da série) quando supera estritamente a melhor marca do exercício nas sessões anteriores, contadas por `(date, created_at)`. Só contam séries feitas, sem aquecimento, com reps > 0 e carga > 0.
+  - Série acima do teto de 12 repetições não compete no 1RM e não dá selo de 1RM; os recordes de carga e de volume continuam valendo para ela. Sem marca anterior de 1RM válida do exercício (só séries acima do teto), também não há selo de 1RM, como na regra de "primeira vez".
   - Na primeira vez no exercício, sem histórico, não há selo.
   - Em cada tipo, só a melhor série da sessão leva o selo; ele migra se uma série seguinte for melhor, e no empate fica com a de menor número de série.
-  - O servidor calcula na leitura (nada é gravado) e devolve `records` em cada série da sessão; a tela só mostra o selo.
+  - O servidor calcula na leitura (nada é gravado) e devolve `records` em cada série da sessão; a tela só mostra o selo. A conta roda só na leitura de uma sessão: na listagem (`GET /training/workouts`) `records` sai `[]` em toda série.
 - Calorias do treino **não** entram na meta (o fator de atividade já embute). Só informação.
 - Catálogo global: os exercícios do ExerciseDB v1 com nome em português (`db/seeds/README.md`), mais o que a pessoa
   cadastra na camada `user`. Os exercícios comuns de academia (`is_common`) vêm primeiro.

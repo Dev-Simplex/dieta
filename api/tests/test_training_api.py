@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime
 import itertools
+import json
 import uuid
 from zoneinfo import ZoneInfo
 
@@ -219,9 +220,86 @@ async def test_serie_sem_carga_ou_fora_do_brzycki_volta_com_1rm_nulo(client):
     )
     sem_carga, muitas_reps, normal = w["exercises"][0]["sets"]
     assert sem_carga["one_rm_kg"] is None and sem_carga["one_rm_brzycki_kg"] is None
-    assert muitas_reps["one_rm_kg"] == 46.7  # Epley: 20 × 70 ÷ 30
+    assert muitas_reps["one_rm_kg"] is None  # 40 reps: acima do teto de 12, sem 1RM em nenhum método
     assert muitas_reps["one_rm_brzycki_kg"] is None  # 40 reps: fora do domínio do Brzycki
     assert normal["one_rm_kg"] == 133.3 and normal["one_rm_brzycki_kg"] == 133.3  # 100×10 pelos dois
+
+
+async def test_selo_de_uma_conta_nao_depende_das_cargas_de_outra(client):
+    _email, _tok, auth_a = await nova_conta(client)
+    _email, _tok, auth_b = await nova_conta(client)
+    supino = (
+        await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth_a)
+    ).json()[0]["id"]
+    hoje = datetime.date.today()
+    ontem = hoje - datetime.timedelta(days=1)
+
+    # B tem cargas bem maiores no mesmo exercício, antes e depois da sessão de A
+    await _sessao(client, auth_b, ontem, [(supino, 5, 200)])
+    await _sessao(client, auth_a, ontem, [(supino, 8, 80)])
+    a_hoje = await _sessao(client, auth_a, hoje, [(supino, 8, 82.5)])
+    await _sessao(client, auth_b, hoje, [(supino, 5, 300)])
+    assert _records(a_hoje, supino) == [["load", "one_rm", "volume"]]
+    a_hoje = (await client.get(f"/training/workouts/{a_hoje['id']}", headers=auth_a)).json()
+    assert _records(a_hoje, supino) == [["load", "one_rm", "volume"]]
+
+
+async def test_listagem_de_sessoes_nao_calcula_selo_e_a_leitura_da_sessao_sim(client):
+    _email, _tok, auth = await nova_conta(client)
+    supino = (
+        await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)
+    ).json()[0]["id"]
+    hoje = datetime.date.today()
+    await _sessao(client, auth, hoje - datetime.timedelta(days=1), [(supino, 8, 80)])
+    w = await _sessao(client, auth, hoje, [(supino, 8, 85)])
+    assert _records(w, supino) == [["load", "one_rm", "volume"]]
+
+    lista = (await client.get("/training/workouts", headers=auth)).json()
+    assert len(lista) == 2
+    for sessao in lista:
+        for bloco in sessao["exercises"]:
+            assert all(serie["records"] == [] for serie in bloco["sets"])
+    unica = (await client.get(f"/training/workouts/{w['id']}", headers=auth)).json()
+    assert _records(unica, supino) == [["load", "one_rm", "volume"]]
+
+
+async def test_serie_acima_do_teto_nao_da_selo_de_1rm_na_api_nem_entra_nos_recordes(client):
+    _email, _tok, auth = await nova_conta(client)
+    supino = (
+        await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)
+    ).json()[0]["id"]
+    remada = (
+        await client.get("/training/exercises", params={"q": "Remada curvada com barra"}, headers=auth)
+    ).json()[0]["id"]
+    hoje = datetime.date.today()
+    await _sessao(client, auth, hoje - datetime.timedelta(days=1), [(supino, 5, 80)])
+    w = await _sessao(client, auth, hoje, [(supino, 27, 50), (remada, 15, 30)])
+    assert _records(w, supino) == [["volume"]]  # 1RM de 50×27 não existe; o volume (1350 > 400) vale
+
+    resumo = (await client.get("/training/summary", headers=auth)).json()
+    ids = [r["exercise_id"] for r in resumo["records"]]
+    assert supino in ids and remada not in ids  # remada só tem série de 15 reps: fora da lista
+    registro_supino = next(r for r in resumo["records"] if r["exercise_id"] == supino)
+    assert registro_supino["one_rm_kg"] == 93.3  # 80×5 de ontem
+
+
+async def test_historico_do_exercicio_ignora_serie_sem_1rm(client):
+    _email, _tok, auth = await nova_conta(client)
+    supino = (
+        await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)
+    ).json()[0]["id"]
+    remada = (
+        await client.get("/training/exercises", params={"q": "Remada curvada com barra"}, headers=auth)
+    ).json()[0]["id"]
+    await _sessao(client, auth, datetime.date.today(), [(supino, 15, 60), (supino, 8, 80), (remada, 27, 30)])
+
+    r = await client.get(f"/training/exercises/{supino}/history", headers=auth)
+    assert r.status_code == 200, r.text
+    assert r.json()["sessions"][0]["one_rm_kg"] == 101.3  # só o 80×8 tem 1RM; o 60×15 fica fora do max
+
+    r = await client.get(f"/training/exercises/{remada}/history", headers=auth)
+    assert r.status_code == 200, r.text
+    assert r.json()["sessions"][0]["one_rm_kg"] is None  # só 27 reps: sem 1RM
 
 
 async def test_ferramentas_de_treino_do_mcp(client):
@@ -276,6 +354,23 @@ async def test_ferramentas_de_treino_do_mcp(client):
     assert not err and '"found":true' in txt and "next_target" in txt
     # rotina agora é só tríceps com progressão fixa: o texto traz a meta, com a carga de 30 kg
     assert "30" in txt
+
+
+async def test_progresso_do_mcp_sem_1rm_acima_do_teto(client):
+    email, _tok, auth = await nova_conta(client)
+    _, _, _, tok = await conecta(client, email)
+    acesso = tok.json()["access_token"]
+    supino = (
+        await client.get("/training/exercises", params={"q": "Supino reto com barra"}, headers=auth)
+    ).json()[0]["id"]
+    await _sessao(client, auth, datetime.date.today(), [(supino, 36, 100), (supino, 8, 80)])
+
+    err, txt = await chama(client, acesso, "get_training_progress", {"exercise": "supino reto com barra"})
+    assert not err
+    sessao = json.loads(txt)["sessions"][0]
+    assert sessao["one_rm_kg"] == 101.3  # só o 80×8 tem 1RM; o 36×100 não entra no max
+    serie = sessao["sets"][0]
+    assert serie["one_rm_kg"] is None and serie["one_rm_brzycki_kg"] is None  # não 3.600 kg
 
 
 async def test_calendario_presenca_manual_automatica_e_isolamento(client):

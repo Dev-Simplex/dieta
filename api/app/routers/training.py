@@ -393,20 +393,22 @@ async def _workout_out(conn, w: dict[str, Any], com_anterior: bool = False) -> d
     ) if w["routine_id"] else []
     pos = {str(o["exercise_id"]): i for i, o in enumerate(ordem)}
 
-    # recordes: cada série contra o histórico do exercício nas sessões anteriores, calculado na leitura
-    exercicios_ids = list(musculo)
-    historico = rows(
-        await conn.fetch(
-            "SELECT s.* FROM workout_sets s JOIN workouts h ON h.id = s.workout_id"
-            " WHERE h.user_id = $1 AND s.exercise_id = ANY($2::uuid[]) AND s.done AND NOT s.is_warmup"
-            " AND (h.date, h.created_at) < ($3::date, $4::timestamptz)",
-            w["user_id"],
-            exercicios_ids,
-            w["date"],
-            w["created_at"],
+    # recordes: cada série contra o histórico do exercício nas sessões anteriores, calculado na leitura.
+    # A listagem não mostra o selo, então não paga a consulta (issue #12): `records` sai [] em toda série.
+    recordes: list[tuple[str, ...]] = [() for _ in sets]
+    if com_anterior and musculo:
+        historico = rows(
+            await conn.fetch(
+                "SELECT s.* FROM workout_sets s JOIN workouts h ON h.id = s.workout_id"
+                " WHERE h.user_id = $1 AND s.exercise_id = ANY($2::uuid[]) AND s.done AND NOT s.is_warmup"
+                " AND (h.date, h.created_at) < ($3::date, $4::timestamptz)",
+                w["user_id"],
+                list(musculo),
+                w["date"],
+                w["created_at"],
+            )
         )
-    ) if exercicios_ids else []
-    recordes = session_records(_motor_sets(historico), ms)
+        recordes = list(session_records(_motor_sets(historico), ms))
 
     por_ex: dict[str, dict[str, Any]] = {}
     for s, bate in zip(sets, recordes, strict=True):
@@ -794,7 +796,8 @@ async def exercise_history(
                 )
             )
             validas = [s for s in sets if s["done"] and not s["is_warmup"] and s["reps"] and s["load_kg"] is not None]
-            rm = max((epley_1rm(s["load_kg"], s["reps"]) for s in validas), default=None)
+            estimativas = (epley_1rm(s["load_kg"], s["reps"]) for s in validas)
+            rm = max((e for e in estimativas if e is not None), default=None)
             saida.append(
                 {
                     "date": sessao["date"],

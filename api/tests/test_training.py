@@ -3,6 +3,7 @@ from decimal import Decimal
 import pytest
 
 from app.motor import (
+    TETO_REPS_1RM,
     ProgressionRule,
     WorkoutSet,
     best_sets,
@@ -24,6 +25,9 @@ def s(ex, n, reps, load, **p) -> WorkoutSet:
 def test_epley():
     assert epley_1rm(D("100"), 1) == D("100")
     assert epley_1rm(D("60"), 8) == D("76")
+    assert epley_1rm(D("100"), 12) == D("140")  # no teto ainda há estimativa
+    assert epley_1rm(D("100"), 13) is None  # acima do teto, não
+    assert epley_1rm(D("50"), 27) is None
     with pytest.raises(ValueError):
         epley_1rm(D("60"), 0)
 
@@ -31,11 +35,17 @@ def test_epley():
 def test_brzycki():
     assert brzycki_1rm(D("100"), 10).quantize(D("0.1")) == D("133.3")  # 100 × 36 ÷ 27
     assert brzycki_1rm(D("100"), 1) == D("100")
-    assert brzycki_1rm(D("100"), 36) == D("3600")  # 37 − 36 = 1: ainda dentro do domínio
+    assert brzycki_1rm(D("100"), 12) == D("144")  # 100 × 36 ÷ 25: no teto ainda há estimativa
+    assert brzycki_1rm(D("100"), 13) is None
+    assert brzycki_1rm(D("100"), 36) is None  # antes dava 3.600 kg; acima do teto não há 1RM
     assert brzycki_1rm(D("100"), 37) is None
     assert brzycki_1rm(D("100"), 50) is None
     with pytest.raises(ValueError):
         brzycki_1rm(D("100"), 0)
+
+
+def test_teto_de_reps_do_1rm_e_12():
+    assert TETO_REPS_1RM == 12
 
 
 def test_volume_ignores_warmup_and_undone():
@@ -196,3 +206,40 @@ def test_records_are_per_exercise():
     antes = [s("supino", 1, 8, 80), s("remada", 1, 8, 60)]
     agora = [s("supino", 1, 8, 80), s("remada", 1, 8, 62)]
     assert session_records(antes, agora) == [(), ("load", "one_rm", "volume")]
+
+
+# ---- teto de repetições do 1RM (issue #12) ------------------------------------------------
+
+
+def test_records_high_reps_get_no_one_rm_badge_but_volume_counts():
+    # antes 80×5 (carga 80, 1RM 93,3, volume 400); agora 50×27: Epley sem teto daria 95 e bateria o 1RM
+    antes = [s("supino", 1, 5, 80)]
+    agora = [s("supino", 1, 27, 50)]
+    assert session_records(antes, agora) == [("volume",)]  # 1350 > 400; carga 50 < 80; sem 1RM
+
+
+def test_records_high_reps_can_still_beat_load():
+    antes = [s("supino", 1, 5, 80)]
+    agora = [s("supino", 1, 15, 90)]
+    assert session_records(antes, agora) == [("load", "volume")]
+
+
+def test_records_one_rm_without_valid_prior_mark_gets_no_one_rm_badge():
+    # antes só 40×15 (carga 40, volume 600, sem 1RM); agora 60×8 (carga 60, volume 480, 1RM 76)
+    antes = [s("supino", 1, 15, 40)]
+    agora = [s("supino", 1, 8, 60)]
+    assert session_records(antes, agora) == [("load",)]  # sem volume (480 < 600) e sem 1RM
+
+
+def test_records_one_rm_at_the_ceiling_still_competes():
+    antes = [s("supino", 1, 12, 80)]
+    agora = [s("supino", 1, 12, 82)]
+    assert session_records(antes, agora) == [("load", "one_rm", "volume")]
+    assert session_records(antes, [s("supino", 1, 13, 82)]) == [("load", "volume")]
+
+
+def test_best_sets_ignores_sets_above_the_ceiling():
+    sets = [s("supino", 1, 15, 100), s("supino", 2, 8, 60), s("remada", 1, 20, 40)]
+    best = best_sets(sets)
+    assert best["supino"][0].set_no == 2
+    assert "remada" not in best  # só séries de 15 reps ou mais: fora da lista

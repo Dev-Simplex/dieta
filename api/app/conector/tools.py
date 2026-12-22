@@ -408,7 +408,7 @@ def build_server() -> MCPServer:
         sessions: int = Field(default=8, ge=1, le=30, description="Quantas sessões olhar."),
     ) -> str:
         """Mostra a evolução de um exercício (carga, repetições, volume, 1RM estimado por sessão) e a meta da
-        próxima sessão pela regra de progressão da rotina."""
+        próxima sessão pela regra de progressão da rotina. O 1RM fica vazio acima de 12 repetições."""
         ctx = await _ctx()
         try:
             r = await agent.training_progress(exercise, sessions, ctx)

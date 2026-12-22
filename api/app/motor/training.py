@@ -45,9 +45,17 @@ def _fmt_kg(val: Decimal) -> str:
     return s.replace(".", ",")
 
 
-def epley_1rm(load_kg: Decimal, reps: int) -> Decimal:
+# Acima disto não há 1RM estimado (Epley e Brzycki): 100 kg × 36 daria 3.600 kg e 50 kg × 27
+# bateria o recorde de um 80 kg × 5 (issue #12).
+TETO_REPS_1RM = 12
+
+
+def epley_1rm(load_kg: Decimal, reps: int) -> Decimal | None:
+    """1RM pelo Epley: carga × (1 + reps/30). Com mais de `TETO_REPS_1RM` repetições, `None`."""
     if reps <= 0 or load_kg < 0:
         raise ValueError("reps > 0 e carga >= 0")
+    if reps > TETO_REPS_1RM:
+        return None
     if reps == 1:
         return load_kg
     # carga × (1 + reps/30), multiplicando antes de dividir para não gerar dízima
@@ -55,10 +63,10 @@ def epley_1rm(load_kg: Decimal, reps: int) -> Decimal:
 
 
 def brzycki_1rm(load_kg: Decimal, reps: int) -> Decimal | None:
-    """1RM pelo Brzycki: carga × 36 ÷ (37 − reps). Fora do domínio (reps >= 37), `None`."""
+    """1RM pelo Brzycki: carga × 36 ÷ (37 − reps). Com mais de `TETO_REPS_1RM` repetições, `None`."""
     if reps <= 0 or load_kg < 0:
         raise ValueError("reps > 0 e carga >= 0")
-    if reps >= 37:
+    if reps > TETO_REPS_1RM:
         return None
     return load_kg * Decimal(36) / Decimal(37 - reps)
 
@@ -219,12 +227,16 @@ RECORD_KINDS: tuple[RecordKind, ...] = ("load", "one_rm", "volume")
 
 
 def _record_marks(s: WorkoutSet) -> dict[RecordKind, Decimal]:
+    """Marcas da série por tipo. Acima do teto de reps não há marca de 1RM (a chave não existe)."""
     assert s.reps is not None and s.load_kg is not None
-    return {
+    marks: dict[RecordKind, Decimal] = {
         "load": s.load_kg,
-        "one_rm": epley_1rm(s.load_kg, s.reps),
         "volume": Decimal(s.reps) * s.load_kg,
     }
+    one_rm = epley_1rm(s.load_kg, s.reps)
+    if one_rm is not None:
+        marks["one_rm"] = one_rm
+    return marks
 
 
 def _is_record_candidate(s: WorkoutSet) -> bool:
@@ -242,6 +254,8 @@ def session_records(
     - Só contam séries feitas, sem aquecimento, com reps > 0 e carga > 0.
     - Bater é superar estritamente a melhor marca anterior do exercício, em cada tipo.
     - Sem histórico válido do exercício (primeira vez), não há recorde.
+    - Série acima do teto de reps do 1RM não compete no 1RM; carga e volume continuam valendo. Sem marca
+      anterior de 1RM válida (só séries acima do teto), não há selo de 1RM.
     - Em cada tipo, só a melhor série da sessão leva o selo; no empate fica a de menor `set_no`.
     """
     prior: dict[str, dict[RecordKind, Decimal]] = {}
@@ -259,7 +273,8 @@ def session_records(
         if not _is_record_candidate(s) or s.exercise_id not in prior:
             continue
         for kind, value in _record_marks(s).items():
-            if value <= prior[s.exercise_id][kind]:
+            before = prior[s.exercise_id].get(kind)
+            if before is None or value <= before:
                 continue
             key = (s.exercise_id, kind)
             held = winners.get(key)
@@ -273,13 +288,15 @@ def session_records(
 
 
 def best_sets(sets: Iterable[WorkoutSet]) -> dict[str, tuple[WorkoutSet, Decimal]]:
-    """Por exercício, a série com maior 1RM estimado (a candidata a recorde)."""
+    """Por exercício, a série com maior 1RM estimado (a candidata a recorde). Série sem 1RM fica fora."""
     best: dict[str, tuple[WorkoutSet, Decimal]] = {}
     for s in sets:
         if not _is_work_set(s):
             continue
         assert s.reps is not None and s.load_kg is not None
         e1rm = epley_1rm(s.load_kg, s.reps)
+        if e1rm is None:
+            continue
         if s.exercise_id not in best or e1rm > best[s.exercise_id][1]:
             best[s.exercise_id] = (s, e1rm)
     return best
