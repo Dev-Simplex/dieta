@@ -1,6 +1,7 @@
 /** O painel de descanso mora no encaixe de ação, acima de "Terminar treino": é o estado da
  *  sessão agora, não uma segunda ação flutuando sobre o conteúdo. A conta está em `lib/descanso`. */
 import { useEffect, useState } from "react";
+import { pedirPermissao, podePedirPermissao } from "../lib/aviso";
 import { EXTRA_S, minSeg, type Descanso } from "../lib/descanso";
 
 export function PainelDescanso({ d }: { d: Descanso }) {
@@ -39,6 +40,12 @@ function Painel({ d }: { d: Descanso }) {
   // até o primeiro tique depois de recomeçar, o relógio está um pouco atrás; o teto evita mostrar mais que o total
   const restanteMs = d.acabou ? 0 : Math.min(totalMs, Math.max(0, d.fim - agora));
   const fracao = totalMs > 0 ? restanteMs / totalMs : 0;
+  // a permissão é pedida aqui, num toque, e a linha some com qualquer resposta (concedida, negada ou ignorada)
+  const [oferta, setOferta] = useState(podePedirPermissao);
+  const pedir = () => {
+    setOferta(false);
+    void pedirPermissao();
+  };
 
   // no fim o painel troca de cor e de frase: verde de "pode ir", grande o bastante para ver de relance
   return (
@@ -80,6 +87,15 @@ function Painel({ d }: { d: Descanso }) {
           {d.acabou ? "Fechar" : "Pular"}
         </button>
       </div>
+      {oferta && (
+        <button
+          className="btn btn-ghost btn-sm"
+          style={{ marginTop: 6, fontSize: 12.5 }}
+          onClick={pedir}
+        >
+          Avisar com a tela bloqueada
+        </button>
+      )}
       <div className="meter" style={{ marginTop: 8 }} aria-hidden="true">
         <i
           style={{

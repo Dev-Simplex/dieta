@@ -8,6 +8,7 @@
  *  acaba ou fecha. Quem conta os segundos é o painel (`components/Descanso`).
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { avisarFimDoDescanso, fecharAviso } from "./aviso";
 
 const CHAVE = "dieta.descanso";
 export const DESCANSO_PADRAO_S = 90;
@@ -70,9 +71,15 @@ export function useDescanso(workoutId: string | null) {
   // cópia sempre atual do estado: quem chama depois (o erro do servidor ao salvar a série, por
   // exemplo) traz a função do render do clique, e o `estado` daquele render já ficou velho
   const atual = useRef(estado);
+  // a sessão de agora, lida pelo alarme sem refazê-lo a cada mudança
+  const sessao = useRef(workoutId);
+  useEffect(() => {
+    sessao.current = workoutId;
+  }, [workoutId]);
 
   const trocar = useCallback((e: Estado | null) => {
     atual.current = e;
+    void fecharAviso();
     gravar(e);
     setEstado(e);
     setAcabou(false);
@@ -93,6 +100,8 @@ export function useDescanso(workoutId: string | null) {
         if (atraso < VIBRA_ATE_MS && document.visibilityState === "visible" && "vibrate" in navigator) {
           navigator.vibrate([200, 100, 200]);
         }
+        // com a tela bloqueada ou o app em segundo plano, o aviso vai por notificação do sistema (melhor esforço)
+        if (document.visibilityState !== "visible" && estado.workoutId === sessao.current) void avisarFimDoDescanso();
       },
       Math.max(0, estado.fim - Date.now()),
     );
@@ -100,6 +109,7 @@ export function useDescanso(workoutId: string | null) {
     // ao voltar à aba, o alarme pode ainda não ter disparado (o navegador segura alarmes em segundo plano)
     const aoVoltar = () => {
       if (document.visibilityState !== "visible") return;
+      void fecharAviso();
       const t = Date.now();
       if (t >= estado.fim + AVISO_MS) trocar(null);
       else if (t >= estado.fim) setAcabou(true);

@@ -37,6 +37,19 @@ npm run dev          # http://127.0.0.1:5173 — o proxy /api fala com a API em 
 npm run build        # tsc + vite build
 ```
 
+Para testar o aviso de fim do descanso com a tela bloqueada no Android (o service worker só existe no build, não no
+`npm run dev`, e a notificação exige contexto seguro):
+
+```bash
+cd web
+npm run build && npm run preview     # com a API no ar; anote a porta que o preview mostrar
+```
+
+Ligue o celular ao PC por cabo USB (depuração USB ativa), abra `chrome://inspect/#devices` no Chrome do PC, ative
+"Port forwarding" para a porta do preview e abra `localhost:<porta>` no Chrome do celular: `localhost` conta como
+contexto seguro. No treino, toque em "Avisar com a tela bloqueada", permita, marque uma série, bloqueie a tela e
+espere o fim do descanso.
+
 Para criar uma conta pela linha de comando (o cadastro pela tela também funciona):
 
 ```bash

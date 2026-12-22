@@ -22,6 +22,8 @@ export default defineConfig({
         icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
       },
       workbox: {
+        // clique na notificação de fim do descanso (public/sw-aviso.js): abre o app em /treino
+        importScripts: ["sw-aviso.js"],
         // /api e as rotas do conector MCP (OAuth e /mcp) são da API: sem isto o service worker serve a
         // tela do app no lugar da tela de permissão e quem já instalou o app não consegue ligar o Claude.
         navigateFallbackDenylist: [/^\/(api|mcp|authorize|token|register|revoke|oauth|\.well-known)(\/|\?|$)/],
