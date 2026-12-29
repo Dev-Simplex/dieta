@@ -103,6 +103,7 @@ export default function Onboarding() {
     fiber_g: "",
     water_ml: "",
   });
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   // o que já existe: quem volta aqui para atualizar a base vê os valores de hoje, não campos vazios
   const existing = useQuery({ queryKey: ["slots"], queryFn: () => get<Slot[]>("/plan/slots") });
@@ -134,6 +135,7 @@ export default function Onboarding() {
   useEffect(() => {
     const p = current.data?.period;
     if (!p) return;
+    setDetailsOpen(true);
     const txt = (v: number | null) => (v == null ? "" : String(v));
     setGoal((g) => ({
       ...g,
@@ -187,6 +189,12 @@ export default function Onboarding() {
       ? (numOrNull(goal.carb_pct) ?? 0) + (numOrNull(goal.protein_pct) ?? 0) + (numOrNull(goal.fat_pct) ?? 0)
       : 100;
   const splitOk = Math.abs(splitSum - 100) < 0.5;
+  const detailsHaveError = !splitOk || (goal.bmr_formula === "katch" && !numOrNull(goal.body_fat_pct));
+  const showDetails = detailsOpen || detailsHaveError;
+  const changeDetail = (change: Partial<GoalDraft>) => {
+    setDetailsOpen(true);
+    setGoal((current) => ({ ...current, ...change }));
+  };
 
   const preview = useQuery({
     queryKey: ["goal-preview", JSON.stringify(payload)],
@@ -467,58 +475,18 @@ export default function Onboarding() {
               )}
             </section>
 
-            <section className="card card-pad mt-4 grid gap-4 enter" aria-label="peso e ajuste">
-              <div className="grid gap-3" style={{ gridTemplateColumns: "1fr 1fr" }}>
-                <label className="grid gap-1.5">
-                  <span className="fld-label">Peso de hoje (kg)</span>
-                  <input
-                    className="field num"
-                    type="number"
-                    inputMode="decimal"
-                    placeholder="105"
-                    value={goal.weight_kg}
-                    onChange={(e) => setGoal({ ...goal, weight_kg: e.target.value })}
-                  />
-                </label>
-                <label className="grid gap-1.5">
-                  <span className="fld-label">Ajuste (kcal)</span>
-                  <input
-                    className="field num"
-                    type="number"
-                    inputMode="numeric"
-                    value={goal.adjustment_kcal}
-                    onChange={(e) => setGoal({ ...goal, adjustment_kcal: e.target.value })}
-                  />
-                </label>
-              </div>
-
-              <div className="grid gap-1.5">
-                <span className="fld-label">Fórmula da TMB</span>
-                <Segmented
-                  label="Fórmula da taxa metabólica"
-                  value={goal.bmr_formula}
-                  onChange={(v) => setGoal({ ...goal, bmr_formula: v })}
-                  options={[
-                    { value: "mifflin", label: "Mifflin" },
-                    { value: "harris", label: "Harris" },
-                    { value: "katch", label: "Katch" },
-                  ]}
+            <section className="card card-pad mt-4 grid gap-4 enter" aria-label="peso e fator de atividade">
+              <label className="grid gap-1.5">
+                <span className="fld-label">Peso de hoje (kg)</span>
+                <input
+                  className="field num"
+                  type="number"
+                  inputMode="decimal"
+                  placeholder="105"
+                  value={goal.weight_kg}
+                  onChange={(e) => setGoal({ ...goal, weight_kg: e.target.value })}
                 />
-              </div>
-              {goal.bmr_formula === "katch" && (
-                <label className="grid gap-1.5 enter">
-                  <span className="fld-label">% de gordura (a Katch exige)</span>
-                  <input
-                    className="field num"
-                    type="number"
-                    inputMode="decimal"
-                    placeholder="22"
-                    value={goal.body_fat_pct}
-                    onChange={(e) => setGoal({ ...goal, body_fat_pct: e.target.value })}
-                  />
-                </label>
-              )}
-
+              </label>
               <div className="grid gap-2">
                 <span className="fld-label">Fator de atividade</span>
                 <div className="flex flex-wrap gap-2">
@@ -533,15 +501,70 @@ export default function Onboarding() {
                   ))}
                 </div>
               </div>
+              <div>
+                <p style={{ color: "var(--ink-2)", fontWeight: 600, fontSize: 13.5 }}>
+                  O resto já vem pronto. Você pode mudar agora ou depois, em Ajustes.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-brand-ghost mt-2"
+                  style={{ minHeight: 44 }}
+                  aria-expanded={showDetails}
+                  aria-controls="goal-details"
+                  onClick={() => setDetailsOpen(detailsHaveError || !showDetails)}
+                >
+                  Ajustar detalhes
+                </button>
+              </div>
             </section>
 
-            <section className="card card-pad mt-4 grid gap-4 enter" aria-label="divisão dos macros">
+            <div id="goal-details" hidden={!showDetails}>
+              <section className="card card-pad mt-4 grid gap-4 enter" aria-label="ajustes da meta">
+                <label className="grid gap-1.5">
+                  <span className="fld-label">Ajuste (kcal)</span>
+                  <input
+                    className="field num"
+                    type="number"
+                    inputMode="numeric"
+                    value={goal.adjustment_kcal}
+                    onChange={(e) => setGoal({ ...goal, adjustment_kcal: e.target.value })}
+                  />
+                </label>
+                <div className="grid gap-1.5">
+                  <span className="fld-label">Fórmula da TMB</span>
+                  <Segmented
+                    label="Fórmula da taxa metabólica"
+                    value={goal.bmr_formula}
+                    onChange={(v) => changeDetail({ bmr_formula: v })}
+                    options={[
+                      { value: "mifflin", label: "Mifflin" },
+                      { value: "harris", label: "Harris" },
+                      { value: "katch", label: "Katch" },
+                    ]}
+                  />
+                </div>
+                {goal.bmr_formula === "katch" && (
+                  <label className="grid gap-1.5 enter">
+                    <span className="fld-label">% de gordura (a Katch exige)</span>
+                    <input
+                      className="field num"
+                      type="number"
+                      inputMode="decimal"
+                      placeholder="22"
+                      value={goal.body_fat_pct}
+                      onChange={(e) => changeDetail({ body_fat_pct: e.target.value })}
+                    />
+                  </label>
+                )}
+              </section>
+
+              <section className="card card-pad mt-4 grid gap-4 enter" aria-label="divisão dos macros">
               <div className="grid gap-1.5">
                 <span className="fld-label">Divisão dos macros</span>
                 <Segmented
                   label="Divisão dos macros"
                   value={goal.split_mode}
-                  onChange={(v) => setGoal({ ...goal, split_mode: v })}
+                  onChange={(v) => changeDetail({ split_mode: v })}
                   options={[
                     { value: "percent", label: "Percentual" },
                     { value: "g_per_kg", label: "g por kg" },
@@ -562,7 +585,7 @@ export default function Onboarding() {
                           type="number"
                           inputMode="decimal"
                           value={goal[k]}
-                          onChange={(e) => setGoal({ ...goal, [k]: e.target.value })}
+                          onChange={(e) => changeDetail({ [k]: e.target.value })}
                         />
                       </label>
                     ))}
@@ -642,7 +665,8 @@ export default function Onboarding() {
                   onChange={(e) => setGoal({ ...goal, target_kcal_override: e.target.value })}
                 />
               </label>
-            </section>
+              </section>
+            </div>
 
             {createGoal.isError && (
               <p role="alert" className="pt-3" style={{ color: "var(--over)", fontWeight: 600 }}>
@@ -663,11 +687,6 @@ export default function Onboarding() {
                 {createGoal.isPending ? "Criando…" : "Começar"}
               </button>
             </div>
-            <p className="pt-3" style={{ color: "var(--ink-2)", fontWeight: 600, fontSize: 13.5 }}>
-              Depois é só ir em Ajustes, pelo menu da pessoa: perfil, refeições e meta mudam quando você
-              quiser, e cada meta nova guarda a anterior no histórico. Os dias já fechados ficam com a meta que
-              valia neles.
-            </p>
           </>
         )}
       </main>

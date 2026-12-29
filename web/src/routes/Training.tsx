@@ -12,6 +12,9 @@ import type {
   Exercise,
   ProgressionKind,
   Routine,
+  TrainingCalendarMonth,
+  TrainingFrequency,
+  TrainingSchedule,
   TrainingSummary,
   Workout,
   WorkoutExercise,
@@ -63,6 +66,30 @@ export default function Training() {
     return alvo ?? DESCANSO_PADRAO_S;
   };
   const emSessao = !!aberta.data && !aberta.data.ended_at;
+  const primeiraVez = sessoes.isSuccess && sessoes.data.length === 0 && resumo.isSuccess && !abertaId;
+  const mostrandoInicio = primeiraVez && lista.isSuccess;
+  const verificandoInicio = sessoes.isPending ||
+    (sessoes.isSuccess && sessoes.data.length === 0 &&
+      (resumo.isPending || (primeiraVez && lista.isPending)));
+  const diasTreino = useQuery({
+    queryKey: ["training-calendar-schedule"],
+    queryFn: () => get<TrainingSchedule>("/training/calendar/schedule"),
+    enabled: mostrandoInicio,
+  });
+  const calendario = useQuery({
+    queryKey: ["training-calendar", undefined, undefined],
+    queryFn: () => get<TrainingCalendarMonth>("/training/calendar"),
+    enabled: mostrandoInicio,
+  });
+  const frequencia = useQuery({
+    queryKey: ["training-calendar-frequency"],
+    queryFn: () => get<TrainingFrequency>("/training/calendar/summary"),
+    enabled: mostrandoInicio,
+  });
+  const mostrarCalendario = !mostrandoInicio || !!diasTreino.data?.effective_from ||
+    !!diasTreino.data?.weekdays.length || !!frequencia.data?.year.visits ||
+    !!calendario.data?.days.some((day) => day.manual || day.overridden) ||
+    diasTreino.isError || calendario.isError || frequencia.isError;
 
   const comecar = useMutation({
     mutationFn: (routine_id: string | null) => post<Workout>("/training/workouts", { routine_id }),
@@ -91,9 +118,13 @@ export default function Training() {
             />
             <TrainingCalendar />
           </>
+        ) : verificandoInicio ? (
+          <section className="card card-pad enter" aria-label="carregando treino">
+            <div className="skeleton" style={{ height: 110 }} />
+          </section>
         ) : (
           <>
-            <section className="card card-pad enter" aria-label="esta semana">
+            {!mostrandoInicio && <section className="card card-pad enter" aria-label="esta semana">
               <h2 style={{ fontSize: 17, fontWeight: 800 }}>Esta semana</h2>
               {resumo.isPending ? (
                 <div className="skeleton mt-2" style={{ height: 56 }} />
@@ -116,9 +147,21 @@ export default function Training() {
                   )}
                 </>
               )}
-            </section>
+            </section>}
 
-            <section className="card mt-4 enter" aria-label="rotinas">
+            {mostrandoInicio && lista.data.length === 0 ? (
+              <section className="card card-pad enter" aria-label="seu primeiro treino">
+                <h2 style={{ fontSize: 17, fontWeight: 800 }}>Seu primeiro treino</h2>
+                <p className="pt-2" style={{ color: "var(--ink-2)", fontWeight: 600, fontSize: 13.5 }}>
+                  Crie uma rotina para deixar exercícios, séries e repetições prontos. Para começar sem rotina,
+                  toque em Começar treino no rodapé.
+                </p>
+                <button className="btn btn-brand-ghost mt-3" style={{ minHeight: 44 }}
+                  onClick={() => setEditando({ nova: true })}>
+                  Criar rotina
+                </button>
+              </section>
+            ) : <section className={`card ${mostrandoInicio ? "" : "mt-4 "}enter`} aria-label="rotinas">
               <div className="card-pad flex items-baseline justify-between" style={{ paddingBottom: 8 }}>
                 <h2 style={{ fontSize: 17, fontWeight: 800 }}>Rotinas</h2>
                 <button className="btn btn-brand-ghost btn-sm" onClick={() => setEditando({ nova: true })}>
@@ -167,11 +210,11 @@ export default function Training() {
                   e repetições de alvo. A sessão nasce dela já montada.
                 </p>
               )}
-            </section>
+            </section>}
 
-            <TrainingCalendar />
+            {mostrarCalendario && <TrainingCalendar />}
 
-            <MapaMuscular />
+            {!mostrandoInicio && <MapaMuscular />}
 
             {resumo.data && resumo.data.records.length > 0 && (
               <section className="card mt-4 enter" aria-label="recordes">
