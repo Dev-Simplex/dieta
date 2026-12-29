@@ -4,7 +4,7 @@
  *  Por isso o anterior vem na mesma linha da série de hoje, e marcar a série feita
  *  é um toque no círculo, como "comi" na tela Hoje.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { del, get, patch, post } from "../lib/api";
@@ -429,6 +429,23 @@ function ExercicioCard({
   // série nova nasce com o que a última tinha: na academia se repete a carga e se
   // muda uma coisa de cada vez
   const ultima = bloco.sets[bloco.sets.length - 1];
+  const feitas = bloco.sets.filter((s) => s.done).length;
+  const total = bloco.sets.length;
+  const concluido = total > 0 && feitas === total;
+  const primeiraPendente = bloco.sets.find((s) => !s.done)?.id;
+  const proximaSerie = bloco.sets.reduce((maior, s) => Math.max(maior, s.set_no), 0) + 1;
+  const [anunciarProgresso, setAnunciarProgresso] = useState(false);
+  const ultimoToqueGuiado = useRef(0);
+  const permitirMarcacao = (guiada: boolean) => {
+    const agora = Date.now();
+    if (agora - ultimoToqueGuiado.current < 500) return false;
+    if (guiada) ultimoToqueGuiado.current = agora;
+    return true;
+  };
+  const atualizar = () => {
+    setAnunciarProgresso(true);
+    onMudou();
+  };
   const incluir = useMutation({
     mutationFn: () =>
       post(`/training/workouts/${workoutId}/sets`, {
@@ -437,7 +454,7 @@ function ExercicioCard({
         load_kg: ultima?.load_kg ?? null,
         done: false,
       }),
-    onSuccess: onMudou,
+    onSuccess: atualizar,
   });
 
   return (
@@ -480,6 +497,22 @@ function ExercicioCard({
             </p>
           </div>
         )}
+        <div className="mt-3">
+          <div className="flex items-start gap-1.5"
+            style={{ fontSize: 13.5, fontWeight: 700, color: concluido ? "var(--ok)" : "var(--ink-2)" }}
+            aria-live={anunciarProgresso ? "polite" : "off"} aria-atomic="true">
+            {concluido && <span aria-hidden="true"><IconCheck size={17} /></span>}
+            <span className="min-w-0">
+              {concluido && "Exercício concluído · "}
+              <span className="num">{feitas} de {total}</span>{" "}
+              {total === 1 ? "série concluída" : "séries concluídas"}
+            </span>
+          </div>
+          <div className="meter mt-2" aria-hidden="true">
+            <i style={{ transform: `scaleX(${total > 0 ? feitas / total : 0})`,
+              background: concluido ? "var(--ok)" : "var(--brand)" }} />
+          </div>
+        </div>
       </div>
 
       <div className="px-4">
@@ -488,7 +521,9 @@ function ExercicioCard({
             key={s.id}
             serie={s}
             anterior={bloco.previous?.sets[i] ?? null}
-            onMudou={onMudou}
+            primeiraPendente={s.id === primeiraPendente}
+            permitirMarcacao={permitirMarcacao}
+            onMudou={atualizar}
             onFeita={() => onSerieFeita(s.id, bloco.exercise_id)}
             onDesfeita={() => onSerieDesfeita(s.id)}
           />
@@ -496,13 +531,17 @@ function ExercicioCard({
       </div>
 
       <div className="px-4 pb-4 pt-2">
-        <button
-          className="btn btn-brand-ghost btn-sm"
-          disabled={incluir.isPending}
-          onClick={() => incluir.mutate()}
-        >
-          <IconPlus size={16} /> série
-        </button>
+        {concluido ? (
+          <button className="btn" style={acaoSerieStyle} disabled={incluir.isPending}
+            onClick={() => { if (permitirMarcacao(true)) incluir.mutate(); }}>
+            <IconPlus size={18} /> Fazer série <span className="num">{proximaSerie}</span>
+          </button>
+        ) : (
+          <button className="btn btn-brand-ghost btn-sm" disabled={incluir.isPending}
+            onClick={() => { if (permitirMarcacao(true)) incluir.mutate(); }}>
+            <IconPlus size={16} /> série
+          </button>
+        )}
       </div>
     </section>
   );
@@ -510,25 +549,42 @@ function ExercicioCard({
 
 const ROTULO_RECORDE = { load: "carga", one_rm: "1RM", volume: "volume" } as const;
 const EXTENSO_RECORDE = { load: "carga", one_rm: "1RM estimado", volume: "volume" } as const;
+const acaoSerieStyle = { width: "100%", minHeight: 48, background: "var(--brand-wash)", color: "var(--brand-on-card)" };
 
 function SerieLinha({
   serie,
   anterior,
+  primeiraPendente,
+  permitirMarcacao,
   onMudou,
   onFeita,
   onDesfeita,
 }: {
   serie: WorkoutSet;
   anterior: WorkoutSet | null;
+  primeiraPendente: boolean;
+  permitirMarcacao: (guiada: boolean) => boolean;
   onMudou: () => void;
   onFeita: () => void;
   onDesfeita: () => void;
 }) {
   const [reps, setReps] = useState(serie.reps ?? 0);
   const [carga, setCarga] = useState(serie.load_kg ?? 0);
+  const [marcandoPendente, setMarcandoPendente] = useState(false);
+  const acaoPressionada = useRef(false);
+  const marcando = useRef(false);
+  const filaDeSalvamento = useRef<Promise<unknown>>(Promise.resolve());
+  const valoresServidor = useRef({ reps: serie.reps ?? 0, carga: serie.load_kg ?? 0 });
+  const ultimoEnvio = useRef<{ reps: number; carga: number } | null>(null);
   useEffect(() => {
-    setReps(serie.reps ?? 0);
-    setCarga(serie.load_kg ?? 0);
+    const anterior = valoresServidor.current;
+    const atual = { reps: serie.reps ?? 0, carga: serie.load_kg ?? 0 };
+    setReps((valor) => valor === anterior.reps ? atual.reps : valor);
+    setCarga((valor) => valor === anterior.carga ? atual.carga : valor);
+    valoresServidor.current = atual;
+    if (ultimoEnvio.current?.reps === atual.reps && ultimoEnvio.current.carga === atual.carga) {
+      ultimoEnvio.current = null;
+    }
   }, [serie.reps, serie.load_kg]);
 
   const salvar = useMutation({
@@ -539,28 +595,53 @@ function SerieLinha({
     mutationFn: () => del(`/training/sets/${serie.id}`),
     onSuccess: onMudou,
   });
+  const guardar = (dados: Record<string, unknown>) => {
+    const anterior = ultimoEnvio.current ?? valoresServidor.current;
+    const enviado = {
+      reps: typeof dados.reps === "number" ? dados.reps : anterior.reps,
+      carga: typeof dados.load_kg === "number" ? dados.load_kg : anterior.carga,
+    };
+    ultimoEnvio.current = enviado;
+    const proximo = filaDeSalvamento.current.catch(() => undefined).then(() => salvar.mutateAsync(dados));
+    filaDeSalvamento.current = proximo;
+    return proximo.catch((error) => {
+      if (ultimoEnvio.current === enviado) ultimoEnvio.current = null;
+      throw error;
+    });
+  };
 
   const recordes = serie.records ?? [];
   // o descanso começa no toque, não na resposta do servidor: com sinal ruim na academia, esperar
   // a resposta comeria segundos do descanso; se o servidor recusar, o descanso é desfeito
-  const marcar = () => {
+  const marcar = (guiada: boolean) => {
+    acaoPressionada.current = false;
+    if (marcando.current || !permitirMarcacao(guiada)) return;
+    marcando.current = true;
+    setMarcandoPendente(true);
     const feita = !serie.done;
     if (feita) onFeita();
     else onDesfeita();
-    salvar.mutate(
-      { done: feita, reps, load_kg: carga },
-      {
-        onError: () => {
-          if (feita) onDesfeita();
-        },
-      },
-    );
+    void guardar({ done: feita, reps, load_kg: carga })
+      .catch(() => { if (feita) onDesfeita(); })
+      .finally(() => {
+        marcando.current = false;
+        setMarcandoPendente(false);
+      });
   };
 
   return (
     <div
       className="grid items-center gap-2 py-2"
-      style={{ gridTemplateColumns: "26px 1fr 1fr 44px", borderTop: "1px solid var(--line)" }}
+      style={{ gridTemplateColumns: primeiraPendente ? "26px minmax(0, 1fr) minmax(0, 1fr)" :
+        "26px minmax(0, 1fr) minmax(0, 1fr) 44px", borderTop: "1px solid var(--line)" }}
+      onBlurCapture={(e) => {
+        if (acaoPressionada.current || marcando.current || e.currentTarget.contains(e.relatedTarget)) return;
+        const salvo = ultimoEnvio.current ?? valoresServidor.current;
+        const dados: Record<string, unknown> = {};
+        if (reps !== salvo.reps) dados.reps = reps;
+        if (carga !== salvo.carga) dados.load_kg = carga;
+        if (Object.keys(dados).length > 0) void guardar(dados).catch(() => undefined);
+      }}
     >
       <span className="num" style={{ fontWeight: 800, color: serie.done ? "var(--ink)" : "var(--ink-3)" }}>
         {serie.set_no}
@@ -574,7 +655,6 @@ function SerieLinha({
           style={{ padding: "8px 10px" }}
           value={reps}
           onChange={setReps}
-          onBlur={() => reps !== (serie.reps ?? 0) && salvar.mutate({ reps })}
           aria-label={`repetições da série ${serie.set_no}`}
         />
       </label>
@@ -587,33 +667,47 @@ function SerieLinha({
           style={{ padding: "8px 10px" }}
           value={carga}
           onChange={setCarga}
-          onBlur={() => carga !== (serie.load_kg ?? 0) && salvar.mutate({ load_kg: carga })}
           aria-label={`carga da série ${serie.set_no}`}
         />
       </label>
-      <button
-        aria-label={serie.done ? `desfazer série ${serie.set_no}` : `marcar série ${serie.set_no} como feita`}
-        disabled={salvar.isPending}
-        onClick={marcar}
-        onDoubleClick={() => {
-          // série apagada não deixa descanso órfão
-          onDesfeita();
-          remover.mutate();
-        }}
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: 999,
-          display: "grid",
-          placeItems: "center",
-          justifySelf: "end",
-          background: serie.done ? "var(--brand)" : "transparent",
-          color: serie.done ? "var(--brand-ink)" : "var(--ink-3)",
-          border: serie.done ? "none" : "2px solid var(--line-strong)",
-        }}
-      >
-        {serie.done ? <IconCheck size={19} /> : null}
-      </button>
+      {primeiraPendente ? (
+        <button className="btn" style={{ ...acaoSerieStyle, gridColumn: "1 / -1" }}
+          disabled={marcandoPendente || remover.isPending}
+          onPointerDown={() => { acaoPressionada.current = true; }}
+          onPointerCancel={() => { acaoPressionada.current = false; }}
+          onPointerLeave={() => { acaoPressionada.current = false; }}
+          onClick={() => marcar(true)}>
+          <IconCheck size={19} /> Concluir série <span className="num">{serie.set_no}</span>
+        </button>
+      ) : (
+        <button
+          aria-label={serie.done ? `desfazer série ${serie.set_no}` : `marcar série ${serie.set_no} como feita`}
+          disabled={marcandoPendente || remover.isPending}
+          onPointerDown={() => { acaoPressionada.current = true; }}
+          onPointerCancel={() => { acaoPressionada.current = false; }}
+          onPointerLeave={() => { acaoPressionada.current = false; }}
+          onClick={() => marcar(false)}
+          onDoubleClick={() => {
+            if (marcando.current || !permitirMarcacao(false)) return;
+            // série apagada não deixa descanso órfão
+            onDesfeita();
+            remover.mutate();
+          }}
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: 999,
+            display: "grid",
+            placeItems: "center",
+            justifySelf: "end",
+            background: serie.done ? "var(--brand)" : "transparent",
+            color: serie.done ? "var(--brand-ink)" : "var(--ink-3)",
+            border: serie.done ? "none" : "2px solid var(--line-strong)",
+          }}
+        >
+          {serie.done ? <IconCheck size={19} /> : null}
+        </button>
+      )}
       {recordes.length > 0 && (
         <span
           role="img"

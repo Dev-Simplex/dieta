@@ -661,6 +661,15 @@ dias anteriores, vermelha quando passou da meta e `line` no dia que nem foi aber
 sem nada registrado ainda desenha um piso de 4 px, para não sumir. Embaixo, dia da semana e
 total, com o de hoje em coral.
 
+### Séries na sessão ao vivo
+
+Cada exercício mostra séries concluídas em texto e na barra `.meter`: o preenchimento cresce por
+`scaleX()` e fica verde com ícone e “Exercício concluído” ao terminar. A primeira série pendente
+tem “Concluir série N” na largura do cartão, abaixo dos campos; as demais mantêm o círculo de
+44 px. Com todas feitas, “Fazer série N” ocupa a largura do cartão e cria a próxima série com
+repetições e carga da última. Esses botões têm 48 px, `brand-wash` e texto `brand-on-card`; o
+movimento segue `prefers-reduced-motion`.
+
 ### Calendário de treinos
 
 Na tela Treino, depois das rotinas, um cartão mostra três contagens de idas (semana, mês, ano)
