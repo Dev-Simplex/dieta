@@ -672,11 +672,14 @@ Cada exercício mostra séries concluídas em texto e na barra `.meter`: o preen
 `scaleX()` e fica verde com ícone e “Exercício concluído” ao terminar. A primeira série pendente
 tem “Concluir série N” na largura do cartão, abaixo dos campos; as demais mantêm o círculo de
 44 px. Com todas feitas, “Fazer série N” ocupa a largura do cartão e cria a próxima série com
-repetições e carga da última. Esses botões têm 48 px, `brand-wash` e texto `brand-on-card`; o
-movimento segue `prefers-reduced-motion`.
+repetições e carga da última. O primeiro “Concluir série N” da sessão é primário; se houver
+pendência em outros cartões, esses botões usam `brand-wash` e texto `brand-on-card`.
+“Terminar treino” fica quieto enquanto houver série pendente e volta a primário ao concluir
+todas. Os botões de concluir e fazer série têm 48 px; o movimento segue `prefers-reduced-motion`.
 Com a última série ainda pendente, o rodapé oferece “Remover série N” ao lado de “+ série”;
 se ela for a única, o texto é “Remover exercício”. Uma série feita precisa ser desmarcada no
-círculo antes de ser removida, e toque duplo no círculo não apaga nada.
+círculo antes de ser removida, e toque duplo no círculo não apaga nada. Os dois botões do
+rodapé têm a mesma largura, 44 px e fundo `card-2`; “Remover” usa cor de perigo.
 
 ### Calendário de treinos
 

@@ -67,6 +67,7 @@ export default function Training() {
     return alvo ?? DESCANSO_PADRAO_S;
   };
   const emSessao = !!aberta.data && !aberta.data.ended_at;
+  const primeiroExercicioPendente = aberta.data?.exercises.find((e) => e.sets.some((s) => !s.done))?.exercise_id;
   const primeiraVez = sessoes.isSuccess && sessoes.data.length === 0 && resumo.isSuccess && !abertaId;
   const mostrandoInicio = primeiraVez && lista.isSuccess;
   const verificandoInicio = sessoes.isPending ||
@@ -113,6 +114,7 @@ export default function Training() {
           <>
             <SessaoAoVivo
               sessao={aberta.data}
+              primeiroExercicioPendente={primeiroExercicioPendente}
               onMudou={recarrega}
               onSerieFeita={(setId, exerciseId) => descanso.iniciar(setId, segundosDeDescanso(exerciseId))}
               onSerieDesfeita={descanso.cancelarDa}
@@ -253,6 +255,7 @@ export default function Training() {
               <PainelDescanso d={descanso} proxima={proximaSerie(aberta.data, descanso.setId)} />
               <TerminarBotao
                 sessao={aberta.data}
+                temPendente={!!primeiroExercicioPendente}
                 onPronto={() => {
                   descanso.fechar();
                   recarrega();
@@ -313,14 +316,16 @@ function proximaSerie(sessao: Workout, setId: string | null): ProximaSerie {
   return "concluido";
 }
 
-function TerminarBotao({ sessao, onPronto }: { sessao: Workout; onPronto: () => void }) {
+function TerminarBotao({ sessao, temPendente, onPronto }: {
+  sessao: Workout; temPendente: boolean; onPronto: () => void;
+}) {
   const terminar = useMutation({
     mutationFn: () => patch(`/training/workouts/${sessao.id}`, { ended: true }),
     onSuccess: onPronto,
   });
   return (
     <button
-      className="btn btn-primary"
+      className={temPendente ? "btn" : "btn btn-primary"}
       style={{ minHeight: 48 }}
       disabled={terminar.isPending}
       onClick={() => terminar.mutate()}
@@ -339,10 +344,11 @@ type AvisosDeSerie = {
 /** A sessão em andamento: um cartão por exercício, a série de hoje e a da última vez. */
 function SessaoAoVivo({
   sessao,
+  primeiroExercicioPendente,
   onMudou,
   onSerieFeita,
   onSerieDesfeita,
-}: { sessao: Workout; onMudou: () => void } & AvisosDeSerie) {
+}: { sessao: Workout; primeiroExercicioPendente?: string; onMudou: () => void } & AvisosDeSerie) {
   const [incluir, setIncluir] = useState(false);
 
   return (
@@ -369,6 +375,7 @@ function SessaoAoVivo({
           key={e.exercise_id}
           workoutId={sessao.id}
           bloco={e}
+          concluirPrimaria={e.exercise_id === primeiroExercicioPendente}
           onMudou={onMudou}
           onSerieFeita={onSerieFeita}
           onSerieDesfeita={onSerieDesfeita}
@@ -397,12 +404,14 @@ function SessaoAoVivo({
 function ExercicioCard({
   workoutId,
   bloco,
+  concluirPrimaria,
   onMudou,
   onSerieFeita,
   onSerieDesfeita,
 }: {
   workoutId: string;
   bloco: WorkoutExercise;
+  concluirPrimaria: boolean;
   onMudou: () => void;
 } & AvisosDeSerie) {
   // série nova nasce com o que a última tinha: na academia se repete a carga e se
@@ -518,6 +527,7 @@ function ExercicioCard({
             serie={s}
             anterior={bloco.previous?.sets[i] ?? null}
             primeiraPendente={s.id === primeiraPendente}
+            concluirPrimaria={concluirPrimaria && s.id === primeiraPendente}
             permitirMarcacao={permitirMarcacao}
             removendo={remover.isPending && s.id === ultima?.id}
             onSalvarPendente={s.id === ultima?.id ? (promise) => {
@@ -539,15 +549,19 @@ function ExercicioCard({
             <IconPlus size={18} /> Fazer série <span className="num">{proximaSerie}</span>
           </button>
         ) : (
-          <div className="flex items-center justify-between gap-2">
-            <button className="btn btn-brand-ghost btn-sm" disabled={incluir.isPending || remover.isPending || removidaId === ultima?.id}
+          <div className="flex items-center gap-2">
+            <button className="btn btn-sm"
+              style={acaoRodapeSerieStyle}
+              disabled={incluir.isPending || remover.isPending || removidaId === ultima?.id}
               onClick={() => { if (permitirMarcacao(true)) incluir.mutate(); }}>
               <IconPlus size={16} /> série
             </button>
             {ultima && !ultima.done && (
-              <button className="btn btn-ghost btn-sm"
+              <button className="btn btn-danger btn-sm"
+                style={{ ...acaoRodapeSerieStyle, background: "var(--card-2)" }}
                 disabled={incluir.isPending || remover.isPending || marcandoId === ultima.id || removidaId === ultima.id}
                 onClick={() => { if (permitirMarcacao(true)) remover.mutate(ultima.id); }}>
+                <IconMinus size={15} />
                 {total === 1 ? "Remover exercício" : <>Remover série <span className="num">{ultima.set_no}</span></>}
               </button>
             )}
@@ -566,11 +580,13 @@ function ExercicioCard({
 const ROTULO_RECORDE = { load: "carga", one_rm: "1RM", volume: "volume" } as const;
 const EXTENSO_RECORDE = { load: "carga", one_rm: "1RM estimado", volume: "volume" } as const;
 const acaoSerieStyle = { width: "100%", minHeight: 48, background: "var(--brand-wash)", color: "var(--brand-on-card)" };
+const acaoRodapeSerieStyle = { flex: "1 1 0", minWidth: 0, minHeight: 44, padding: "0 5px", gap: 4, fontSize: 12.5, whiteSpace: "nowrap" as const };
 
 function SerieLinha({
   serie,
   anterior,
   primeiraPendente,
+  concluirPrimaria,
   permitirMarcacao,
   removendo,
   onSalvarPendente,
@@ -582,6 +598,7 @@ function SerieLinha({
   serie: WorkoutSet;
   anterior: WorkoutSet | null;
   primeiraPendente: boolean;
+  concluirPrimaria: boolean;
   permitirMarcacao: (guiada: boolean) => boolean;
   removendo: boolean;
   onSalvarPendente?: (promise: Promise<Workout>) => void;
@@ -694,7 +711,8 @@ function SerieLinha({
         />
       </label>
       {primeiraPendente ? (
-        <button className="btn" style={{ ...acaoSerieStyle, gridColumn: "1 / -1" }}
+        <button className={concluirPrimaria ? "btn btn-primary" : "btn"}
+          style={{ ...(concluirPrimaria ? { width: "100%", minHeight: 48 } : acaoSerieStyle), gridColumn: "1 / -1" }}
           disabled={marcandoPendente || removendo}
           onPointerDown={() => { acaoPressionada.current = true; }}
           onPointerCancel={() => { acaoPressionada.current = false; }}
