@@ -435,7 +435,10 @@ function ExercicioCard({
   const primeiraPendente = bloco.sets.find((s) => !s.done)?.id;
   const proximaSerie = bloco.sets.reduce((maior, s) => Math.max(maior, s.set_no), 0) + 1;
   const [anunciarProgresso, setAnunciarProgresso] = useState(false);
+  const [removidaId, setRemovidaId] = useState<string | null>(null);
+  const [marcandoId, setMarcandoId] = useState<string | null>(null);
   const ultimoToqueGuiado = useRef(0);
+  const ultimoSalvamento = useRef<{ id: string; promise: Promise<Workout> } | null>(null);
   const permitirMarcacao = (guiada: boolean) => {
     const agora = Date.now();
     if (agora - ultimoToqueGuiado.current < 500) return false;
@@ -455,6 +458,20 @@ function ExercicioCard({
         done: false,
       }),
     onSuccess: atualizar,
+  });
+  const remover = useMutation({
+    mutationFn: async (setId: string) => {
+      if (ultimoSalvamento.current?.id === setId) {
+        const salvo = await ultimoSalvamento.current.promise.catch(() => null);
+        if (salvo?.exercises.some((ex) => ex.sets.some((s) => s.id === setId && s.done))) return false;
+      }
+      await del(`/training/sets/${setId}`);
+      return true;
+    },
+    onSuccess: (apagou, setId) => {
+      if (apagou) setRemovidaId(setId);
+      atualizar();
+    },
   });
 
   return (
@@ -523,6 +540,12 @@ function ExercicioCard({
             anterior={bloco.previous?.sets[i] ?? null}
             primeiraPendente={s.id === primeiraPendente}
             permitirMarcacao={permitirMarcacao}
+            removendo={remover.isPending && s.id === ultima?.id}
+            onSalvarPendente={s.id === ultima?.id ? (promise) => {
+              ultimoSalvamento.current = { id: s.id, promise };
+            } : undefined}
+            onMarcando={s.id === ultima?.id ? (pending) => setMarcandoId((current) =>
+              pending ? s.id : current === s.id ? null : current) : undefined}
             onMudou={atualizar}
             onFeita={() => onSerieFeita(s.id, bloco.exercise_id)}
             onDesfeita={() => onSerieDesfeita(s.id)}
@@ -532,15 +555,29 @@ function ExercicioCard({
 
       <div className="px-4 pb-4 pt-2">
         {concluido ? (
-          <button className="btn" style={acaoSerieStyle} disabled={incluir.isPending}
+          <button className="btn" style={acaoSerieStyle} disabled={incluir.isPending || remover.isPending || removidaId === ultima?.id}
             onClick={() => { if (permitirMarcacao(true)) incluir.mutate(); }}>
             <IconPlus size={18} /> Fazer série <span className="num">{proximaSerie}</span>
           </button>
         ) : (
-          <button className="btn btn-brand-ghost btn-sm" disabled={incluir.isPending}
-            onClick={() => { if (permitirMarcacao(true)) incluir.mutate(); }}>
-            <IconPlus size={16} /> série
-          </button>
+          <div className="flex items-center justify-between gap-2">
+            <button className="btn btn-brand-ghost btn-sm" disabled={incluir.isPending || remover.isPending || removidaId === ultima?.id}
+              onClick={() => { if (permitirMarcacao(true)) incluir.mutate(); }}>
+              <IconPlus size={16} /> série
+            </button>
+            {ultima && !ultima.done && (
+              <button className="btn btn-ghost btn-sm"
+                disabled={incluir.isPending || remover.isPending || marcandoId === ultima.id || removidaId === ultima.id}
+                onClick={() => { if (permitirMarcacao(true)) remover.mutate(ultima.id); }}>
+                {total === 1 ? "Remover exercício" : <>Remover série <span className="num">{ultima.set_no}</span></>}
+              </button>
+            )}
+          </div>
+        )}
+        {remover.isError && (
+          <p className="pt-2" role="alert" style={{ color: "var(--over)", fontSize: 13.5, fontWeight: 600 }}>
+            Não foi possível remover. Tente de novo.
+          </p>
         )}
       </div>
     </section>
@@ -556,6 +593,9 @@ function SerieLinha({
   anterior,
   primeiraPendente,
   permitirMarcacao,
+  removendo,
+  onSalvarPendente,
+  onMarcando,
   onMudou,
   onFeita,
   onDesfeita,
@@ -564,6 +604,9 @@ function SerieLinha({
   anterior: WorkoutSet | null;
   primeiraPendente: boolean;
   permitirMarcacao: (guiada: boolean) => boolean;
+  removendo: boolean;
+  onSalvarPendente?: (promise: Promise<Workout>) => void;
+  onMarcando?: (pending: boolean) => void;
   onMudou: () => void;
   onFeita: () => void;
   onDesfeita: () => void;
@@ -588,11 +631,7 @@ function SerieLinha({
   }, [serie.reps, serie.load_kg]);
 
   const salvar = useMutation({
-    mutationFn: (dados: Record<string, unknown>) => patch(`/training/sets/${serie.id}`, dados),
-    onSuccess: onMudou,
-  });
-  const remover = useMutation({
-    mutationFn: () => del(`/training/sets/${serie.id}`),
+    mutationFn: (dados: Record<string, unknown>) => patch<Workout>(`/training/sets/${serie.id}`, dados),
     onSuccess: onMudou,
   });
   const guardar = (dados: Record<string, unknown>) => {
@@ -604,6 +643,7 @@ function SerieLinha({
     ultimoEnvio.current = enviado;
     const proximo = filaDeSalvamento.current.catch(() => undefined).then(() => salvar.mutateAsync(dados));
     filaDeSalvamento.current = proximo;
+    onSalvarPendente?.(proximo);
     return proximo.catch((error) => {
       if (ultimoEnvio.current === enviado) ultimoEnvio.current = null;
       throw error;
@@ -618,6 +658,7 @@ function SerieLinha({
     if (marcando.current || !permitirMarcacao(guiada)) return;
     marcando.current = true;
     setMarcandoPendente(true);
+    onMarcando?.(true);
     const feita = !serie.done;
     if (feita) onFeita();
     else onDesfeita();
@@ -626,6 +667,7 @@ function SerieLinha({
       .finally(() => {
         marcando.current = false;
         setMarcandoPendente(false);
+        onMarcando?.(false);
       });
   };
 
@@ -635,7 +677,7 @@ function SerieLinha({
       style={{ gridTemplateColumns: primeiraPendente ? "26px minmax(0, 1fr) minmax(0, 1fr)" :
         "26px minmax(0, 1fr) minmax(0, 1fr) 44px", borderTop: "1px solid var(--line)" }}
       onBlurCapture={(e) => {
-        if (acaoPressionada.current || marcando.current || e.currentTarget.contains(e.relatedTarget)) return;
+        if (acaoPressionada.current || marcando.current || removendo || e.currentTarget.contains(e.relatedTarget)) return;
         const salvo = ultimoEnvio.current ?? valoresServidor.current;
         const dados: Record<string, unknown> = {};
         if (reps !== salvo.reps) dados.reps = reps;
@@ -655,6 +697,7 @@ function SerieLinha({
           style={{ padding: "8px 10px" }}
           value={reps}
           onChange={setReps}
+          disabled={removendo}
           aria-label={`repetições da série ${serie.set_no}`}
         />
       </label>
@@ -667,12 +710,13 @@ function SerieLinha({
           style={{ padding: "8px 10px" }}
           value={carga}
           onChange={setCarga}
+          disabled={removendo}
           aria-label={`carga da série ${serie.set_no}`}
         />
       </label>
       {primeiraPendente ? (
         <button className="btn" style={{ ...acaoSerieStyle, gridColumn: "1 / -1" }}
-          disabled={marcandoPendente || remover.isPending}
+          disabled={marcandoPendente || removendo}
           onPointerDown={() => { acaoPressionada.current = true; }}
           onPointerCancel={() => { acaoPressionada.current = false; }}
           onPointerLeave={() => { acaoPressionada.current = false; }}
@@ -682,17 +726,11 @@ function SerieLinha({
       ) : (
         <button
           aria-label={serie.done ? `desfazer série ${serie.set_no}` : `marcar série ${serie.set_no} como feita`}
-          disabled={marcandoPendente || remover.isPending}
+          disabled={marcandoPendente || removendo}
           onPointerDown={() => { acaoPressionada.current = true; }}
           onPointerCancel={() => { acaoPressionada.current = false; }}
           onPointerLeave={() => { acaoPressionada.current = false; }}
           onClick={() => marcar(false)}
-          onDoubleClick={() => {
-            if (marcando.current || !permitirMarcacao(false)) return;
-            // série apagada não deixa descanso órfão
-            onDesfeita();
-            remover.mutate();
-          }}
           style={{
             width: 44,
             height: 44,
