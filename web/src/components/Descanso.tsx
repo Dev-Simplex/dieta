@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 import { pedirPermissao, podePedirPermissao } from "../lib/aviso";
 import { EXTRA_S, minSeg, type Descanso } from "../lib/descanso";
+import { IconBell } from "../lib/icons";
 
-export function PainelDescanso({ d }: { d: Descanso }) {
+export type ProximaSerie = { numero: number; total: number | null } | "concluido" | null;
+
+export function PainelDescanso({ d, proxima }: { d: Descanso; proxima: ProximaSerie }) {
   const aviso = !d.ativo ? "" : d.acabou ? "Descanso acabou" : `Descanso de ${minSeg(d.totalS)}`;
   return (
     <>
@@ -12,7 +15,7 @@ export function PainelDescanso({ d }: { d: Descanso }) {
       <span className="sr-only" aria-live="polite">
         {aviso}
       </span>
-      {d.ativo && <Painel d={d} />}
+      {d.ativo && <Painel d={d} proxima={proxima} />}
     </>
   );
 }
@@ -34,18 +37,21 @@ function useAgora(ligado: boolean) {
   return agora;
 }
 
-function Painel({ d }: { d: Descanso }) {
+function Painel({ d, proxima }: { d: Descanso; proxima: ProximaSerie }) {
   const agora = useAgora(!d.acabou);
   const totalMs = d.totalS * 1000;
   // até o primeiro tique depois de recomeçar, o relógio está um pouco atrás; o teto evita mostrar mais que o total
   const restanteMs = d.acabou ? 0 : Math.min(totalMs, Math.max(0, d.fim - agora));
   const fracao = totalMs > 0 ? restanteMs / totalMs : 0;
-  // a permissão é pedida aqui, num toque, e a linha some com qualquer resposta (concedida, negada ou ignorada)
+  // a permissão é pedida aqui, num toque, e o botão some com qualquer resposta (concedida, negada ou ignorada)
   const [oferta, setOferta] = useState(podePedirPermissao);
   const pedir = () => {
     setOferta(false);
     void pedirPermissao();
   };
+  const numeroDaProxima = proxima && proxima !== "concluido" ? (
+    <span className="num">{proxima.numero}{proxima.total !== null ? ` de ${proxima.total}` : ""}</span>
+  ) : null;
 
   // no fim o painel troca de cor e de frase: verde de "pode ir", grande o bastante para ver de relance
   return (
@@ -61,12 +67,12 @@ function Painel({ d }: { d: Descanso }) {
       <div className="flex items-center gap-2">
         <div className="min-w-0 grow">
           <div style={{ fontSize: 12.5, fontWeight: 700, color: d.acabou ? "var(--ink-2)" : "var(--ink-3)" }}>
-            {d.acabou ? "Descanso acabou" : "Descanso"}
+            {d.acabou ? "Descanso acabou" : <>Descanso{numeroDaProxima && <> · próxima: {numeroDaProxima}</>}</>}
           </div>
           {/* o tempo é número de olhar de longe (Display do DESIGN.md); a frase do fim é Title, na mesma altura */}
           {d.acabou ? (
-            <div style={{ fontSize: 19, fontWeight: 800, lineHeight: "34px", letterSpacing: "-0.01em", color: "var(--ok)" }}>
-              Próxima série
+            <div style={{ fontSize: proxima ? 17 : 19, fontWeight: 800, lineHeight: "34px", letterSpacing: "-0.01em", color: "var(--ok)" }}>
+              {proxima === "concluido" ? "Exercício concluído" : <>Próxima série{numeroDaProxima && <> · {numeroDaProxima}</>}</>}
             </div>
           ) : (
             <div role="timer" className="num" style={{ fontSize: 34, fontWeight: 800, lineHeight: 1, letterSpacing: "-0.02em" }}>
@@ -87,15 +93,6 @@ function Painel({ d }: { d: Descanso }) {
           {d.acabou ? "Fechar" : "Pular"}
         </button>
       </div>
-      {oferta && (
-        <button
-          className="btn btn-ghost btn-sm"
-          style={{ marginTop: 6, fontSize: 12.5 }}
-          onClick={pedir}
-        >
-          Avisar com a tela bloqueada
-        </button>
-      )}
       <div className="meter" style={{ marginTop: 8 }} aria-hidden="true">
         <i
           style={{
@@ -104,6 +101,15 @@ function Painel({ d }: { d: Descanso }) {
           }}
         />
       </div>
+      {oferta && (
+        <button
+          className="btn"
+          style={{ width: "100%", minHeight: 44, marginTop: 12, background: "var(--brand-wash)", color: "var(--brand-on-card)", fontWeight: 800 }}
+          onClick={pedir}
+        >
+          <IconBell size={18} /> Avisar com a tela bloqueada
+        </button>
+      )}
     </div>
   );
 }

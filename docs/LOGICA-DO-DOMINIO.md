@@ -141,7 +141,7 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
   (`web/src/lib/descanso.ts`), não do motor.
   Com a tela bloqueada ou o app em segundo plano, o fim do descanso vira uma notificação do sistema ("Descanso
   acabou" / "Próxima série", com vibração), mostrada pelo service worker (`web/src/lib/aviso.ts`). A permissão é
-  pedida uma vez, por uma linha no painel de descanso ("Avisar com a tela bloqueada"), nunca ao abrir o app. A
+  pedida uma vez, por um botão no painel de descanso ("Avisar com a tela bloqueada"), nunca ao abrir o app. A
   notificação some sozinha quando o descanso fecha ou a pessoa volta ao app, e não aparece se o alarme atrasou 60 s
   ou mais. É melhor esforço, sem push pelo servidor: depende de o navegador manter a página viva com a tela
   bloqueada, e, se o sistema a congelar, o aviso pode chegar só ao desbloquear. Sem suporte (navegador sem

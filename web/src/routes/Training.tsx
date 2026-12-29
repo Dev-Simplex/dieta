@@ -23,7 +23,7 @@ import { TrainingCalendar } from "../components/TrainingCalendar";
 import { MapaMuscular } from "../components/MapaMuscular";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
-import { PainelDescanso } from "../components/Descanso";
+import { PainelDescanso, type ProximaSerie } from "../components/Descanso";
 import { Segmented } from "../components/Segmented";
 import { Movimento } from "../components/Movimento";
 import { temDesenho } from "../lib/movimento";
@@ -76,9 +76,9 @@ export default function Training() {
     <>
       <ScreenHeader title="Treino" sub={aberta.data && !aberta.data.ended_at ? "sessão em andamento" : "rotinas, sessão e recordes"} />
 
-      {/* com o painel de descanso no encaixe, o fim da lista ganha a altura dele (pb-60 = pb-36 + ~96 px) */}
+      {/* o fim da lista precisa sobrar acima do painel de descanso, inclusive com a oferta de aviso */}
       <main
-        className={`mx-auto px-4 ${emSessao && descanso.ativo ? "pb-60" : "pb-36"}`}
+        className={`mx-auto px-4 ${emSessao && descanso.ativo ? "pb-84" : "pb-36"}`}
         style={{ maxWidth: 560, marginTop: -14 }}
       >
         {aberta.data && !aberta.data.ended_at ? (
@@ -229,7 +229,7 @@ export default function Training() {
         createPortal(
           aberta.data && !aberta.data.ended_at ? (
             <div className="grid gap-2">
-              <PainelDescanso d={descanso} />
+              <PainelDescanso d={descanso} proxima={proximaSerie(aberta.data, descanso.setId)} />
               <TerminarBotao
                 sessao={aberta.data}
                 onPronto={() => {
@@ -278,6 +278,18 @@ export default function Training() {
       )}
     </>
   );
+}
+
+function proximaSerie(sessao: Workout, setId: string | null): ProximaSerie {
+  if (!setId) return null;
+  const bloco = sessao.exercises.find((e) => e.sets.some((s) => s.id === setId));
+  if (!bloco) return null;
+  const series = [...bloco.sets].sort((a, b) => a.set_no - b.set_no);
+  if (!series.find((s) => s.id === setId)?.done) return null;
+  const indice = series.findIndex((s) => !s.done);
+  if (indice >= 0) return { numero: indice + 1, total: series.length };
+  if (!sessao.routine_id) return { numero: series.length + 1, total: null };
+  return "concluido";
 }
 
 function Bloco({ titulo, valor }: { titulo: string; valor: string }) {

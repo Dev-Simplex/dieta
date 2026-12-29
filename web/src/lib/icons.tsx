@@ -92,6 +92,12 @@ export const IconWater = (p: P) => (
     <path d="M12 3s6 6.6 6 10.2a6 6 0 0 1-12 0C6 9.6 12 3 12 3z" />
   </Svg>
 );
+export const IconBell = (p: P) => (
+  <Svg {...p}>
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9z" />
+    <path d="M10 21h4" />
+  </Svg>
+);
 export const IconChevronLeft = (p: P) => (
   <Svg {...p}>
     <path d="M14 6l-6 6 6 6" />

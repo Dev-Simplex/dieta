@@ -152,6 +152,7 @@ export function useDescanso(workoutId: string | null) {
   return {
     ativo,
     acabou: ativo && acabou,
+    setId: ativo ? estado.setId : null,
     fim: estado?.fim ?? 0,
     totalS: estado?.total ?? 0,
     iniciar,
