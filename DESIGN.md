@@ -674,6 +674,9 @@ tem “Concluir série N” na largura do cartão, abaixo dos campos; as demais 
 44 px. Com todas feitas, “Fazer série N” ocupa a largura do cartão e cria a próxima série com
 repetições e carga da última. Esses botões têm 48 px, `brand-wash` e texto `brand-on-card`; o
 movimento segue `prefers-reduced-motion`.
+Com a última série ainda pendente, o rodapé oferece “Remover série N” ao lado de “+ série”;
+se ela for a única, o texto é “Remover exercício”. Uma série feita precisa ser desmarcada no
+círculo antes de ser removida, e toque duplo no círculo não apaga nada.
 
 ### Calendário de treinos
 
