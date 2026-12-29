@@ -936,6 +936,9 @@ h3 {
   color: var(--ink);
   box-shadow: 0 1px 3px rgba(31, 36, 48, 0.12);
 }
+.copiloto .seg button {
+  min-height: 44px;
+}
 
 /* barra de abas */
 .tabbar {

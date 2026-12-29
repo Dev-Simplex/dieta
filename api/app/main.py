@@ -21,6 +21,7 @@ from .routers import (
     agent_keys,
     auth,
     body,
+    copilot,
     diary,
     foods,
     goals,
@@ -86,6 +87,7 @@ app.include_router(body.router)
 app.include_router(recipes.router)
 app.include_router(training.router)
 app.include_router(training_calendar.router)
+app.include_router(copilot.router)
 app.include_router(prep.router)
 app.include_router(agent_keys.router)
 app.include_router(agent.router)

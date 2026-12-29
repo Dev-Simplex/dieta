@@ -269,6 +269,11 @@ sabe operar sem aprender um vocabulário novo.
 
 ### Named Rules
 
+**Copiloto do treino.** O cartão no topo do Treino usa o segmentado Hoje / Semana / Mês / Ano, mensagem em destaque
+e três números. A comparação acompanha os números em palavras. Verde com ícone e texto só marca progresso;
+dia abaixo do anterior e falta usam tinta neutra. Uma linha menor aparece em Hoje depois das refeições. Sem emoji;
+o descanso recebe uma mensagem acolhedora. O cartão herda os dois temas e a redução de movimento do app.
+
 **A regra da lei única de movimento.** Existe uma curva (`--ease: cubic-bezier(0.22, 1, 0.36, 1)`,
 expo-out) e três durações: `--fast` (140 ms, resposta ao toque), `--base` (260 ms, mudança de
 estado e entrada de folha) e `--slow` (460 ms, barras e medidores). O contador autoral

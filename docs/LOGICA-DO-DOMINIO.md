@@ -99,6 +99,15 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
 
 ### 3.7 Treino
 
+- Copiloto: leitura determinística do treino de hoje, da semana, do mês e do ano até a data civil da pessoa.
+  Semana começa na segunda. Cada período compara só o mesmo trecho decorrido do período anterior; 31/3 compara
+  até 28 ou 29/2 e 29/2 compara até 28/2 do ano anterior. Hoje conta assim que há série feita, sessão concluída
+  ou presença manual. Datas distintas contam como um treino; séries feitas sem aquecimento somam volume.
+- O dia compara cada exercício com sua última data anterior: supera se a maior carga ou o volume sobe; fica abaixo
+  apenas se ambos caem e nenhum exercício supera. Primeira execução não compara. Sessão aberta tem prioridade na
+  mensagem; depois vêm progresso, treino feito, plano, falta de ontem, descanso e estado vazio. Descanso não é falta.
+  A comida aparece apenas como dias com item consumido; peso, medidas e metas não entram nas mensagens.
+
 - Calendário de presença: a pessoa escolhe os dias da semana em que pretende treinar. O primeiro plano vale hoje;
   alterações seguintes começam amanhã, sem reescrever as datas passadas. Uma exceção pontual pode incluir ou tirar
   do plano o dia atual ou futuro.

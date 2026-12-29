@@ -39,6 +39,8 @@ calcula e mostra a fórmula ao lado), tudo por 100 g com base brasileira (TACO),
 - Treino ao vivo na academia, com o celular na mão entre séries.
 - Calendário de presença no treino: a pessoa planeja seus dias, vê no dia seguinte se foi ou faltou e acompanha as
   idas da semana, do mês e do ano. O app reconhece a atividade registrada no treino; descanso não é falta.
+- Copiloto do treino: resume hoje, semana, mês e ano com comparação pelo mesmo trecho anterior e frases curtas de
+  incentivo baseadas nos números. Comida aparece só como constância de registro. Não altera metas, treinos ou planos.
 
 ## Capabilities and Constraints
 

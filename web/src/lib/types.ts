@@ -322,6 +322,27 @@ export type TrainingSummary = {
   open_workout: { id: string; date: string } | null;
 };
 
+export type CopilotKind =
+  | "in_progress" | "improved" | "below" | "done" | "planned" | "missed_yesterday" | "rest" | "empty"
+  | "ahead" | "same" | "behind" | "first";
+export type CopilotMessage = { kind: CopilotKind; title: string; text: string };
+export type CopilotMetrics = { training_days: number; sets_done: number; volume_kg: number; diary_days: number };
+export type CopilotPeriod = {
+  from: string;
+  to: string;
+  previous_from: string;
+  previous_to: string;
+  current: CopilotMetrics;
+  previous: CopilotMetrics;
+  message: CopilotMessage;
+};
+export type CopilotSummary = {
+  day: CopilotPeriod & { improved_exercises: string[] };
+  week: CopilotPeriod;
+  month: CopilotPeriod;
+  year: CopilotPeriod;
+};
+
 export type MuscleMap = {
   from: string;
   to: string;

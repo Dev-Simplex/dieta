@@ -23,6 +23,7 @@ import type {
 import { dayMonth, grams as fmtNum, kcal as fmtKcal } from "../lib/format";
 import { ScreenHeader } from "../components/ScreenHeader";
 import { TrainingCalendar } from "../components/TrainingCalendar";
+import { Copiloto } from "../components/Copiloto";
 import { MapaMuscular } from "../components/MapaMuscular";
 import { Sheet } from "../components/Sheet";
 import { CampoNumero } from "../components/CampoNumero";
@@ -52,7 +53,7 @@ export default function Training() {
   });
 
   const recarrega = () => {
-    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar", "training-calendar-frequency", "training-muscle-map"]) {
+    for (const k of ["training-summary", "workouts", "workout", "routines", "training-calendar", "training-calendar-frequency", "training-muscle-map", "copilot-summary"]) {
       qc.invalidateQueries({ queryKey: [k] });
     }
   };
@@ -124,30 +125,7 @@ export default function Training() {
           </section>
         ) : (
           <>
-            {!mostrandoInicio && <section className="card card-pad enter" aria-label="esta semana">
-              <h2 style={{ fontSize: 17, fontWeight: 800 }}>Esta semana</h2>
-              {resumo.isPending ? (
-                <div className="skeleton mt-2" style={{ height: 56 }} />
-              ) : (
-                <>
-                  <div className="grid gap-2 pt-3" style={{ gridTemplateColumns: "1fr 1fr" }}>
-                    <Bloco titulo="Volume" valor={`${fmtKcal(resumo.data?.week_volume_kg ?? 0)} kg`} />
-                    <Bloco titulo="Sessões" valor={String(resumo.data?.week_workouts ?? 0)} />
-                  </div>
-                  {resumo.data && Object.keys(resumo.data.week_volume_by_muscle).length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-3">
-                      {Object.entries(resumo.data.week_volume_by_muscle)
-                        .sort((a, b) => b[1] - a[1])
-                        .map(([musculo, kg]) => (
-                          <span key={musculo} className="pill">
-                            {musculo} <span className="num">{fmtKcal(kg)} kg</span>
-                          </span>
-                        ))}
-                    </div>
-                  )}
-                </>
-              )}
-            </section>}
+            {!mostrandoInicio && <Copiloto weekVolumeByMuscle={resumo.data?.week_volume_by_muscle} />}
 
             {mostrandoInicio && lista.data.length === 0 ? (
               <section className="card card-pad enter" aria-label="seu primeiro treino">
@@ -320,17 +298,6 @@ export default function Training() {
         />
       )}
     </>
-  );
-}
-
-function Bloco({ titulo, valor }: { titulo: string; valor: string }) {
-  return (
-    <div style={{ background: "var(--card-2)", borderRadius: 14, padding: "9px 10px" }}>
-      <div style={{ fontSize: 11.5, fontWeight: 800, color: "var(--ink-3)" }}>{titulo}</div>
-      <div className="num" style={{ fontSize: 17, fontWeight: 800, paddingTop: 2 }}>
-        {valor}
-      </div>
-    </div>
   );
 }
 

@@ -1,9 +1,10 @@
 /** Hoje: os macros no alto, o que ainda cabe, e as refeições em cartões. */
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { del, get, post } from "../lib/api";
-import type { DiaryDay, DiaryEntry, DiaryResponse, DiarySlot, HistoryDay, PlanDay, Slot } from "../lib/types";
+import type { CopilotSummary, DiaryDay, DiaryEntry, DiaryResponse, DiarySlot, HistoryDay, PlanDay, Slot } from "../lib/types";
 import {
   dayMonth,
   fullDate,
@@ -38,11 +39,17 @@ export default function Today() {
     queryKey: ["history", date],
     queryFn: () => get<{ days: HistoryDay[] }>(`/history/days?n=7&until=${date}`),
   });
+  const copilot = useQuery({
+    queryKey: ["copilot-summary"],
+    queryFn: () => get<CopilotSummary>("/copilot/summary"),
+    enabled: date === today,
+  });
 
   const refresh = (data?: DiaryDay) => {
     if (data) qc.setQueryData(["diary", date], data);
     else qc.invalidateQueries({ queryKey: ["diary", date] });
     qc.invalidateQueries({ queryKey: ["history"] });
+    qc.invalidateQueries({ queryKey: ["copilot-summary"] });
   };
 
   const act = useMutation({
@@ -208,6 +215,24 @@ export default function Today() {
           <p role="alert" className="pt-3" style={{ color: "var(--over)", fontWeight: 600 }}>
             {falha.msg}
           </p>
+        )}
+
+        {date === today && copilot.isPending && (
+          <div className="card card-pad mt-4" aria-label="carregando Copiloto">
+            <div className="skeleton" style={{ height: 42 }} />
+          </div>
+        )}
+        {date === today && copilot.data?.day.to === date && copilot.data.day.message.kind !== "empty" && (
+          <Link to="/treino" className="card card-pad mt-4 block"
+            style={{ minHeight: 48 }}>
+            <span className="flex items-center gap-2" style={{ color: copilot.data.day.message.kind === "improved" ? "var(--ok)" : "var(--ink)", fontSize: 13.5, fontWeight: 800 }}>
+              {copilot.data.day.message.kind === "improved" && <IconCheck size={17} />}
+              {copilot.data.day.message.title}
+            </span>
+            <span className="block" style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, paddingTop: 2 }}>
+              {copilot.data.day.message.text}
+            </span>
+          </Link>
         )}
 
         {/* últimos sete dias: depois das refeições. A primeira tela é da comida de agora;
