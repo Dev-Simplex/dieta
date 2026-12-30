@@ -129,7 +129,11 @@
     --shadow-sheet: 0 -10px 40px -12px rgba(0, 0, 0, 0.75);
   }
 }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --ground: #11141a;
   --card: #1a1e26;
   --card-2: #20242d;
