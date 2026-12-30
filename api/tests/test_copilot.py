@@ -269,6 +269,17 @@ def test_planned_after_yesterday_miss_keeps_planned_title_and_uses_missed_pair()
         assert result["quote"] == dict(zip(("text", "author", "source"), QUOTES[quote_key], strict=True))
 
 
+def test_missed_yesterday_revised_context_keeps_its_quote():
+    day = TODAY + timedelta(days=1)
+    result = summary(day, missed_yesterday=True, has_training_context=True)["day"]
+    assert result["message"]["text"] == "Senti sua falta no treino de ontem. Vamos retomar?"
+    assert result["quote"] == {
+        "text": "O justo cai sete vezes e se levanta.",
+        "author": "Provérbios",
+        "source": "24:16",
+    }
+
+
 def calendar_day(
     day: date,
     *,

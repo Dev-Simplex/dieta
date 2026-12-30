@@ -102,7 +102,7 @@ DAY_PAIRS = {
         ("Hoje rendeu menos, mas o dia difícil também conta.", "marcus_obstacle"),
     ),
     "missed_yesterday": (
-        ("Vi que ontem não deu. O que conta é voltar.", "proverbs_rise"),
+        ("Senti sua falta no treino de ontem. Vamos retomar?", "proverbs_rise"),
         ("Ontem algo ficou no caminho. Dá para seguir a partir daqui.", "marcus_obstacle"),
         ("Vi que ontem você não treinou. Hoje é outro dia.", "virgil_better"),
     ),

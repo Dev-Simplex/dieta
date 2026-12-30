@@ -1,7 +1,6 @@
 /** Hoje: os macros no alto, o que ainda cabe, e as refeições em cartões. */
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { del, get, post } from "../lib/api";
 import type { CopilotSummary, DiaryDay, DiaryEntry, DiaryResponse, DiarySlot, HistoryDay, PlanDay, Slot } from "../lib/types";
@@ -21,7 +20,7 @@ import { Histogram } from "../components/Histogram";
 import { StateMark } from "../components/StateMark";
 import { RegisterSheet } from "../components/RegisterSheet";
 import { CampoNumero } from "../components/CampoNumero";
-import { CopilotQuote } from "../components/Copiloto";
+import { TodayCopilotCard } from "../components/TodayCopilotCard";
 import { IconCheck, IconPlusCircle, IconSpark, IconUndo, IconWater } from "../lib/icons";
 
 export default function Today() {
@@ -186,21 +185,15 @@ export default function Today() {
         </section>
 
         {date === today && copilot.isPending && (
-          <div className="card card-pad mt-4" aria-label="carregando Copiloto">
-            <div className="skeleton" style={{ height: 42 }} />
+          <div className="card today-copilot-card today-copilot-skeleton mt-4" aria-label="carregando Copiloto">
+            <div className="today-copilot-skeleton-bar" style={{ width: "52%", height: 16 }} />
+            <div className="today-copilot-skeleton-bar" style={{ width: "85%", height: 18, marginTop: 12 }} />
+            <div className="today-copilot-skeleton-bar" style={{ width: "95%", height: 54, marginTop: 24 }} />
+            <div className="today-copilot-skeleton-bar" style={{ width: "48%", height: 13, marginTop: 16 }} />
           </div>
         )}
         {date === today && copilot.data?.day.to === date && copilot.data.day.message.kind !== "empty" && (
-          <Link to="/treino" className="card card-pad mt-4 block" style={{ minHeight: 48 }}>
-            <span className="flex items-center gap-2" style={{ color: copilot.data.day.message.kind === "improved" ? "var(--ok)" : "var(--ink)", fontSize: 13.5, fontWeight: 800 }}>
-              {copilot.data.day.message.kind === "improved" && <IconCheck size={17} />}
-              {copilot.data.day.message.title}
-            </span>
-            <span className="block" style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, paddingTop: 2 }}>
-              {copilot.data.day.message.text}
-            </span>
-            <CopilotQuote quote={copilot.data.day.quote} />
-          </Link>
+          <TodayCopilotCard date={date} day={copilot.data.day} />
         )}
 
         {/* abrir o dia */}
