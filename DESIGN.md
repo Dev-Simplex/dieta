@@ -282,12 +282,15 @@ sabe operar sem aprender um vocabulário novo.
 **Copiloto do treino.** O cartão no topo do Treino usa o segmentado Hoje / Semana / Mês / Ano, mensagem em destaque
 e três números. A comparação acompanha os números em palavras. Verde com ícone e texto só marca progresso;
 dia abaixo do anterior, falta e afastamento usam tinta neutra. Em Hoje, o cartão aparece logo após o resumo do dia,
-antes de abrir o dia e das refeições. É o único cartão escuro do tema claro, reservado à mensagem do Copiloto:
-superfície sólida, sem borda nem gradiente, com `--shadow-lift` e respiro de 20 px por 18 px. O contexto descreve
-a situação da pessoa antes da frase histórica do mesmo par. A frase fica entre aspas curvas, em 23 px/800
-(20 px quando passa de 80 caracteres), com autor e fonte abaixo; no Treino, aparece só no período Hoje, em 17 px/800
-e sem animação. A aspa de fechamento coral viva no canto inferior direito é só gráfica, nunca leva letra e só
-aparece quando há frase. Em Hoje, cada palavra acende uma vez por data e frase, só por opacidade, com `--slow` e `--ease`;
+antes de abrir o dia e das refeições. A superfície escura, sólida e sem borda nem gradiente, é reservada à mensagem
+do Copiloto: em Hoje, é o único cartão escuro do tema claro, com `--shadow-lift` e respiro de 20 px por 18 px;
+no Treino, é um painel interno sem sombra, raio de 14 px e respiro de 18 px por 16 px, entre o segmentado e os
+números, com 16 px de afastamento.
+Semana, Mês e Ano mostram título e contexto nesse painel. O contexto descreve a situação da pessoa antes da frase
+histórica do mesmo par, exibida só no período Hoje. A frase fica entre aspas curvas, em 23 px/800 (20 px quando
+passa de 80 caracteres), com autor e fonte abaixo. A aspa de fechamento coral viva no canto inferior direito é
+só gráfica, nunca leva letra e só aparece quando há frase. Em Hoje e no Treino, cada palavra acende uma vez por
+data e frase, só por opacidade, com `--slow` e `--ease` e o mesmo registro no aparelho;
 `prefers-reduced-motion` mostra a frase acesa sem atraso. Sem emoji; o descanso recebe uma mensagem acolhedora.
 O contraste do título, contexto e progresso no cartão é de 15,52:1 / 9,41:1 / 8,91:1 no claro e
 11,68:1 / 8,02:1 / 7,59:1 no escuro.
