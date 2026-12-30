@@ -32,6 +32,11 @@
   --ink: #1f2430;
   --ink-2: #5b6472;
   --ink-3: #6b7482; /* secundário legível: 4,6:1 no branco */
+  --quote-surface: #1f2430;
+  --quote-ink: #ffffff;
+  --quote-ink-2: #c3cad6;
+  --quote-mark: #ff6f63;
+  --quote-ok: #4ade80;
   --line: #e8eaee;
   --line-strong: #d8dce3;
 
@@ -95,6 +100,11 @@
     --ink: #eef1f6;
     --ink-2: #aab2c0;
     --ink-3: #98a1b0;
+    --quote-surface: #2a303d;
+    --quote-ink: #eef1f6;
+    --quote-ink-2: #c3cad6;
+    --quote-mark: #ff6f63;
+    --quote-ok: #4ade80;
     --line: #2a2f3a;
     --line-strong: #39404d;
 
@@ -140,6 +150,11 @@
   --ink: #eef1f6;
   --ink-2: #aab2c0;
   --ink-3: #98a1b0;
+  --quote-surface: #2a303d;
+  --quote-ink: #eef1f6;
+  --quote-ink-2: #c3cad6;
+  --quote-mark: #ff6f63;
+  --quote-ok: #4ade80;
   --line: #2a2f3a;
   --line-strong: #39404d;
   --brand: #ff6f63;
@@ -296,6 +311,97 @@ h3 {
   box-shadow:
     0 0 0 2px var(--brand),
     var(--shadow-lift);
+}
+
+/* O único cartão escuro de Hoje: contexto primeiro, frase em destaque. */
+.today-copilot-card {
+  position: relative;
+  isolation: isolate;
+  padding: 20px 18px;
+  background: var(--quote-surface);
+  color: var(--quote-ink);
+  box-shadow: var(--shadow-lift);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.today-copilot-content {
+  position: relative;
+  z-index: 1;
+}
+.today-copilot-mark {
+  position: absolute;
+  z-index: 0;
+  bottom: -52px;
+  right: 16px;
+  font-family: var(--font-ui);
+  font-size: 110px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--quote-mark);
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.today-copilot-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--quote-ink);
+}
+.today-copilot-title.is-improved {
+  color: var(--quote-ok);
+}
+.today-copilot-title svg {
+  flex: none;
+}
+.today-copilot-context {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--quote-ink-2);
+}
+.today-copilot-quote {
+  margin: 18px 0 0;
+}
+.today-copilot-quote-text {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--quote-ink);
+}
+.today-copilot-quote-text.is-long {
+  font-size: 20px;
+}
+.today-copilot-credit {
+  margin-top: 12px;
+  padding-right: 64px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--quote-ink-2);
+}
+.today-copilot-quote-text.is-illuminating .today-copilot-word {
+  animation: quote-illuminate var(--slow) var(--ease) both;
+  animation-delay: var(--quote-delay);
+}
+@keyframes quote-illuminate {
+  from { opacity: 0.28; }
+  to { opacity: 1; }
+}
+.today-copilot-skeleton {
+  min-height: 220px;
+}
+.today-copilot-skeleton-bar {
+  border-radius: 8px;
+  background: rgb(255 255 255 / 14%);
 }
 
 /* a régua de três segmentos que resume o macro da refeição */
@@ -1151,5 +1257,10 @@ h3 {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .today-copilot-quote-text.is-illuminating .today-copilot-word {
+    animation: none !important;
+    animation-delay: 0ms !important;
+    opacity: 1;
   }
 }

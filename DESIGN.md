@@ -8,6 +8,11 @@ colors:
   ink: "#1f2430"
   ink-2: "#5b6472"
   ink-3: "#6b7482"
+  quote-surface: "#1f2430"
+  quote-ink: "#ffffff"
+  quote-ink-2: "#c3cad6"
+  quote-mark: "#ff6f63"
+  quote-ok: "#4ade80"
   line: "#e8eaee"
   line-strong: "#d8dce3"
   brand: "#f0564b"
@@ -35,6 +40,11 @@ colors:
   ink-dark: "#eef1f6"
   ink-2-dark: "#aab2c0"
   ink-3-dark: "#98a1b0"
+  quote-surface-dark: "#2a303d"
+  quote-ink-dark: "#eef1f6"
+  quote-ink-2-dark: "#c3cad6"
+  quote-mark-dark: "#ff6f63"
+  quote-ok-dark: "#4ade80"
   line-dark: "#2a2f3a"
   line-strong-dark: "#39404d"
   brand-dark: "#ff6f63"
@@ -272,10 +282,15 @@ sabe operar sem aprender um vocabulário novo.
 **Copiloto do treino.** O cartão no topo do Treino usa o segmentado Hoje / Semana / Mês / Ano, mensagem em destaque
 e três números. A comparação acompanha os números em palavras. Verde com ícone e texto só marca progresso;
 dia abaixo do anterior, falta e afastamento usam tinta neutra. Em Hoje, o cartão aparece logo após o resumo do dia,
-antes de abrir o dia e das refeições. O contexto descreve a situação da pessoa e a frase histórica do mesmo par
-vem logo abaixo, sem divisor, entre aspas curvas, com autor e fonte em letra menor; no Treino, aparece só no período
-Hoje. Sem emoji; o descanso recebe uma mensagem
-acolhedora. O cartão herda os dois temas e a redução de movimento do app.
+antes de abrir o dia e das refeições. É o único cartão escuro do tema claro, reservado à mensagem do Copiloto:
+superfície sólida, sem borda nem gradiente, com `--shadow-lift` e respiro de 20 px por 18 px. O contexto descreve
+a situação da pessoa antes da frase histórica do mesmo par. A frase fica entre aspas curvas, em 23 px/800
+(20 px quando passa de 80 caracteres), com autor e fonte abaixo; no Treino, aparece só no período Hoje, em 17 px/800
+e sem animação. A aspa de fechamento coral viva no canto inferior direito é só gráfica, nunca leva letra e só
+aparece quando há frase. Em Hoje, cada palavra acende uma vez por data e frase, só por opacidade, com `--slow` e `--ease`;
+`prefers-reduced-motion` mostra a frase acesa sem atraso. Sem emoji; o descanso recebe uma mensagem acolhedora.
+O contraste do título, contexto e progresso no cartão é de 15,52:1 / 9,41:1 / 8,91:1 no claro e
+11,68:1 / 8,02:1 / 7,59:1 no escuro.
 
 **A regra da lei única de movimento.** Existe uma curva (`--ease: cubic-bezier(0.22, 1, 0.36, 1)`,
 expo-out) e três durações: `--fast` (140 ms, resposta ao toque), `--base` (260 ms, mudança de
@@ -476,9 +491,8 @@ dentro do cartão (`card-2`, plano, sem sombra própria).
 ### Shadow Vocabulary
 
 - **Cartão** (`--shadow-card`): a sombra padrão de qualquer cartão e do cabeçalho coral.
-- **Levante** (`--shadow-lift`): mais funda e mais larga; só em duas situações — o cartão da
-  refeição de agora e o menu da pessoa, que é a única coisa que abre por cima do conteúdo sem
-  ser folha.
+- **Levante** (`--shadow-lift`): mais funda e mais larga; usada no cartão da refeição de agora,
+  no cartão escuro do Copiloto em Hoje e no menu da pessoa, que abre por cima do conteúdo sem ser folha.
 - **Folha** (`--shadow-sheet`): deslocada para **cima**, porque a folha vem de baixo e a luz
   precisa vir de onde ela não está.
 - **Botão primário**: `0 6px 16px -8px var(--brand)`, um halo coral curto sob o botão. É a

@@ -41,10 +41,10 @@ export function CopilotQuote({ quote }: { quote?: CopilotQuoteData }) {
   if (!quote) return null;
   return (
     <figure style={{ margin: "6px 0 0", overflowWrap: "break-word" }}>
-      <blockquote style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, lineHeight: 1.45 }}>
+      <blockquote style={{ color: "var(--ink)", fontSize: 17, fontWeight: 800, lineHeight: 1.3 }}>
         “{quote.text}”
       </blockquote>
-      <figcaption style={{ color: "var(--ink-3)", fontSize: 11.5, fontWeight: 700, paddingTop: 4 }}>
+      <figcaption style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 700, paddingTop: 6 }}>
         {quote.author} · {quote.source}
       </figcaption>
     </figure>
