@@ -3,6 +3,8 @@
     uv run python demo_copiloto.py             # hoje você se superou
     uv run python demo_copiloto.py abaixo      # hoje rendeu menos
     uv run python demo_copiloto.py folga       # hoje é descanso
+    uv run python demo_copiloto.py faltou      # ontem tinha treino e não foi
+    uv run python demo_copiloto.py sumido      # faz mais de uma semana sem treinar
     uv run python demo_copiloto.py apagar      # remove a conta de demonstração
 
 Mexe apenas na conta demo@example.com; as outras contas ficam como estão.
@@ -28,7 +30,7 @@ from app.routers.diary import abre_dia
 from app.security import hash_password
 
 EMAIL = "demo@example.com"
-MODOS = ("superou", "abaixo", "folga", "apagar")
+MODOS = ("superou", "abaixo", "folga", "faltou", "sumido", "apagar")
 DIAS = [1, 3, 5]  # segunda, quarta e sexta
 # nome no catálogo, carga no começo e carga agora
 EXERCICIOS = [
@@ -60,6 +62,10 @@ def sessoes(hoje: date, modo: str) -> list[Sessao]:
         if dia.year < hoje.year and semana % 2 == 0 and dia.isoweekday() == 5:
             continue  # no ano passado treinava menos
         if dia < hoje - timedelta(days=30) and semana % 3 == 0 and dia.isoweekday() == 3:
+            continue
+        if modo == "sumido" and dia > hoje - timedelta(days=10):
+            continue
+        if modo == "faltou" and dia == hoje - timedelta(days=1):
             continue
         dias.append(dia)
 
@@ -132,6 +138,13 @@ async def preenche(conn: asyncpg.Connection, uid: str, modo: str) -> int:
     if modo == "folga":
         await conn.execute(
             "INSERT INTO training_day_overrides (user_id, date, planned) VALUES ($1, $2, false)", uid, hoje
+        )
+
+    if modo == "faltou":
+        await conn.execute(
+            "INSERT INTO training_day_overrides (user_id, date, planned) VALUES ($1, $2, true)",
+            uid,
+            hoje - timedelta(days=1),
         )
 
     fuso = ZoneInfo(get_settings().timezone)
