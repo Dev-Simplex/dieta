@@ -250,7 +250,9 @@ export default function Training() {
 
       {actionSlot &&
         createPortal(
-          aberta.data && !aberta.data.ended_at ? (
+          resumo.isPending || (!!abertaId && aberta.isPending) ? (
+            <div className="skeleton" style={{ height: 48 }} aria-hidden="true" />
+          ) : aberta.data && !aberta.data.ended_at ? (
             <div className="grid gap-2">
               <PainelDescanso d={descanso} proxima={proximaSerie(aberta.data, descanso.setId)} />
               <TerminarBotao
@@ -316,6 +318,10 @@ function proximaSerie(sessao: Workout, setId: string | null): ProximaSerie {
   return "concluido";
 }
 
+function sessaoSemSeries(sessao: Workout) {
+  return sessao.exercises.every((e) => e.sets.length === 0);
+}
+
 function TerminarBotao({ sessao, temPendente, onPronto }: {
   sessao: Workout; temPendente: boolean; onPronto: () => void;
 }) {
@@ -325,7 +331,7 @@ function TerminarBotao({ sessao, temPendente, onPronto }: {
   });
   return (
     <button
-      className={temPendente ? "btn" : "btn btn-primary"}
+      className={temPendente || sessaoSemSeries(sessao) ? "btn" : "btn btn-primary"}
       style={{ minHeight: 48 }}
       disabled={terminar.isPending}
       onClick={() => terminar.mutate()}
@@ -350,6 +356,7 @@ function SessaoAoVivo({
   onSerieDesfeita,
 }: { sessao: Workout; primeiroExercicioPendente?: string; onMudou: () => void } & AvisosDeSerie) {
   const [incluir, setIncluir] = useState(false);
+  const vazia = sessaoSemSeries(sessao);
 
   return (
     <>
@@ -382,8 +389,9 @@ function SessaoAoVivo({
         />
       ))}
 
-      <button className="btn mt-4" style={{ width: "100%", minHeight: 48 }} onClick={() => setIncluir(true)}>
-        <IconPlus size={18} /> Outro exercício
+      <button className={vazia ? "btn btn-primary mt-4" : "btn mt-4"}
+        style={{ width: "100%", minHeight: 48 }} onClick={() => setIncluir(true)}>
+        <IconPlus size={18} /> {vazia ? "Adicionar exercício" : "Outro exercício"}
       </button>
 
       {incluir && (

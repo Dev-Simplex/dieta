@@ -356,6 +356,9 @@ claro invertido — três decisões mudam de lógica:
 - Coral vivo e coral de texto **se juntam** no mesmo valor (`brand-dark`), porque sobre o
   cartão escuro o coral claro já carrega letra.
 
+A escolha manual também fixa o `color-scheme` dos controles nativos, como data e hora; sem
+escolha manual, esses controles seguem o tema do sistema.
+
 ### Named Rules
 
 **A regra dos dois corais.** O coral vivo é gráfico; o coral escuro é tipográfico. Antes de
@@ -676,8 +679,10 @@ tem “Concluir série N” na largura do cartão, abaixo dos campos; as demais 
 44 px. Com todas feitas, “Fazer série N” ocupa a largura do cartão e cria a próxima série com
 repetições e carga da última. O primeiro “Concluir série N” da sessão é primário; se houver
 pendência em outros cartões, esses botões usam `brand-wash` e texto `brand-on-card`.
-“Terminar treino” fica quieto enquanto houver série pendente e volta a primário ao concluir
-todas. Os botões de concluir e fazer série têm 48 px; o movimento segue `prefers-reduced-motion`.
+Com a sessão vazia, “Adicionar exercício” é primário e “Terminar treino” fica quieto; depois
+de incluir uma série, o botão passa a “Outro exercício” no estilo quieto. “Terminar treino”
+segue quieto enquanto houver série pendente e volta a primário ao concluir todas. Os botões
+de concluir e fazer série têm 48 px; o movimento segue `prefers-reduced-motion`.
 Com a última série ainda pendente, o rodapé oferece “Remover série N” ao lado de “+ série”;
 se ela for a única, o texto é “Remover exercício”. Uma série feita precisa ser desmarcada no
 círculo antes de ser removida, e toque duplo no círculo não apaga nada. Os dois botões do
