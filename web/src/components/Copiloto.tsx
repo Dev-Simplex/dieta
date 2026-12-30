@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { get } from "../lib/api";
-import type { CopilotQuoteData, CopilotSummary } from "../lib/types";
-import { IconCheck } from "../lib/icons";
+import type { CopilotSummary } from "../lib/types";
+import { CopilotMessagePanel, CopilotMessageSkeleton } from "./CopilotMessage";
 import { Segmented } from "./Segmented";
 
 type Period = keyof CopilotSummary;
@@ -37,25 +37,10 @@ function Metric({ title, value, comparison }: { title: string; value: string; co
   );
 }
 
-export function CopilotQuote({ quote }: { quote?: CopilotQuoteData }) {
-  if (!quote) return null;
-  return (
-    <figure style={{ margin: "6px 0 0", overflowWrap: "break-word" }}>
-      <blockquote style={{ color: "var(--ink)", fontSize: 17, fontWeight: 800, lineHeight: 1.3 }}>
-        “{quote.text}”
-      </blockquote>
-      <figcaption style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 700, paddingTop: 6 }}>
-        {quote.author} · {quote.source}
-      </figcaption>
-    </figure>
-  );
-}
-
 export function Copiloto({ weekVolumeByMuscle }: { weekVolumeByMuscle?: Record<string, number> }) {
   const [selected, setSelected] = useState<Period>("day");
   const summary = useQuery({ queryKey: ["copilot-summary"], queryFn: () => get<CopilotSummary>("/copilot/summary") });
   const period = summary.data?.[selected];
-  const positive = period?.message.kind === "improved" || period?.message.kind === "ahead";
   const current = period?.current;
   const previous = period?.previous;
 
@@ -64,26 +49,19 @@ export function Copiloto({ weekVolumeByMuscle }: { weekVolumeByMuscle?: Record<s
       <h2 style={{ fontSize: 17, fontWeight: 800, marginBottom: 12 }}>Copiloto</h2>
       <Segmented options={OPTIONS} value={selected} onChange={setSelected} label="Período do Copiloto" />
       {summary.isPending ? (
-        <div className="grid gap-2 pt-4" aria-label="carregando Copiloto">
-          <div className="skeleton" style={{ height: 56 }} />
-          <div className="skeleton" style={{ height: 82 }} />
-        </div>
+        <CopilotMessageSkeleton panel showQuote={selected === "day"} />
       ) : summary.isError ? (
         <p className="pt-4" role="status" style={{ color: "var(--ink-2)", fontSize: 13.5 }}>
           Não foi possível carregar o Copiloto agora.
         </p>
       ) : period && current && previous && (
         <>
-          <div className="pt-4" aria-live="polite">
-            <h3 className="flex items-center gap-2" style={{ color: positive ? "var(--ok)" : "var(--ink)", fontSize: 17, fontWeight: 800 }}>
-              {positive && <IconCheck size={19} />}{period.message.title}
-            </h3>
-            <p style={{ color: "var(--ink-2)", fontSize: 13.5, fontWeight: 600, paddingTop: 4 }}>
-              {period.message.text}
-            </p>
-            {selected === "day" && <CopilotQuote quote={summary.data.day.quote} />}
-          </div>
-          <div className="grid grid-cols-3 gap-2 pt-4">
+          <CopilotMessagePanel
+            date={summary.data.day.to}
+            message={period.message}
+            quote={selected === "day" ? summary.data.day.quote : undefined}
+          />
+          <div className="grid grid-cols-3 gap-2">
             {selected === "day" ? (
               <>
                 <Metric title="Séries" value={String(current.sets_done)} />

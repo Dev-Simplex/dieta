@@ -20,7 +20,7 @@ import { Histogram } from "../components/Histogram";
 import { StateMark } from "../components/StateMark";
 import { RegisterSheet } from "../components/RegisterSheet";
 import { CampoNumero } from "../components/CampoNumero";
-import { TodayCopilotCard } from "../components/TodayCopilotCard";
+import { CopilotMessageSkeleton, TodayCopilotCard } from "../components/CopilotMessage";
 import { IconCheck, IconPlusCircle, IconSpark, IconUndo, IconWater } from "../lib/icons";
 
 export default function Today() {
@@ -185,12 +185,7 @@ export default function Today() {
         </section>
 
         {date === today && copilot.isPending && (
-          <div className="card today-copilot-card today-copilot-skeleton mt-4" aria-label="carregando Copiloto">
-            <div className="today-copilot-skeleton-bar" style={{ width: "52%", height: 16 }} />
-            <div className="today-copilot-skeleton-bar" style={{ width: "85%", height: 18, marginTop: 12 }} />
-            <div className="today-copilot-skeleton-bar" style={{ width: "95%", height: 54, marginTop: 24 }} />
-            <div className="today-copilot-skeleton-bar" style={{ width: "48%", height: 13, marginTop: 16 }} />
-          </div>
+          <CopilotMessageSkeleton />
         )}
         {date === today && copilot.data?.day.to === date && copilot.data.day.message.kind !== "empty" && (
           <TodayCopilotCard date={date} day={copilot.data.day} />
