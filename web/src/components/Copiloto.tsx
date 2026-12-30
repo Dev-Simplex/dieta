@@ -40,7 +40,7 @@ function Metric({ title, value, comparison }: { title: string; value: string; co
 export function CopilotQuote({ quote }: { quote?: CopilotQuoteData }) {
   if (!quote) return null;
   return (
-    <figure style={{ borderTop: "1px solid var(--line)", margin: "12px 0 0", paddingTop: 10, overflowWrap: "break-word" }}>
+    <figure style={{ margin: "6px 0 0", overflowWrap: "break-word" }}>
       <blockquote style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, lineHeight: 1.45 }}>
         “{quote.text}”
       </blockquote>

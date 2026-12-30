@@ -105,11 +105,17 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
   ou presença manual. Datas distintas contam como um treino; séries feitas sem aquecimento somam volume.
 - O dia compara cada exercício com sua última data anterior: supera se a maior carga ou o volume sobe; fica abaixo
   apenas se ambos caem e nenhum exercício supera. Primeira execução não compara. Sessão aberta tem prioridade na
-  mensagem; depois vêm progresso, treino feito, plano, falta de ontem, descanso e estado vazio. Descanso não é falta.
+  mensagem; a prioridade é `in_progress`, `improved`, `below`, `done`, `away`, `planned`,
+  `missed_yesterday`, `rest` e `empty`.
+  Descanso não é falta.
   A comida aparece apenas como dias com item consumido; peso, medidas e metas não entram nas mensagens.
-- A frase histórica do dia segue o estado da mensagem: conquista para `improved` e `done`; paciência para `below`,
-  `missed_yesterday` e `rest`; começo para `planned`, `in_progress` e `empty`. A escolha dentro do tema usa a data
-  civil da pessoa e muda de forma determinística a cada dia. Toda frase nova exige autor e fonte conferida.
+- O Copiloto usa `away` só após algum treino anterior, sem treino hoje nem sessão aberta: última presença há pelo
+  menos sete dias, ou nos 14 dias anteriores houve duas ou mais faltas planejadas, em número maior que os dias
+  planejados cumpridos e a última presença foi há pelo menos três dias. Descanso remarcado não é falta. `away`
+  vem depois de treino feito e antes de plano de hoje.
+- Cada situação tem pares fixos de contexto e frase histórica: `message.text` descreve o que o app viu, e `quote`
+  traz a frase do mesmo par. A data civil escolhe o par de forma determinística. Dia planejado após falta de ontem
+  mantém `planned` e seus títulos, mas usa o par de `missed_yesterday`. Toda frase nova exige autor e fonte conferida.
 
 - Calendário de presença: a pessoa escolhe os dias da semana em que pretende treinar. O primeiro plano vale hoje;
   alterações seguintes começam amanhã, sem reescrever as datas passadas. Uma exceção pontual pode incluir ou tirar

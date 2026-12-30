@@ -40,8 +40,9 @@ calcula e mostra a fórmula ao lado), tudo por 100 g com base brasileira (TACO),
 - Calendário de presença no treino: a pessoa planeja seus dias, vê na hora se foi e no dia seguinte se faltou, e
   acompanha as idas da semana, do mês e do ano. O app reconhece a atividade registrada no treino; descanso não é falta.
 - Copiloto do treino: resume hoje, semana, mês e ano com comparação pelo mesmo trecho anterior e frases curtas de
-  incentivo baseadas nos números. Em Hoje, exibe também uma frase histórica com autor e fonte, escolhida pelo estado
-  do dia e rotacionada diariamente. Comida aparece só como constância de registro. Não altera metas, treinos ou planos.
+  incentivo baseadas nos números. Em Hoje, o app descreve a situação da pessoa e mostra logo abaixo uma frase
+  histórica do mesmo par, com autor e fonte, rotacionado pela data. Reconhece pausas longas sem culpa e oferece
+  um recomeço. Comida aparece só como constância de registro. Não altera metas, treinos ou planos.
 
 ## Capabilities and Constraints
 

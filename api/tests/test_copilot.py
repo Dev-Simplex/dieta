@@ -11,7 +11,8 @@ from fastapi import FastAPI
 
 from app.deps import get_user_ctx
 from app.motor.copilot import (
-    QUOTES_BY_THEME,
+    DAY_PAIRS,
+    QUOTES,
     TrainingSet,
     _day_message,
     _period_message,
@@ -55,7 +56,7 @@ def test_requested_improved_and_below_copy():
     assert below == {
         "kind": "below",
         "title": "Nem todo dia é de recorde",
-        "text": "Hoje ficou abaixo da última vez. Descanse e volte amanhã com calma.",
+        "text": "Hoje rendeu menos, e você veio mesmo assim. Guarde energia para o próximo.",
     }
 
 
@@ -99,8 +100,8 @@ async def test_serialized_summary_volumes_are_json_numbers_without_database(monk
                 for day, load in [(yesterday, "120"), (TODAY, "140")]
             ]
 
-        async def fetchval(self, *_args):
-            return False
+        async def fetchrow(self, *_args):
+            return {"open_today": False, "has_ever_training": True}
 
     @asynccontextmanager
     async def fake_user_conn(*_args):
@@ -161,6 +162,7 @@ def test_period_boundaries_keep_same_elapsed_slice():
         ("improved", {TODAY}, [entry(TODAY - timedelta(days=1)), entry(TODAY, load="60")], {}),
         ("below", {TODAY}, [entry(TODAY - timedelta(days=1)), entry(TODAY, load="40")], {}),
         ("done", {TODAY}, [entry(TODAY)], {}),
+        ("away", {TODAY - timedelta(days=7)}, [], {}),
         ("planned", set(), [], {"planned_today": True, "missed_yesterday": True}),
         ("missed_yesterday", set(), [], {"missed_yesterday": True}),
         ("rest", set(), [], {"has_training_context": True}),
@@ -170,24 +172,18 @@ def test_period_boundaries_keep_same_elapsed_slice():
 def test_day_message_priority_and_each_kind(kind, attended, sets, flags):
     result = summary(attended=attended, sets=sets, **flags)["day"]
     assert result["message"]["kind"] == kind
-    assert result["current"]["training_days"] == len(attended)
-    theme = {
-        "improved": "achievement",
-        "done": "achievement",
-        "below": "patience",
-        "missed_yesterday": "patience",
-        "rest": "patience",
-        "planned": "beginning",
-        "in_progress": "beginning",
-        "empty": "beginning",
-    }[kind]
+    assert result["current"]["training_days"] == int(TODAY in attended)
+    pair_kind = "missed_yesterday" if kind == "planned" else kind
+    context, quote_key = DAY_PAIRS[pair_kind][TODAY.toordinal() % len(DAY_PAIRS[pair_kind])]
+    expected_text = f"Remada cavalinho superou a última vez. {context}" if kind == "improved" else context
+    assert result["message"]["text"] == expected_text
     quote = result["quote"]
-    assert (quote["text"], quote["author"], quote["source"]) in QUOTES_BY_THEME[theme]
+    assert (quote["text"], quote["author"], quote["source"]) == QUOTES[quote_key]
 
 
 @pytest.mark.parametrize(
     "kind",
-    ("improved", "done", "below", "missed_yesterday", "rest", "planned", "in_progress", "empty"),
+    ("improved", "done", "below", "missed_yesterday", "away", "rest", "planned", "in_progress", "empty"),
 )
 def test_quote_is_stable_within_day_and_changes_next_day(kind):
     quote = quote_for_day(TODAY, kind)
@@ -197,13 +193,171 @@ def test_quote_is_stable_within_day_and_changes_next_day(kind):
 
 
 def test_every_quote_has_text_author_and_source():
-    assert {theme: len(quotes) for theme, quotes in QUOTES_BY_THEME.items()} == {
-        "achievement": 6,
-        "patience": 6,
-        "beginning": 5,
+    assert len(QUOTES) == 19
+    assert {quote_key for pairs in DAY_PAIRS.values() for _, quote_key in pairs} == set(QUOTES)
+    assert QUOTES["proverbs_self"] == (
+        "Quem domina a si mesmo vale mais do que quem conquista uma cidade.",
+        "Provérbios",
+        "16:32",
+    )
+    assert QUOTES["proverbs_rise"] == ("O justo cai sete vezes e se levanta.", "Provérbios", "24:16")
+    assert all(len(quote) == 3 and all(part.strip() for part in quote) for quote in QUOTES.values())
+
+
+@pytest.mark.parametrize(
+    ("kind", "args", "extra"),
+    [
+        ("in_progress", (True, True, False, False, True, [], False), {}),
+        ("improved", (True, False, False, False, True, ["Remada"], False), {}),
+        ("below", (True, False, False, False, True, [], True), {}),
+        ("done", (True, False, False, False, True, [], False), {}),
+        ("away", (False, False, False, False, True, [], False), {"away": True}),
+        ("planned", (False, False, True, False, True, [], False), {}),
+        ("missed_yesterday", (False, False, False, True, True, [], False), {}),
+        ("rest", (False, False, False, False, True, [], False), {}),
+        ("empty", (False, False, False, False, False, [], False), {}),
+    ],
+)
+def test_every_day_context_stays_with_its_quote(kind, args, extra):
+    seen_pairs = set()
+    for offset in range(len(DAY_PAIRS[kind])):
+        day = TODAY + timedelta(days=offset)
+        context, quote_key = DAY_PAIRS[kind][day.toordinal() % len(DAY_PAIRS[kind])]
+        message = _day_message(day, *args, **extra)
+        expected = f"Remada superou a última vez. {context}" if kind == "improved" else context
+        assert message["kind"] == kind
+        assert message["text"] == expected
+        assert quote_for_day(day, kind) == dict(
+            zip(("text", "author", "source"), QUOTES[quote_key], strict=True)
+        )
+        assert len(message["title"]) <= 45
+        assert len(message["text"]) <= 120
+        seen_pairs.add((message["text"], quote_key))
+    assert len(seen_pairs) == len(DAY_PAIRS[kind])
+
+
+def test_improved_text_fits_with_42_character_name_and_uses_fallback_after_that():
+    name = "A" * 42
+    for offset in range(len(DAY_PAIRS["improved"])):
+        day = TODAY + timedelta(days=offset)
+        context = DAY_PAIRS["improved"][day.toordinal() % len(DAY_PAIRS["improved"])][0]
+        with_name = _day_message(day, True, False, False, False, True, [name], False)
+        with_fallback = _day_message(day, True, False, False, False, True, [name + "A"], False)
+        assert with_name["text"] == f"{name} superou a última vez. {context}"
+        assert with_fallback["text"] == f"Um exercício superou a última vez. {context}"
+        assert len(with_name["text"]) <= 120
+        assert len(with_fallback["text"]) <= 120
+
+
+def test_planned_after_yesterday_miss_keeps_planned_title_and_uses_missed_pair():
+    for offset in range(len(DAY_PAIRS["missed_yesterday"])):
+        day = TODAY + timedelta(days=offset)
+        result = summary(
+            day,
+            planned_today=True,
+            missed_yesterday=True,
+            has_training_context=True,
+        )["day"]
+        context, quote_key = DAY_PAIRS["missed_yesterday"][day.toordinal() % 3]
+        assert result["message"]["kind"] == "planned"
+        assert result["message"]["title"] in (
+            "Hoje é uma nova chance",
+            "Um novo dia para treinar",
+            "Seu treino espera por você",
+        )
+        assert result["message"]["text"] == context
+        assert result["quote"] == dict(zip(("text", "author", "source"), QUOTES[quote_key], strict=True))
+
+
+def calendar_day(
+    day: date,
+    *,
+    planned: bool = False,
+    attended: bool = False,
+    overridden: bool = False,
+    status: str = "rest",
+):
+    return {
+        "date": day,
+        "planned": planned,
+        "attended": attended,
+        "overridden": overridden,
+        "status": status,
     }
-    for quotes in QUOTES_BY_THEME.values():
-        assert all(len(quote) == 3 and all(part.strip() for part in quote) for quote in quotes)
+
+
+def test_away_starts_on_seventh_day_without_training():
+    assert summary(attended={TODAY - timedelta(days=6)})["day"]["message"]["kind"] != "away"
+    result = summary(attended={TODAY - timedelta(days=7)}, planned_today=True)["day"]
+    assert result["message"]["kind"] == "away"
+
+
+def test_away_needs_two_recent_misses_exceeding_completed_plans():
+    missed = [
+        calendar_day(TODAY - timedelta(days=offset), planned=True, status="missed") for offset in (2, 4)
+    ]
+    one_miss = summary(attended={TODAY - timedelta(days=6)}, days=missed[:1])["day"]
+    two_misses = summary(attended={TODAY - timedelta(days=6)}, days=missed)["day"]
+    fulfilled = [
+        calendar_day(TODAY - timedelta(days=offset), planned=True, attended=True, status="done")
+        for offset in (3, 5)
+    ]
+    tied = summary(attended={TODAY - timedelta(days=3), TODAY - timedelta(days=5)}, days=missed + fulfilled)[
+        "day"
+    ]
+    assert one_miss["message"]["kind"] != "away"
+    assert two_misses["message"]["kind"] == "away"
+    assert tied["message"]["kind"] != "away"
+
+
+@pytest.mark.parametrize(
+    ("last_attended_days_ago", "expected_kind"),
+    [(1, "rest"), (2, "rest"), (3, "away")],
+)
+def test_away_after_missed_plans_respects_a_recent_return(last_attended_days_ago, expected_kind):
+    missed = [
+        calendar_day(TODAY - timedelta(days=offset), planned=True, status="missed") for offset in (4, 5, 6)
+    ]
+    result = summary(
+        attended={TODAY - timedelta(days=last_attended_days_ago)},
+        has_training_context=True,
+        days=missed,
+    )["day"]
+    assert result["message"]["kind"] == expected_kind
+
+
+def test_away_counts_only_the_fourteen_days_before_today():
+    miss_in_window = calendar_day(TODAY - timedelta(days=14), planned=True, status="missed")
+    miss_outside = calendar_day(TODAY - timedelta(days=15), planned=True, status="missed")
+    recent_miss = calendar_day(TODAY - timedelta(days=2), planned=True, status="missed")
+    attended = {TODAY - timedelta(days=6)}
+    assert summary(attended=attended, days=[miss_in_window, recent_miss])["day"]["message"]["kind"] == "away"
+    assert summary(attended=attended, days=[miss_outside, recent_miss])["day"]["message"]["kind"] != "away"
+
+
+def test_away_excludes_training_today_open_session_and_never_trained():
+    old = TODAY - timedelta(days=8)
+    assert summary(attended={old, TODAY})["day"]["message"]["kind"] == "done"
+    assert summary(attended={old}, open_today=True)["day"]["message"]["kind"] == "in_progress"
+    assert (
+        summary(
+            has_ever_training=False,
+            days=[
+                calendar_day(TODAY - timedelta(days=offset), planned=True, status="missed")
+                for offset in (2, 4)
+            ],
+        )["day"]["message"]["kind"]
+        != "away"
+    )
+
+
+def test_rescheduled_rest_is_not_a_missed_plan():
+    days = [
+        calendar_day(TODAY - timedelta(days=2), planned=False, overridden=True, status="rest"),
+        calendar_day(TODAY - timedelta(days=3), planned=True, status="missed"),
+    ]
+    result = summary(attended={TODAY - timedelta(days=6)}, days=days)["day"]
+    assert result["message"]["kind"] != "away"
 
 
 def test_today_counts_completed_session_manual_presence_and_sets_without_warmup():
@@ -326,6 +480,7 @@ def test_each_kind_has_three_stable_variations_within_limits():
         "improved": (True, False, False, False, True, ["Remada"], False),
         "below": (True, False, False, False, True, [], True),
         "done": (True, False, False, False, True, [], False),
+        "away": (False, False, False, False, True, [], False, True),
         "planned": (False, False, True, False, True, [], False),
         "missed_yesterday": (False, False, False, True, True, [], False),
         "rest": (False, False, False, False, True, [], False),

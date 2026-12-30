@@ -271,9 +271,10 @@ sabe operar sem aprender um vocabulário novo.
 
 **Copiloto do treino.** O cartão no topo do Treino usa o segmentado Hoje / Semana / Mês / Ano, mensagem em destaque
 e três números. A comparação acompanha os números em palavras. Verde com ícone e texto só marca progresso;
-dia abaixo do anterior e falta usam tinta neutra. Em Hoje, o cartão aparece logo após o resumo do dia, antes de
-abrir o dia e das refeições. A frase histórica vem após a mensagem, separada por linha fina, entre aspas curvas,
-com autor e fonte em letra menor; no Treino, aparece só no período Hoje. Sem emoji; o descanso recebe uma mensagem
+dia abaixo do anterior, falta e afastamento usam tinta neutra. Em Hoje, o cartão aparece logo após o resumo do dia,
+antes de abrir o dia e das refeições. O contexto descreve a situação da pessoa e a frase histórica do mesmo par
+vem logo abaixo, sem divisor, entre aspas curvas, com autor e fonte em letra menor; no Treino, aparece só no período
+Hoje. Sem emoji; o descanso recebe uma mensagem
 acolhedora. O cartão herda os dois temas e a redução de movimento do app.
 
 **A regra da lei única de movimento.** Existe uma curva (`--ease: cubic-bezier(0.22, 1, 0.36, 1)`,

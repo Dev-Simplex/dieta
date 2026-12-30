@@ -323,7 +323,7 @@ export type TrainingSummary = {
 };
 
 export type CopilotKind =
-  | "in_progress" | "improved" | "below" | "done" | "planned" | "missed_yesterday" | "rest" | "empty"
+  | "in_progress" | "improved" | "below" | "done" | "away" | "planned" | "missed_yesterday" | "rest" | "empty"
   | "ahead" | "same" | "behind" | "first";
 export type CopilotMessage = { kind: CopilotKind; title: string; text: string };
 export type CopilotQuoteData = { text: string; author: string; source: string };
