@@ -37,10 +37,11 @@ calcula e mostra a fórmula ao lado), tudo por 100 g com base brasileira (TACO),
 - Registro custa **um toque para "comi como planejado"** e **três toques para uma refeição planejada**; fora do
   plano entra pela busca, por foto (estimativa marcada) ou pelo assistente.
 - Treino ao vivo na academia, com o celular na mão entre séries.
-- Calendário de presença no treino: a pessoa planeja seus dias, vê no dia seguinte se foi ou faltou e acompanha as
-  idas da semana, do mês e do ano. O app reconhece a atividade registrada no treino; descanso não é falta.
+- Calendário de presença no treino: a pessoa planeja seus dias, vê na hora se foi e no dia seguinte se faltou, e
+  acompanha as idas da semana, do mês e do ano. O app reconhece a atividade registrada no treino; descanso não é falta.
 - Copiloto do treino: resume hoje, semana, mês e ano com comparação pelo mesmo trecho anterior e frases curtas de
-  incentivo baseadas nos números. Comida aparece só como constância de registro. Não altera metas, treinos ou planos.
+  incentivo baseadas nos números. Em Hoje, exibe também uma frase histórica com autor e fonte, escolhida pelo estado
+  do dia e rotacionada diariamente. Comida aparece só como constância de registro. Não altera metas, treinos ou planos.
 
 ## Capabilities and Constraints
 

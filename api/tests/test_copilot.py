@@ -11,11 +11,13 @@ from fastapi import FastAPI
 
 from app.deps import get_user_ctx
 from app.motor.copilot import (
+    QUOTES_BY_THEME,
     TrainingSet,
     _day_message,
     _period_message,
     _volume_text,
     period_bounds,
+    quote_for_day,
     summarize,
 )
 from app.motor.types import WorkoutSet
@@ -169,6 +171,39 @@ def test_day_message_priority_and_each_kind(kind, attended, sets, flags):
     result = summary(attended=attended, sets=sets, **flags)["day"]
     assert result["message"]["kind"] == kind
     assert result["current"]["training_days"] == len(attended)
+    theme = {
+        "improved": "achievement",
+        "done": "achievement",
+        "below": "patience",
+        "missed_yesterday": "patience",
+        "rest": "patience",
+        "planned": "beginning",
+        "in_progress": "beginning",
+        "empty": "beginning",
+    }[kind]
+    quote = result["quote"]
+    assert (quote["text"], quote["author"], quote["source"]) in QUOTES_BY_THEME[theme]
+
+
+@pytest.mark.parametrize(
+    "kind",
+    ("improved", "done", "below", "missed_yesterday", "rest", "planned", "in_progress", "empty"),
+)
+def test_quote_is_stable_within_day_and_changes_next_day(kind):
+    quote = quote_for_day(TODAY, kind)
+    assert quote == quote_for_day(TODAY, kind)
+    assert quote != quote_for_day(TODAY + timedelta(days=1), kind)
+    assert set(quote) == {"text", "author", "source"}
+
+
+def test_every_quote_has_text_author_and_source():
+    assert {theme: len(quotes) for theme, quotes in QUOTES_BY_THEME.items()} == {
+        "achievement": 6,
+        "patience": 6,
+        "beginning": 5,
+    }
+    for quotes in QUOTES_BY_THEME.values():
+        assert all(len(quote) == 3 and all(part.strip() for part in quote) for quote in quotes)
 
 
 def test_today_counts_completed_session_manual_presence_and_sets_without_warmup():

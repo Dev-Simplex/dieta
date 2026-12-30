@@ -271,8 +271,10 @@ sabe operar sem aprender um vocabulário novo.
 
 **Copiloto do treino.** O cartão no topo do Treino usa o segmentado Hoje / Semana / Mês / Ano, mensagem em destaque
 e três números. A comparação acompanha os números em palavras. Verde com ícone e texto só marca progresso;
-dia abaixo do anterior e falta usam tinta neutra. Uma linha menor aparece em Hoje depois das refeições. Sem emoji;
-o descanso recebe uma mensagem acolhedora. O cartão herda os dois temas e a redução de movimento do app.
+dia abaixo do anterior e falta usam tinta neutra. Em Hoje, o cartão aparece logo após o resumo do dia, antes de
+abrir o dia e das refeições. A frase histórica vem após a mensagem, separada por linha fina, entre aspas curvas,
+com autor e fonte em letra menor; no Treino, aparece só no período Hoje. Sem emoji; o descanso recebe uma mensagem
+acolhedora. O cartão herda os dois temas e a redução de movimento do app.
 
 **A regra da lei única de movimento.** Existe uma curva (`--ease: cubic-bezier(0.22, 1, 0.36, 1)`,
 expo-out) e três durações: `--fast` (140 ms, resposta ao toque), `--base` (260 ms, mudança de
@@ -690,8 +692,8 @@ e vazio para descanso. Cor nunca é a única pista; o nome do estado entra no r�
 e no detalhe da data. Um anel coral indica hoje; o contorno de foco continua visível.
 
 O detalhe do dia abre dentro do mesmo cartão, sem folha sobre folha. Dois botões grandes, "Fui"
-em verde e "Não fui" em vermelho, mostram ao toque como o resultado aparece automaticamente no
-dia seguinte; a legenda pequena explica planejado e descanso. O estado da data selecionada
+em verde e "Não fui" em vermelho, explicam que o ✓ aparece na hora ao treinar e o × só no dia seguinte
+se o treino planejado não aconteceu; a legenda pequena explica planejado e descanso. O estado da data selecionada
 mostra ícone e texto, e ajustes pontuais avisam que não alteram a semana. O detalhe permite
 corrigir presença de dia passado, ajustar um dia futuro do plano e voltar ao plano semanal.
 Os dias habituais

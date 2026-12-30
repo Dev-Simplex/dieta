@@ -12,6 +12,81 @@ from typing import Any
 from .training import session_volume
 from .types import WorkoutSet
 
+QUOTE_THEME_BY_KIND = {
+    "improved": "achievement",
+    "done": "achievement",
+    "below": "patience",
+    "missed_yesterday": "patience",
+    "rest": "patience",
+    "planned": "beginning",
+    "in_progress": "beginning",
+    "empty": "beginning",
+}
+
+QUOTES_BY_THEME = {
+    "achievement": (
+        ("Vencer a si mesmo é a primeira e a melhor de todas as vitórias.", "Platão", "Leis, 626e"),
+        (
+            "São gloriosos os feitos de quem enfrenta o esforço e o perigo.",
+            "Alexandre, o Grande",
+            "Arriano, Anábase, 5.26",
+        ),
+        (
+            "Viver no luxo é servil; esforçar-se é digno de reis.",
+            "Alexandre, o Grande",
+            "Plutarco, Vida de Alexandre, 40",
+        ),
+        ("Podem, porque acreditam que podem.", "Virgílio", "Eneida, 5.231"),
+        (
+            "Todo hábito se mantém e cresce com as ações que lhe correspondem.",
+            "Epicteto",
+            "Discursos, 2.18",
+        ),
+        ("Vim, vi, venci.", "Júlio César", "Suetônio, Vida de Júlio César, 37"),
+    ),
+    "patience": (
+        ("A gota fura a pedra.", "Ovídio", "Cartas do Ponto, 4.10"),
+        (
+            "Some pouco ao pouco, muitas vezes, e logo o pouco vira muito.",
+            "Hesíodo",
+            "Os Trabalhos e os Dias, 361",
+        ),
+        ("Nada grande nasce de repente, nem um cacho de uvas ou um figo.", "Epicteto", "Discursos, 1.15"),
+        ("Aguentem firme e guardem-se para dias melhores.", "Virgílio", "Eneida, 1.207"),
+        (
+            "O obstáculo no caminho nos ajuda a seguir o caminho.",
+            "Marco Aurélio",
+            "Meditações, 5.20",
+        ),
+        (
+            "Se algo é difícil para você, não pense que é impossível.",
+            "Marco Aurélio",
+            "Meditações, 6.19",
+        ),
+    ),
+    "beginning": (
+        ("Quem começou já tem metade feita.", "Horácio", "Epístolas, 1.2.40"),
+        ("O começo é a parte mais importante de qualquer obra.", "Platão", "A República, 377a"),
+        ("A sorte ajuda quem ousa.", "Virgílio", "Eneida, 10.284"),
+        (
+            "Não é por serem difíceis que não ousamos; é por não ousarmos que são difíceis.",
+            "Sêneca",
+            "Cartas a Lucílio, 104.26",
+        ),
+        (
+            "Nenhum vento é favorável para quem não sabe a que porto vai.",
+            "Sêneca",
+            "Cartas a Lucílio, 71.3",
+        ),
+    ),
+}
+
+
+def quote_for_day(today: date, kind: str) -> dict[str, str]:
+    quotes = QUOTES_BY_THEME[QUOTE_THEME_BY_KIND[kind]]
+    text, author, source = quotes[today.toordinal() % len(quotes)]
+    return {"text": text, "author": author, "source": source}
+
 
 @dataclass(frozen=True)
 class TrainingSet:
@@ -315,4 +390,5 @@ def summarize(
             "message": message,
         }
     result["day"]["improved_exercises"] = improved
+    result["day"]["quote"] = quote_for_day(today, result["day"]["message"]["kind"])
     return result

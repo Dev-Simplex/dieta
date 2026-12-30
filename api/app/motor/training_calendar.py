@@ -34,14 +34,14 @@ def calendar_days(
             current_weekdays = ordered[version_index][1]
             version_index += 1
         planned = overrides.get(day, day.isoweekday() in current_weekdays)
-        # O resultado do dia só é exibido após a virada da data civil da pessoa.
-        done = day < today and day in attended
+        # Presença já conta hoje; falta só aparece depois da virada da data civil.
+        done = day <= today and day in attended
         status: Literal["done", "missed", "pending", "rest"]
         if done:
             status = "done"
         elif planned and day < today:
             status = "missed"
-        elif planned or (day == today and day in attended):
+        elif planned:
             status = "pending"
         else:
             status = "rest"
@@ -59,9 +59,13 @@ def calendar_days(
 
 
 def attendance_summary(days: Sequence[CalendarDay], today: date) -> dict[str, int]:
-    """O dia atual só entra nas contagens após terminar no fuso da pessoa."""
+    """Hoje feito conta na hora; hoje planejado sem treino ainda não entra na aderência."""
     return {
         "visits": sum(day["attended"] for day in days if day["date"] <= today),
-        "planned_elapsed": sum(day["planned"] and day["date"] < today for day in days),
+        "planned_elapsed": sum(
+            day["planned"] and (day["date"] < today or day["attended"])
+            for day in days
+            if day["date"] <= today
+        ),
         "planned_done": sum(day["planned"] and day["attended"] for day in days if day["date"] <= today),
     }

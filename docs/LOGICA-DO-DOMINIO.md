@@ -107,16 +107,20 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
   apenas se ambos caem e nenhum exercício supera. Primeira execução não compara. Sessão aberta tem prioridade na
   mensagem; depois vêm progresso, treino feito, plano, falta de ontem, descanso e estado vazio. Descanso não é falta.
   A comida aparece apenas como dias com item consumido; peso, medidas e metas não entram nas mensagens.
+- A frase histórica do dia segue o estado da mensagem: conquista para `improved` e `done`; paciência para `below`,
+  `missed_yesterday` e `rest`; começo para `planned`, `in_progress` e `empty`. A escolha dentro do tema usa a data
+  civil da pessoa e muda de forma determinística a cada dia. Toda frase nova exige autor e fonte conferida.
 
 - Calendário de presença: a pessoa escolhe os dias da semana em que pretende treinar. O primeiro plano vale hoje;
   alterações seguintes começam amanhã, sem reescrever as datas passadas. Uma exceção pontual pode incluir ou tirar
   do plano o dia atual ou futuro.
-- O resultado de hoje só aparece amanhã, no fuso da pessoa. Ao virar o dia, uma sessão concluída, uma série feita
-  ou uma presença manual de dia passado vira **foi**. A presença manual não cria
-  séries, volume nem recordes; desfazê-la não apaga a atividade. Dia planejado que terminou sem atividade ou presença
-  vira **faltou**; descanso não é falta, e o dia atual ou futuro ainda é **pendente** quando planejado.
-- Frequência da semana, do mês e do ano conta datas distintas com presença já encerradas. A aderência compara dias
-  planejados já encerrados com os cumpridos. Treinos repetidos na mesma data contam como uma ida.
+- Uma sessão concluída, uma série feita ou uma presença manual vira **foi** na hora, inclusive hoje no fuso da pessoa.
+  A presença manual não cria séries, volume nem recordes; desfazê-la não apaga a atividade. Dia planejado que
+  terminou sem atividade ou presença vira **faltou** só no dia seguinte; descanso não é falta, e hoje planejado
+  sem treino continua **pendente**.
+- Frequência da semana, do mês e do ano conta datas distintas com presença até hoje. A aderência compara dias
+  planejados já encerrados e também hoje, só quando hoje foi cumprido, com os cumpridos. Treinos repetidos na mesma
+  data contam como uma ida.
   O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
   O registro rápido pelo agente ("supino 4x8 60", `POST /agent/workout`) também data a sessão no dia da pessoa.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.

@@ -409,16 +409,17 @@ async def test_calendario_presenca_manual_automatica_e_isolamento(client):
         await client.put(f"/training/calendar/{today}/attendance", headers=auth, json={"attended": True})
     ).status_code == 200  # repetir não duplica
     summary = (await client.get("/training/calendar/summary", headers=auth)).json()
-    assert summary["week"]["visits"] == 0
-    assert summary["month"]["planned_done"] == 0
-    assert summary["year"]["visits"] == 0
+    assert summary["week"]["visits"] == 1
+    assert summary["week"]["planned_elapsed"] == 1
+    assert summary["month"]["planned_done"] == 1
+    assert summary["year"]["visits"] == 1
     current = (
         await client.get(
             "/training/calendar", headers=auth, params={"year": today.year, "month": today.month}
         )
     ).json()
     current_day = next(day for day in current["days"] if day["date"] == today.isoformat())
-    assert current_day["status"] == "pending" and current_day["manual"]
+    assert current_day["status"] == "done" and current_day["manual"] and current_day["attended"]
 
     other_email, _, other_auth = await nova_conta(client)
     assert other_email
@@ -440,14 +441,14 @@ async def test_calendario_presenca_manual_automatica_e_isolamento(client):
         f"/training/calendar/{today}/attendance", headers=auth, json={"attended": False}
     )
     assert cleared.status_code == 200 and cleared.json() == {"manual": False, "attended": True}
-    assert (await client.get("/training/calendar/summary", headers=auth)).json()["week"]["visits"] == 0
+    assert (await client.get("/training/calendar/summary", headers=auth)).json()["week"]["visits"] == 1
     current = (
         await client.get(
             "/training/calendar", headers=auth, params={"year": today.year, "month": today.month}
         )
     ).json()
     current_day = next(day for day in current["days"] if day["date"] == today.isoformat())
-    assert current_day["status"] == "pending" and current_day["workout"]
+    assert current_day["status"] == "done" and current_day["workout"] and current_day["attended"]
 
     changed = await client.put(
         "/training/calendar/schedule", headers=auth, json={"weekdays": [tomorrow.isoweekday()]}

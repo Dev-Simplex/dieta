@@ -58,6 +58,8 @@ async def test_summary_is_authenticated_and_isolated_by_person(client):
     b = await client.get("/copilot/summary", headers=auth_b)
     assert a.status_code == b.status_code == 200
     assert a.json()["day"]["message"]["kind"] == "improved"
+    assert set(a.json()["day"]["quote"]) == {"text", "author", "source"}
+    assert all(a.json()["day"]["quote"].values())
     assert a.json()["day"]["current"]["volume_kg"] == 480
     assert a.json()["day"]["previous"]["volume_kg"] == 400
     assert b.json()["day"]["message"]["kind"] == "done"

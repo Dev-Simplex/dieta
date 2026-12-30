@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { get } from "../lib/api";
-import type { CopilotSummary } from "../lib/types";
+import type { CopilotQuoteData, CopilotSummary } from "../lib/types";
 import { IconCheck } from "../lib/icons";
 import { Segmented } from "./Segmented";
 
@@ -37,6 +37,20 @@ function Metric({ title, value, comparison }: { title: string; value: string; co
   );
 }
 
+export function CopilotQuote({ quote }: { quote?: CopilotQuoteData }) {
+  if (!quote) return null;
+  return (
+    <figure style={{ borderTop: "1px solid var(--line)", margin: "12px 0 0", paddingTop: 10, overflowWrap: "break-word" }}>
+      <blockquote style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, lineHeight: 1.45 }}>
+        “{quote.text}”
+      </blockquote>
+      <figcaption style={{ color: "var(--ink-3)", fontSize: 11.5, fontWeight: 700, paddingTop: 4 }}>
+        {quote.author} · {quote.source}
+      </figcaption>
+    </figure>
+  );
+}
+
 export function Copiloto({ weekVolumeByMuscle }: { weekVolumeByMuscle?: Record<string, number> }) {
   const [selected, setSelected] = useState<Period>("day");
   const summary = useQuery({ queryKey: ["copilot-summary"], queryFn: () => get<CopilotSummary>("/copilot/summary") });
@@ -67,6 +81,7 @@ export function Copiloto({ weekVolumeByMuscle }: { weekVolumeByMuscle?: Record<s
             <p style={{ color: "var(--ink-2)", fontSize: 13.5, fontWeight: 600, paddingTop: 4 }}>
               {period.message.text}
             </p>
+            {selected === "day" && <CopilotQuote quote={summary.data.day.quote} />}
           </div>
           <div className="grid grid-cols-3 gap-2 pt-4">
             {selected === "day" ? (

@@ -326,6 +326,7 @@ export type CopilotKind =
   | "in_progress" | "improved" | "below" | "done" | "planned" | "missed_yesterday" | "rest" | "empty"
   | "ahead" | "same" | "behind" | "first";
 export type CopilotMessage = { kind: CopilotKind; title: string; text: string };
+export type CopilotQuoteData = { text: string; author: string; source: string };
 export type CopilotMetrics = { training_days: number; sets_done: number; volume_kg: number; diary_days: number };
 export type CopilotPeriod = {
   from: string;
@@ -337,7 +338,7 @@ export type CopilotPeriod = {
   message: CopilotMessage;
 };
 export type CopilotSummary = {
-  day: CopilotPeriod & { improved_exercises: string[] };
+  day: CopilotPeriod & { improved_exercises: string[]; quote?: CopilotQuoteData };
   week: CopilotPeriod;
   month: CopilotPeriod;
   year: CopilotPeriod;

@@ -55,6 +55,7 @@ export function TrainingCalendar() {
     qc.invalidateQueries({ queryKey: ["training-calendar"] });
     qc.invalidateQueries({ queryKey: ["training-calendar-schedule"] });
     qc.invalidateQueries({ queryKey: ["training-calendar-frequency"] });
+    qc.invalidateQueries({ queryKey: ["copilot-summary"] });
   };
   const saveSchedule = useMutation({
     mutationFn: () => put<TrainingSchedule>("/training/calendar/schedule", { weekdays: draftWeekdays }),
@@ -189,7 +190,7 @@ export function TrainingCalendar() {
               {calendar.data.days.map((day: TrainingCalendarDay) => (
                 <button key={day.date} type="button"
                   className={`training-calendar-day is-${day.status}${day.date === calendar.data?.today ? " is-today" : ""}${selectedDate === day.date ? " is-selected" : ""}`}
-                  aria-label={`${dateLabel(day.date)}: ${day.status === "pending" && !day.planned ? "resultado amanhã" : statusLabel[day.status]}`}
+                  aria-label={`${dateLabel(day.date)}: ${statusLabel[day.status]}`}
                   aria-pressed={selectedDate === day.date}
                   onClick={() => setSelectedDate(day.date)}>
                   <span className="num">{Number(day.date.slice(-2))}</span>
@@ -204,42 +205,41 @@ export function TrainingCalendar() {
                 aria-pressed={openedExplanation === "done"}
                 onClick={() => setOpenedExplanation("done")}>
                 <span className="training-calendar-explanation-icon"><IconCheck size={21} /></span>
-                <span><strong>Fui</strong><small>✓ automático amanhã</small></span>
+                <span><strong>Fui</strong><small>✓ na hora</small></span>
               </button>
               <button type="button" className="training-calendar-explanation is-missed"
                 aria-pressed={openedExplanation === "missed"}
                 onClick={() => setOpenedExplanation("missed")}>
                 <span className="training-calendar-explanation-icon"><IconClose size={21} /></span>
-                <span><strong>Não fui</strong><small>× automático amanhã</small></span>
+                <span><strong>Não fui</strong><small>× no dia seguinte</small></span>
               </button>
             </div>
             <p className="training-calendar-explanation-text" role="status">
               {openedExplanation === "done"
-                ? "O ✓ aparece no dia seguinte ao treino, após concluir a sessão ou registrar uma série."
+                ? "O ✓ aparece na hora ao concluir uma sessão, registrar uma série ou marcar presença."
                 : openedExplanation === "missed"
                   ? "O × aparece no dia seguinte se era um dia planejado e não houve treino. Não precisa marcar."
-                  : "O resultado de cada dia aparece no dia seguinte. Toque em Fui ou Não fui para entender."}
+                  : "O ✓ aparece na hora; o ×, só no dia seguinte se o treino planejado não aconteceu. Toque em Fui ou Não fui para entender."}
             </p>
             <p className="training-calendar-legend">○ pendente · sem marca: descanso</p>
             {selected && (
               <div className="training-calendar-detail">
                 <div className="training-calendar-detail-header">
                   <strong>{dateLabel(selected.date)}</strong>
-                  <StatusBadge status={selected.status}
-                    label={selected.status === "pending" && !selected.planned ? "resultado amanhã" : undefined} />
+                  <StatusBadge status={selected.status} />
                 </div>
                 {selected.workout && (
                   <p>{selected.date === calendar.data.today
-                    ? "Treino registrado. A presença aparece amanhã."
+                    ? "Treino registrado. A presença já conta."
                     : "Treino registrado neste dia."}</p>
                 )}
                 {selected.overridden && (
                   <p>{selected.planned ? "Planejado só para este dia" : "Descanso só para este dia"}; seus dias da semana não mudam.</p>
                 )}
-                {selected.date < calendar.data.today && !selected.workout && (
+                {selected.date <= calendar.data.today && !selected.workout && (
                   <button type="button" className="btn btn-sm" disabled={busy}
                     onClick={() => markAttendance.mutate({ day: selected.date, attended: !selected.manual })}>
-                    {selected.manual ? "Desfazer presença" : "✓ Corrigir: eu fui"}
+                    {selected.manual ? "Desfazer presença" : selected.date === calendar.data.today ? "✓ Marcar presença" : "✓ Corrigir: eu fui"}
                   </button>
                 )}
                 {selected.date >= calendar.data.today && (
