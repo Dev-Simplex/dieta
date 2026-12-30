@@ -271,8 +271,11 @@ sabe operar sem aprender um vocabulário novo.
 
 **Copiloto do treino.** O cartão no topo do Treino usa o segmentado Hoje / Semana / Mês / Ano, mensagem em destaque
 e três números. A comparação acompanha os números em palavras. Verde com ícone e texto só marca progresso;
-dia abaixo do anterior e falta usam tinta neutra. Uma linha menor aparece em Hoje depois das refeições. Sem emoji;
-o descanso recebe uma mensagem acolhedora. O cartão herda os dois temas e a redução de movimento do app.
+dia abaixo do anterior, falta e afastamento usam tinta neutra. Em Hoje, o cartão aparece logo após o resumo do dia,
+antes de abrir o dia e das refeições. O contexto descreve a situação da pessoa e a frase histórica do mesmo par
+vem logo abaixo, sem divisor, entre aspas curvas, com autor e fonte em letra menor; no Treino, aparece só no período
+Hoje. Sem emoji; o descanso recebe uma mensagem
+acolhedora. O cartão herda os dois temas e a redução de movimento do app.
 
 **A regra da lei única de movimento.** Existe uma curva (`--ease: cubic-bezier(0.22, 1, 0.36, 1)`,
 expo-out) e três durações: `--fast` (140 ms, resposta ao toque), `--base` (260 ms, mudança de
@@ -353,6 +356,9 @@ claro invertido — três decisões mudam de lógica:
   o coral base.
 - Coral vivo e coral de texto **se juntam** no mesmo valor (`brand-dark`), porque sobre o
   cartão escuro o coral claro já carrega letra.
+
+A escolha manual também fixa o `color-scheme` dos controles nativos, como data e hora; sem
+escolha manual, esses controles seguem o tema do sistema.
 
 ### Named Rules
 
@@ -674,8 +680,10 @@ tem “Concluir série N” na largura do cartão, abaixo dos campos; as demais 
 44 px. Com todas feitas, “Fazer série N” ocupa a largura do cartão e cria a próxima série com
 repetições e carga da última. O primeiro “Concluir série N” da sessão é primário; se houver
 pendência em outros cartões, esses botões usam `brand-wash` e texto `brand-on-card`.
-“Terminar treino” fica quieto enquanto houver série pendente e volta a primário ao concluir
-todas. Os botões de concluir e fazer série têm 48 px; o movimento segue `prefers-reduced-motion`.
+Com a sessão vazia, “Adicionar exercício” é primário e “Terminar treino” fica quieto; depois
+de incluir uma série, o botão passa a “Outro exercício” no estilo quieto. “Terminar treino”
+segue quieto enquanto houver série pendente e volta a primário ao concluir todas. Os botões
+de concluir e fazer série têm 48 px; o movimento segue `prefers-reduced-motion`.
 Com a última série ainda pendente, o rodapé oferece “Remover série N” ao lado de “+ série”;
 se ela for a única, o texto é “Remover exercício”. Uma série feita precisa ser desmarcada no
 círculo antes de ser removida, e toque duplo no círculo não apaga nada. Os dois botões do
@@ -690,8 +698,8 @@ e vazio para descanso. Cor nunca é a única pista; o nome do estado entra no r�
 e no detalhe da data. Um anel coral indica hoje; o contorno de foco continua visível.
 
 O detalhe do dia abre dentro do mesmo cartão, sem folha sobre folha. Dois botões grandes, "Fui"
-em verde e "Não fui" em vermelho, mostram ao toque como o resultado aparece automaticamente no
-dia seguinte; a legenda pequena explica planejado e descanso. O estado da data selecionada
+em verde e "Não fui" em vermelho, explicam que o ✓ aparece na hora ao treinar e o × só no dia seguinte
+se o treino planejado não aconteceu; a legenda pequena explica planejado e descanso. O estado da data selecionada
 mostra ícone e texto, e ajustes pontuais avisam que não alteram a semana. O detalhe permite
 corrigir presença de dia passado, ajustar um dia futuro do plano e voltar ao plano semanal.
 Os dias habituais

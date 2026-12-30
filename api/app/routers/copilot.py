@@ -41,8 +41,13 @@ async def summary(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
             earliest,
             today,
         )
-        open_today = await conn.fetchval(
-            "SELECT EXISTS(SELECT 1 FROM workouts WHERE user_id = $1 AND date = $2 AND ended_at IS NULL)",
+        activity_state = await conn.fetchrow(
+            "SELECT EXISTS(SELECT 1 FROM workouts WHERE user_id = $1 AND date = $2"
+            " AND ended_at IS NULL) AS open_today,"
+            " (EXISTS(SELECT 1 FROM training_attendance WHERE user_id = $1 AND date <= $2)"
+            " OR EXISTS(SELECT 1 FROM workouts w WHERE w.user_id = $1 AND w.date <= $2"
+            " AND (w.ended_at IS NOT NULL OR EXISTS(SELECT 1 FROM workout_sets s"
+            " WHERE s.workout_id = w.id AND s.user_id = w.user_id AND s.done)))) AS has_ever_training",
             ctx.user_id,
             today,
         )
@@ -73,8 +78,10 @@ async def summary(ctx: Ctx = Depends(get_user_ctx)) -> dict[str, Any]:
         {record["date"] for record in diary_rows},
         planned_today=today_day["planned"],
         missed_yesterday=yesterday["status"] == "missed",
-        open_today=bool(open_today),
+        open_today=bool(activity_state["open_today"]),
         has_training_context=any(day["planned"] or day["manual"] or day["workout"] for day in calendar_days),
+        has_ever_training=bool(activity_state["has_ever_training"]),
+        days=calendar_days,
     )
     for period in result.values():
         for interval in ("current", "previous"):

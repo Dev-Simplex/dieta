@@ -21,6 +21,7 @@ import { Histogram } from "../components/Histogram";
 import { StateMark } from "../components/StateMark";
 import { RegisterSheet } from "../components/RegisterSheet";
 import { CampoNumero } from "../components/CampoNumero";
+import { CopilotQuote } from "../components/Copiloto";
 import { IconCheck, IconPlusCircle, IconSpark, IconUndo, IconWater } from "../lib/icons";
 
 export default function Today() {
@@ -184,6 +185,24 @@ export default function Today() {
           )}
         </section>
 
+        {date === today && copilot.isPending && (
+          <div className="card card-pad mt-4" aria-label="carregando Copiloto">
+            <div className="skeleton" style={{ height: 42 }} />
+          </div>
+        )}
+        {date === today && copilot.data?.day.to === date && copilot.data.day.message.kind !== "empty" && (
+          <Link to="/treino" className="card card-pad mt-4 block" style={{ minHeight: 48 }}>
+            <span className="flex items-center gap-2" style={{ color: copilot.data.day.message.kind === "improved" ? "var(--ok)" : "var(--ink)", fontSize: 13.5, fontWeight: 800 }}>
+              {copilot.data.day.message.kind === "improved" && <IconCheck size={17} />}
+              {copilot.data.day.message.title}
+            </span>
+            <span className="block" style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, paddingTop: 2 }}>
+              {copilot.data.day.message.text}
+            </span>
+            <CopilotQuote quote={copilot.data.day.quote} />
+          </Link>
+        )}
+
         {/* abrir o dia */}
         {day.data && !day.data.opened && (
           <OpenDay date={date} hasTargets={!!target} onOpened={(d) => refresh(d)} />
@@ -215,24 +234,6 @@ export default function Today() {
           <p role="alert" className="pt-3" style={{ color: "var(--over)", fontWeight: 600 }}>
             {falha.msg}
           </p>
-        )}
-
-        {date === today && copilot.isPending && (
-          <div className="card card-pad mt-4" aria-label="carregando Copiloto">
-            <div className="skeleton" style={{ height: 42 }} />
-          </div>
-        )}
-        {date === today && copilot.data?.day.to === date && copilot.data.day.message.kind !== "empty" && (
-          <Link to="/treino" className="card card-pad mt-4 block"
-            style={{ minHeight: 48 }}>
-            <span className="flex items-center gap-2" style={{ color: copilot.data.day.message.kind === "improved" ? "var(--ok)" : "var(--ink)", fontSize: 13.5, fontWeight: 800 }}>
-              {copilot.data.day.message.kind === "improved" && <IconCheck size={17} />}
-              {copilot.data.day.message.title}
-            </span>
-            <span className="block" style={{ color: "var(--ink-2)", fontSize: 12.5, fontWeight: 600, paddingTop: 2 }}>
-              {copilot.data.day.message.text}
-            </span>
-          </Link>
         )}
 
         {/* últimos sete dias: depois das refeições. A primeira tela é da comida de agora;

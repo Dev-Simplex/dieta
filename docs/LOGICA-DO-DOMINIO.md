@@ -105,18 +105,28 @@ diferença e a pessoa decide. Candidato sem o macro de referência é recusado. 
   ou presença manual. Datas distintas contam como um treino; séries feitas sem aquecimento somam volume.
 - O dia compara cada exercício com sua última data anterior: supera se a maior carga ou o volume sobe; fica abaixo
   apenas se ambos caem e nenhum exercício supera. Primeira execução não compara. Sessão aberta tem prioridade na
-  mensagem; depois vêm progresso, treino feito, plano, falta de ontem, descanso e estado vazio. Descanso não é falta.
+  mensagem; a prioridade é `in_progress`, `improved`, `below`, `done`, `away`, `planned`,
+  `missed_yesterday`, `rest` e `empty`.
+  Descanso não é falta.
   A comida aparece apenas como dias com item consumido; peso, medidas e metas não entram nas mensagens.
+- O Copiloto usa `away` só após algum treino anterior, sem treino hoje nem sessão aberta: última presença há pelo
+  menos sete dias, ou nos 14 dias anteriores houve duas ou mais faltas planejadas, em número maior que os dias
+  planejados cumpridos e a última presença foi há pelo menos três dias. Descanso remarcado não é falta. `away`
+  vem depois de treino feito e antes de plano de hoje.
+- Cada situação tem pares fixos de contexto e frase histórica: `message.text` descreve o que o app viu, e `quote`
+  traz a frase do mesmo par. A data civil escolhe o par de forma determinística. Dia planejado após falta de ontem
+  mantém `planned` e seus títulos, mas usa o par de `missed_yesterday`. Toda frase nova exige autor e fonte conferida.
 
 - Calendário de presença: a pessoa escolhe os dias da semana em que pretende treinar. O primeiro plano vale hoje;
   alterações seguintes começam amanhã, sem reescrever as datas passadas. Uma exceção pontual pode incluir ou tirar
   do plano o dia atual ou futuro.
-- O resultado de hoje só aparece amanhã, no fuso da pessoa. Ao virar o dia, uma sessão concluída, uma série feita
-  ou uma presença manual de dia passado vira **foi**. A presença manual não cria
-  séries, volume nem recordes; desfazê-la não apaga a atividade. Dia planejado que terminou sem atividade ou presença
-  vira **faltou**; descanso não é falta, e o dia atual ou futuro ainda é **pendente** quando planejado.
-- Frequência da semana, do mês e do ano conta datas distintas com presença já encerradas. A aderência compara dias
-  planejados já encerrados com os cumpridos. Treinos repetidos na mesma data contam como uma ida.
+- Uma sessão concluída, uma série feita ou uma presença manual vira **foi** na hora, inclusive hoje no fuso da pessoa.
+  A presença manual não cria séries, volume nem recordes; desfazê-la não apaga a atividade. Dia planejado que
+  terminou sem atividade ou presença vira **faltou** só no dia seguinte; descanso não é falta, e hoje planejado
+  sem treino continua **pendente**.
+- Frequência da semana, do mês e do ano conta datas distintas com presença até hoje. A aderência compara dias
+  planejados já encerrados e também hoje, só quando hoje foi cumprido, com os cumpridos. Treinos repetidos na mesma
+  data contam como uma ida.
   O calendário usa a data civil no fuso da pessoa, ajustável em Ajustes → Conta pelo fuso do aparelho.
   O registro rápido pelo agente ("supino 4x8 60", `POST /agent/workout`) também data a sessão no dia da pessoa.
 - 1RM estimado (Epley): `carga × (1 + reps ÷ 30)`; com 1 rep é a própria carga.

@@ -164,15 +164,8 @@ async def put_attendance(day: date, body: AttendanceIn, ctx: Ctx = Depends(get_u
             await conn.execute(
                 "DELETE FROM training_attendance WHERE user_id = $1 AND date = $2", ctx.user_id, day
             )
-        manual = await conn.fetchval(
-            "SELECT 1 FROM training_attendance WHERE user_id = $1 AND date = $2", ctx.user_id, day
-        )
-        completed = await conn.fetchval(
-            "SELECT 1 FROM workouts WHERE user_id = $1 AND date = $2 AND ended_at IS NOT NULL LIMIT 1",
-            ctx.user_id,
-            day,
-        )
-        return {"manual": bool(manual), "attended": bool(manual or completed)}
+        result = (await _days(conn, ctx.user_id, day, day, today))[0]
+        return {"manual": result["manual"], "attended": result["attended"]}
 
 
 @router.put("/{day}/planned")
